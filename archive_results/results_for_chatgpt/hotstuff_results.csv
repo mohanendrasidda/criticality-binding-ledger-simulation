@@ -1,0 +1,2 @@
+protocol,committee_size,byzantine_frac,rtt_ms,pqc,qc_latency_median_ms,qc_latency_ci_low,qc_latency_ci_high,messages_per_qc,bytes_per_qc,verify_cost_ms
+hotstuff,19,0.1,30.0,True,31.696429111919947,28.043174497578814,35.14727718611488,51.0,134812.0,0.5589999999999999

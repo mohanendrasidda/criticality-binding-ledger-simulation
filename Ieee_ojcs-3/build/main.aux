@@ -1,0 +1,282 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{QOE-VR-performance}
+\citation{Metaverse-security-privacy-survey}
+\citation{Governance-architecture-blockchain-systems-1,governance-architecture-blockchain-systems-2}
+\citation{blockchain-latency-security-tradeoffs}
+\citation{Dag-consensus-performance-security,blockchain-metaverse-security-telemedicine-implementation}
+\citation{iot-systems-latency-addresing}
+\citation{ecosystem-level-governance-blockhain-importance-improving}
+\citation{ecosystem-level-governance-blockhain-importance-improving,Governance-architecture-blockchain-systems-1}
+\citation{post-quantum-cryptography-importance,blockchain-security-against-quantum-threats}
+\citation{blockchain-latency-security-tradeoffs,Dag-consensus-performance-security}
+\citation{post-quantum-cryptography-importance}
+\providecommand \oddpage@label [2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\citation{Dag-consensus-performance-security}
+\citation{Governance-architecture-blockchain-systems-1}
+\citation{ecosystem-level-governance-blockhain-importance-improving}
+\citation{post-quantum-cryptography-importance,blockchain-security-against-quantum-threats}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related-work}{{II}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Scalable and DAG-Based Consensus}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Committee-Based and Hybrid Consensus Mechanisms}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Blockchain Governance and Dispute Resolution}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Post-Quantum Cryptography in Blockchain}{2}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-E}}Distinguishing Characteristics}{2}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}System Model and Threat Model}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Network and System Model}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Architectural Comparison with Representative Consensus Systems}}{3}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:comparison}{{I}{3}{Architectural Comparison with Representative Consensus Systems}{table.caption.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Governance-tier structure showing Judiciary ($J$), Ordinance Architect ($O$), and Custodian ($C$) tiers, and their class-dependent interaction across validation and arbitration domains.}}{3}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:governance-topology}{{1}{3}{Governance-tier structure showing Judiciary ($J$), Ordinance Architect ($O$), and Custodian ($C$) tiers, and their class-dependent interaction across validation and arbitration domains}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Transaction Model}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Criticality-Binding Function}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Governance-Layer Isolation}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Quorum Rules}{4}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Finality Model}{4}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}Threat Model}{4}{subsection.3.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-H}}Attack Definitions}{4}{subsection.3.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Threat model mapping: adversary actions (misclassification, downgrade, committee capture, message manipulation) and the corresponding protocol-enforced defenses (class-immutable signatures, deterministic policy mapping, bounded validator–arbitrator overlap, quorum thresholds, and checkpoint anchoring).}}{4}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:threat-model-mapping}{{2}{4}{Threat model mapping: adversary actions (misclassification, downgrade, committee capture, message manipulation) and the corresponding protocol-enforced defenses (class-immutable signatures, deterministic policy mapping, bounded validator–arbitrator overlap, quorum thresholds, and checkpoint anchoring)}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-I}}Security Goals}{4}{subsection.3.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Protocol architecture of the criticality-binding ledger: policy-based classification binds each transaction class to a lane (DAG fast path, committee validation, or arbitration), while Custodian checkpoints anchor all finalized outcomes into one canonical state root.}}{5}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:architecture}{{3}{5}{Protocol architecture of the criticality-binding ledger: policy-based classification binds each transaction class to a lane (DAG fast path, committee validation, or arbitration), while Custodian checkpoints anchor all finalized outcomes into one canonical state root}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Criticality-Binding Ledger Framework}{5}{section.4}\protected@file@percent }
+\newlabel{sec:binding-framework}{{IV}{5}{Criticality-Binding Ledger Framework}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Overview and Design Objective}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:binding-overview}{{\mbox  {IV-A}}{5}{Overview and Design Objective}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-A}0a}Validation Family Abstraction.}{5}{paragraph.4.1.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-A}0b}Implementation Scope.}{5}{paragraph.4.1.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Classification Authority (Threat-Resistant)}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:classification-authority}{{\mbox  {IV-B}}{5}{Classification Authority (Threat-Resistant)}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Transaction Envelope and Signature Binding}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:tx-envelope}{{\mbox  {IV-C}}{5}{Transaction Envelope and Signature Binding}{subsection.4.3}{}}
+\newlabel{eq:envelope}{{16}{5}{Transaction Envelope and Signature Binding}{equation.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-C}0a}Classification Rule.}{5}{paragraph.4.3.0.1}\protected@file@percent }
+\newlabel{eq:class-bound-sig}{{17}{5}{Classification Rule}{equation.17}{}}
+\newlabel{eq:classify}{{18}{5}{Classification Rule}{equation.18}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-C}0b}Ingress and Classification Enforcement.}{5}{paragraph.4.3.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {IV-C}1}Committee Attestation on Escalation}{5}{subsubsection.4.3.1}\protected@file@percent }
+\newlabel{eq:class-cert}{{19}{5}{Committee Attestation on Escalation}{equation.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Criticality-Binding Function and Policy Triple}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:binding-function}{{\mbox  {IV-D}}{5}{Criticality-Binding Function and Policy Triple}{subsection.4.4}{}}
+\newlabel{eq:binding}{{20}{5}{Criticality-Binding Function and Policy Triple}{equation.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Transaction processing sequence under protocol-enforced binding: ingress classification, lane routing, quorum certificate formation, optional escalation to Judiciary arbitration, and final checkpoint anchoring by Custodians.}}{6}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:processing-sequence}{{4}{6}{Transaction processing sequence under protocol-enforced binding: ingress classification, lane routing, quorum certificate formation, optional escalation to Judiciary arbitration, and final checkpoint anchoring by Custodians}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Deterministic criticality-binding mapping $\mathcal  {B}(c)$ from transaction class to cryptographic, consensus, and governance policy triple.}}{6}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:binding-mapping}{{5}{6}{Deterministic criticality-binding mapping $\mathcal {B}(c)$ from transaction class to cryptographic, consensus, and governance policy triple}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Binding Policy Matrix}{6}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:binding-matrix}{{\mbox  {IV-E}}{6}{Binding Policy Matrix}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Cryptographic Enforcement (Class Immutability)}{6}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:crypto-enforcement}{{\mbox  {IV-F}}{6}{Cryptographic Enforcement (Class Immutability)}{subsection.4.6}{}}
+\newlabel{eq:crypto-binding}{{21}{6}{Cryptographic Enforcement (Class Immutability)}{equation.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}Consensus-Path Enforcement and Finality}{6}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:path-finality}{{\mbox  {IV-G}}{6}{Consensus-Path Enforcement and Finality}{subsection.4.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-H}}Escalation Trigger and Monotonic Enforcement}{6}{subsection.4.8}\protected@file@percent }
+\newlabel{sec:escalation}{{\mbox  {IV-H}}{6}{Escalation Trigger and Monotonic Enforcement}{subsection.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-I}}Composition: From Multi-Lane Decisions to One Canonical State}{6}{subsection.4.9}\protected@file@percent }
+\newlabel{sec:composition}{{\mbox  {IV-I}}{6}{Composition: From Multi-Lane Decisions to One Canonical State}{subsection.4.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-I}0a}Checkpoint Structure.}{6}{paragraph.4.9.0.1}\protected@file@percent }
+\newlabel{eq:checkpoint}{{24}{6}{Checkpoint Structure}{equation.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Criticality-Binding Policy Matrix $\mathcal  {B}(c)$ (protocol-enforced).}}{7}{table.caption.8}\protected@file@percent }
+\newlabel{tab:binding-matrix}{{II}{7}{Criticality-Binding Policy Matrix $\mathcal {B}(c)$ (protocol-enforced)}{table.caption.8}{}}
+\@writefile{loa}{\contentsline {algocf}{\numberline {1}{\ignorespaces Security-Enforced Processing Under $\mathcal  {B}(c)$}}{7}{algocf.1}\protected@file@percent }
+\newlabel{alg:process-tx}{{1}{7}{Protocol 1: Security-Enforced Processing}{algocf.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {IV-I}0b}Lane Composition and Finality.}{7}{paragraph.4.9.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-J}}Protocol 1: Security-Enforced Processing}{7}{subsection.4.10}\protected@file@percent }
+\newlabel{sec:protocol1}{{\mbox  {IV-J}}{7}{Protocol 1: Security-Enforced Processing}{subsection.4.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Governance-Layer Isolation and Arbitration Protocol}{7}{section.5}\protected@file@percent }
+\newlabel{sec:governance}{{V}{7}{Governance-Layer Isolation and Arbitration Protocol}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Motivation and Design Goal}{7}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:gov-motivation}{{\mbox  {V-A}}{7}{Motivation and Design Goal}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Roles, Authority Domains, and Non-Overlapping Powers}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:roles-authority}{{\mbox  {V-B}}{7}{Roles, Authority Domains, and Non-Overlapping Powers}{subsection.5.2}{}}
+\newlabel{eq:authority-sets}{{25}{7}{Roles, Authority Domains, and Non-Overlapping Powers}{equation.25}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-B}1}Authority Matrix (Protocol Permissions)}{7}{subsubsection.5.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Governance-Layer Isolation Property}{7}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:isolation-property}{{\mbox  {V-C}}{7}{Governance-Layer Isolation Property}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-C}1}Definition: Isolation Constraint}{7}{subsubsection.5.3.1}\protected@file@percent }
+\newlabel{eq:isolation}{{26}{7}{Definition: Isolation Constraint}{equation.26}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Authority matrix (separation of powers).}}{8}{table.caption.10}\protected@file@percent }
+\newlabel{tab:authority-matrix}{{III}{8}{Authority matrix (separation of powers)}{table.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Governance-layer isolation schematic: validator committee $V(tx)$ and arbitration committee $A(tx)$ are selected with bounded overlap $|V(tx)\cap A(tx)| \le f_A$, preventing validator-dominated arbitration quorums.}}{8}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:governance-isolation}{{6}{8}{Governance-layer isolation schematic: validator committee $V(tx)$ and arbitration committee $A(tx)$ are selected with bounded overlap $|V(tx)\cap A(tx)| \le f_A$, preventing validator-dominated arbitration quorums}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-C}2}Committee Construction Rule}{8}{subsubsection.5.3.2}\protected@file@percent }
+\newlabel{eq:committee-map}{{27}{8}{Committee Construction Rule}{equation.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Quorum Rules for Arbitration and Finality}{8}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:arbitration-quorum}{{\mbox  {V-D}}{8}{Quorum Rules for Arbitration and Finality}{subsection.5.4}{}}
+\newlabel{eq:qarb}{{28}{8}{Quorum Rules for Arbitration and Finality}{equation.28}{}}
+\newlabel{eq:qv}{{29}{8}{Quorum Rules for Arbitration and Finality}{equation.29}{}}
+\@writefile{loa}{\contentsline {algocf}{\numberline {2}{\ignorespaces Arbitration for Escalated Transactions}}{8}{algocf.2}\protected@file@percent }
+\newlabel{alg:arbitration}{{2}{8}{Protocol 2: Arbitration}{algocf.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Arbitration Protocol (Disputed and Escalated Transactions)}{8}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:arbitration-protocol}{{\mbox  {V-E}}{8}{Arbitration Protocol (Disputed and Escalated Transactions)}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-E}1}Inputs and Outputs}{8}{subsubsection.5.5.1}\protected@file@percent }
+\newlabel{eq:arb-proof}{{30}{8}{Inputs and Outputs}{equation.30}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-E}2}Evidence Package}{8}{subsubsection.5.5.2}\protected@file@percent }
+\newlabel{sec:protocol2}{{\mbox  {V-E}3}{8}{Protocol 2: Arbitration}{subsubsection.5.5.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-E}3}Protocol 2: Arbitration}{8}{AlgoLine.2.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Committee Selection (Verifiable and Isolation-Preserving)}{8}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:committee-selection}{{\mbox  {V-F}}{8}{Committee Selection (Verifiable and Isolation-Preserving)}{subsection.5.6}{}}
+\newlabel{eq:selectcommittee}{{31}{8}{Committee Selection (Verifiable and Isolation-Preserving)}{equation.31}{}}
+\newlabel{eq:excludeV}{{32}{8}{Committee Selection (Verifiable and Isolation-Preserving)}{equation.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Anchoring and Auditability of Arbitration Outcomes}{9}{subsection.5.7}\protected@file@percent }
+\newlabel{sec:anchoring}{{\mbox  {V-G}}{9}{Anchoring and Auditability of Arbitration Outcomes}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-H}}Lightweight Formal Guarantees (Proof Sketches)}{9}{subsection.5.8}\protected@file@percent }
+\newlabel{sec:gov-guarantees}{{\mbox  {V-H}}{9}{Lightweight Formal Guarantees (Proof Sketches)}{subsection.5.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-I}}Summary}{9}{subsection.5.9}\protected@file@percent }
+\newlabel{sec:gov-summary}{{\mbox  {V-I}}{9}{Summary}{subsection.5.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Security Analysis}{9}{section.6}\protected@file@percent }
+\newlabel{sec:security}{{VI}{9}{Security Analysis}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Hierarchical dependency chain of protocol security guarantees. Cryptographic binding enforces correct class assignment, which underpins committee safety; committee safety enables arbitration safety; arbitration safety preserves global ledger state safety.}}{9}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:security-hierarchy}{{7}{9}{Hierarchical dependency chain of protocol security guarantees. Cryptographic binding enforces correct class assignment, which underpins committee safety; committee safety enables arbitration safety; arbitration safety preserves global ledger state safety}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Security Goals}{9}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:security-goals}{{\mbox  {VI-A}}{9}{Security Goals}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Downgrade Attack Resistance}{9}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:downgrade-analysis}{{\mbox  {VI-B}}{9}{Downgrade Attack Resistance}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Committee Capture Analysis}{10}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:committee-capture}{{\mbox  {VI-C}}{10}{Committee Capture Analysis}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}0a}Safety Bound.}{10}{paragraph.6.3.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-C}0b}Adversary Adaptivity and Seeding.}{10}{paragraph.6.3.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Governance Capture and Isolation}{10}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:gov-capture}{{\mbox  {VI-D}}{10}{Governance Capture and Isolation}{subsection.6.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-E}}Escalation Integrity}{10}{subsection.6.5}\protected@file@percent }
+\newlabel{sec:escalation-integrity}{{\mbox  {VI-E}}{10}{Escalation Integrity}{subsection.6.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-F}}Global State Consistency}{10}{subsection.6.6}\protected@file@percent }
+\newlabel{sec:state-consistency}{{\mbox  {VI-F}}{10}{Global State Consistency}{subsection.6.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-F}0a}Assumption (Checkpoint Consensus).}{10}{paragraph.6.6.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VI-F}0b}Implication.}{10}{paragraph.6.6.0.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-G}}Liveness Under Partial Synchrony}{10}{subsection.6.7}\protected@file@percent }
+\newlabel{sec:liveness}{{\mbox  {VI-G}}{10}{Liveness Under Partial Synchrony}{subsection.6.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-H}}Limitations of Security Guarantees}{10}{subsection.6.8}\protected@file@percent }
+\newlabel{sec:security-limitations}{{\mbox  {VI-H}}{10}{Limitations of Security Guarantees}{subsection.6.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Complexity Analysis}{10}{section.7}\protected@file@percent }
+\newlabel{sec:complexity}{{VII}{10}{Complexity Analysis}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Notation}{11}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}DAG Fast-Path Transactions (Continuous)}{11}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Committee-Based Validation (Sometimes / Once)}{11}{subsection.7.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Arbitration Path (Disputed)}{11}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-E}}Escalation Overhead}{11}{subsection.7.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-F}}Checkpoint Anchoring}{11}{subsection.7.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-G}}Comparison with Uniform Consensus}{11}{subsection.7.7}\protected@file@percent }
+\citation{NIST2024FIPS204}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Asymptotic communication complexity comparison between uniform BFT consensus and the criticality-binding architecture. Quadratic coordination is confined to bounded validation and arbitration committees, while fast-path transactions scale linearly.}}{12}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:complexity-comparison}{{8}{12}{Asymptotic communication complexity comparison between uniform BFT consensus and the criticality-binding architecture. Quadratic coordination is confined to bounded validation and arbitration committees, while fast-path transactions scale linearly}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-H}}Scalability Implications}{12}{subsection.7.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Performance Evaluation}{12}{section.8}\protected@file@percent }
+\newlabel{sec:evaluation}{{VIII}{12}{Performance Evaluation}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-A}}Experimental Setup}{12}{subsection.8.1}\protected@file@percent }
+\newlabel{sec:exp-setup}{{\mbox  {VIII-A}}{12}{Experimental Setup}{subsection.8.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Default evaluation parameters.}}{12}{table.caption.15}\protected@file@percent }
+\newlabel{tab:exp-params}{{IV}{12}{Default evaluation parameters}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VIII-A}0a}Performance metrics and finality.}{12}{paragraph.8.1.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-B}}Calibration and Sanity Validation}{12}{subsection.8.2}\protected@file@percent }
+\newlabel{sec:calibration}{{\mbox  {VIII-B}}{12}{Calibration and Sanity Validation}{subsection.8.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-C}}Load Scaling}{12}{subsection.8.3}\protected@file@percent }
+\newlabel{sec:load-scaling}{{\mbox  {VIII-C}}{12}{Load Scaling}{subsection.8.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces System capacity region under increasing input load. Throughput scales approximately linearly until arbitration saturation ($\sim $800 TPS); beyond that, tail latency grows rapidly.}}{13}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:capacity_region}{{9}{13}{System capacity region under increasing input load. Throughput scales approximately linearly until arbitration saturation ($\sim $800 TPS); beyond that, tail latency grows rapidly}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VIII-C}0a}Capacity and scalability.}{13}{paragraph.8.3.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-D}}Byzantine Robustness}{13}{subsection.8.4}\protected@file@percent }
+\newlabel{sec:byzantine-robustness}{{\mbox  {VIII-D}}{13}{Byzantine Robustness}{subsection.8.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Safety under Byzantine committee capture. Capture probability $P_{\text  {cap}}$ is evaluated alongside empirical misfinalization rates across multiple seeds; misfinalization remains zero for $\alpha \le 0.33$ (binding protocol, isolation ON).}}{13}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:security_capture}{{10}{13}{Safety under Byzantine committee capture. Capture probability $P_{\text {cap}}$ is evaluated alongside empirical misfinalization rates across multiple seeds; misfinalization remains zero for $\alpha \le 0.33$ (binding protocol, isolation ON)}{figure.caption.17}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Security stress: misfinalization rate and finalization rate vs Byzantine fraction $\alpha $.}}{13}{table.caption.18}\protected@file@percent }
+\newlabel{tab:security}{{V}{13}{Security stress: misfinalization rate and finalization rate vs Byzantine fraction $\alpha $}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-E}}Sensitivity Analysis}{13}{subsection.8.5}\protected@file@percent }
+\newlabel{sec:sensitivity}{{\mbox  {VIII-E}}{13}{Sensitivity Analysis}{subsection.8.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Misfinalization rate vs.\ Byzantine fraction $\alpha $. Empirical misfinalization remains zero up to the theoretical threshold ($\alpha = 0.33$) for the proposed binding protocol with isolation enabled.}}{14}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:misfinalization_vs_byzantine}{{11}{14}{Misfinalization rate vs.\ Byzantine fraction $\alpha $. Empirical misfinalization remains zero up to the theoretical threshold ($\alpha = 0.33$) for the proposed binding protocol with isolation enabled}{figure.caption.19}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Network sensitivity heatmap: anchored P95 latency as a function of RTT and packet loss rate.}}{14}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:network_heatmap}{{12}{14}{Network sensitivity heatmap: anchored P95 latency as a function of RTT and packet loss rate}{figure.caption.20}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VIII-E}0a}Network robustness.}{14}{paragraph.8.5.0.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Protocol overhead (messages, bandwidth, and compute) as a function of committee size.}}{14}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:committee_tradeoff}{{13}{14}{Protocol overhead (messages, bandwidth, and compute) as a function of committee size}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VIII-E}0b}Post-Quantum Overhead.}{14}{paragraph.8.5.0.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Cryptographic Overhead by Transaction Class (Selective PQC).}}{14}{table.caption.22}\protected@file@percent }
+\newlabel{tab:pqc_overhead}{{VI}{14}{Cryptographic Overhead by Transaction Class (Selective PQC)}{table.caption.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-F}}Mixed-Criticality QoS Isolation}{14}{subsection.8.6}\protected@file@percent }
+\newlabel{sec:mixed-criticality}{{\mbox  {VIII-F}}{14}{Mixed-Criticality QoS Isolation}{subsection.8.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VIII-F}0a}Mixed-criticality isolation.}{14}{paragraph.8.6.0.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Sensitivity summary: effect of dispute escalation $p$, checkpoint period, and network stress.}}{15}{table.caption.23}\protected@file@percent }
+\newlabel{tab:sensitivity}{{VII}{15}{Sensitivity summary: effect of dispute escalation $p$, checkpoint period, and network stress}{table.caption.23}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Per-class P95 latency vs.\ offered load (baseline mix). Critical classes remain below Disputed.}}{15}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:class_latency_vs_load}{{14}{15}{Per-class P95 latency vs.\ offered load (baseline mix). Critical classes remain below Disputed}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-G}}Dispute Spike Stress Test}{15}{subsection.8.7}\protected@file@percent }
+\newlabel{sec:dispute-spike}{{\mbox  {VIII-G}}{15}{Dispute Spike Stress Test}{subsection.8.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-H}}Committee Overlap Sensitivity}{15}{subsection.8.8}\protected@file@percent }
+\newlabel{sec:committee-overlap}{{\mbox  {VIII-H}}{15}{Committee Overlap Sensitivity}{subsection.8.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-I}}Committee Size Tradeoff}{15}{subsection.8.9}\protected@file@percent }
+\newlabel{sec:committee-tradeoff}{{\mbox  {VIII-I}}{15}{Committee Size Tradeoff}{subsection.8.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Per-class latency CDF at two traffic mixes: baseline and more disputed.}}{15}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:class_latency_cdf}{{15}{15}{Per-class latency CDF at two traffic mixes: baseline and more disputed}{figure.caption.25}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Cross-class interference index: percentage increase in P95 latency for Continuous and Sometimes classes as Disputed load increases.}}{15}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:interference}{{16}{15}{Cross-class interference index: percentage increase in P95 latency for Continuous and Sometimes classes as Disputed load increases}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-J}}Security--Performance Tradeoffs}{15}{subsection.8.10}\protected@file@percent }
+\newlabel{sec:security_performance_tradeoffs}{{\mbox  {VIII-J}}{15}{Security--Performance Tradeoffs}{subsection.8.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{\numberline {\mbox  {VIII-J}0a}Performance--security trade-off.}{15}{paragraph.8.10.0.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-K}}Committee Security Scaling}{15}{subsection.8.11}\protected@file@percent }
+\newlabel{sec:committee-security-scaling}{{\mbox  {VIII-K}}{15}{Committee Security Scaling}{subsection.8.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-L}}Isolation Stability}{15}{subsection.8.12}\protected@file@percent }
+\newlabel{sec:isolation-stability}{{\mbox  {VIII-L}}{15}{Isolation Stability}{subsection.8.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-M}}Baseline Comparison}{15}{subsection.8.13}\protected@file@percent }
+\newlabel{sec:baseline-comparison}{{\mbox  {VIII-M}}{15}{Baseline Comparison}{subsection.8.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Queue coupling analysis: cross-correlation of queue lengths between DAG lanes and arbitration committees.}}{16}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:queue_coupling}{{17}{16}{Queue coupling analysis: cross-correlation of queue lengths between DAG lanes and arbitration committees}{figure.caption.27}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Isolation under dispute spike: per-class P99 latency across no/medium/high burst schedules.}}{16}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:dispute_spike_isolation}{{18}{16}{Isolation under dispute spike: per-class P99 latency across no/medium/high burst schedules}{figure.caption.28}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {19}{\ignorespaces Fairness metric: P99(Continuous) under high burst / P99(Continuous) under no burst.}}{16}{figure.caption.29}\protected@file@percent }
+\newlabel{fig:fairness_starvation}{{19}{16}{Fairness metric: P99(Continuous) under high burst / P99(Continuous) under no burst}{figure.caption.29}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {20}{\ignorespaces Committee overlap: analytic capture probability and empirical misfinalization rate vs.\ required min non-overlap.}}{16}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:overlap_sensitivity}{{20}{16}{Committee overlap: analytic capture probability and empirical misfinalization rate vs.\ required min non-overlap}{figure.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-N}}Limitations}{16}{subsection.8.14}\protected@file@percent }
+\newlabel{sec:eval-limitations}{{\mbox  {VIII-N}}{16}{Limitations}{subsection.8.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VIII-O}}Reproducibility}{16}{subsection.8.15}\protected@file@percent }
+\newlabel{sec:reproducibility}{{\mbox  {VIII-O}}{16}{Reproducibility}{subsection.8.15}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Baseline performance comparison ($\lambda \approx 600$ TPS). 95\% bootstrap CI in brackets.}}{17}{table.caption.34}\protected@file@percent }
+\newlabel{tab:baseline_lambda600}{{VIII}{17}{Baseline performance comparison ($\lambda \approx 600$ TPS). 95\% bootstrap CI in brackets}{table.caption.34}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {21}{\ignorespaces Security versus performance trade-off compared to baselines. The misfinalization rate for the proposed system is empirical, observed from the adversary sweep experiments.}}{17}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:security_performance_tradeoff}{{21}{17}{Security versus performance trade-off compared to baselines. The misfinalization rate for the proposed system is empirical, observed from the adversary sweep experiments}{figure.caption.31}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {22}{\ignorespaces Throughput versus committee security margin under Byzantine scaling, illustrating the trade-off between committee size $m_V$, achieved throughput, and analytic capture risk $P_{\text  {cap}}$.}}{17}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:security_throughput_tradeoff}{{22}{17}{Throughput versus committee security margin under Byzantine scaling, illustrating the trade-off between committee size $m_V$, achieved throughput, and analytic capture risk $P_{\text {cap}}$}{figure.caption.32}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Discussion}{17}{section.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-A}}Mixed-Criticality Isolation}{17}{subsection.9.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {23}{\ignorespaces Isolation stability of Continuous and Sometimes classes during dispute bursts, with 95\% bootstrap confidence intervals (shaded bands).}}{17}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:isolation_stability_vs_dispute_load}{{23}{17}{Isolation stability of Continuous and Sometimes classes during dispute bursts, with 95\% bootstrap confidence intervals (shaded bands)}{figure.caption.33}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {24}{\ignorespaces Anchored finality latency comparison: proposed binding, uniform BFT, and DAG-only ($\lambda \approx 600$ TPS).}}{17}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:baseline_latency_lambda600}{{24}{17}{Anchored finality latency comparison: proposed binding, uniform BFT, and DAG-only ($\lambda \approx 600$ TPS)}{figure.caption.35}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-B}}Governance-Layer Resilience}{17}{subsection.9.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {25}{\ignorespaces Cumulative Distribution Function (CDF) of anchored P99 latency across all systems at $\lambda = 600$ TPS. The binding architecture concentrates latency in a predictable band while baselines exhibit higher variance or higher uniform cost.}}{18}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:latency_cdf_baselines}{{25}{18}{Cumulative Distribution Function (CDF) of anchored P99 latency across all systems at $\lambda = 600$ TPS. The binding architecture concentrates latency in a predictable band while baselines exhibit higher variance or higher uniform cost}{figure.caption.36}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-C}}Deployment Implications}{18}{subsection.9.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-D}}Separation of Proven and Empirically Observed Properties}{18}{subsection.9.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-E}}Compositional Correctness and Dependency Hierarchy}{18}{subsection.9.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-F}}Operational Envelope Characterization}{18}{subsection.9.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IX-G}}Scalability and Generalizability Boundaries}{19}{subsection.9.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {X}Limitations}{19}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {X-A}}Model Assumptions}{19}{subsection.10.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {X-B}}Evaluation Scope}{19}{subsection.10.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {X-C}}Cryptographic Coverage Scope}{19}{subsection.10.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {X-D}}Governance Incentive Modeling}{19}{subsection.10.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {XI}Future Work}{19}{section.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {XII}Conclusion}{19}{section.12}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{QOE-VR-performance}{1}
+\bibcite{Metaverse-security-privacy-survey}{2}
+\bibcite{Governance-architecture-blockchain-systems-1}{3}
+\bibcite{governance-architecture-blockchain-systems-2}{4}
+\bibcite{blockchain-latency-security-tradeoffs}{5}
+\bibcite{Dag-consensus-performance-security}{6}
+\bibcite{blockchain-metaverse-security-telemedicine-implementation}{7}
+\bibcite{iot-systems-latency-addresing}{8}
+\bibcite{ecosystem-level-governance-blockhain-importance-improving}{9}
+\bibcite{post-quantum-cryptography-importance}{10}
+\bibcite{blockchain-security-against-quantum-threats}{11}
+\bibcite{NIST2024FIPS204}{12}
+\@writefile{toc}{\contentsline {section}{References}{20}{section*.37}\protected@file@percent }
+\gdef \@abspage@last{20}

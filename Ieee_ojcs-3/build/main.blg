@@ -1,0 +1,59 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: build/main.aux
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: references.bib
+Warning--entry type for "QOE-VR-performance" isn't style-file defined
+--line 21 of file references.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+You've used 12 entries,
+            4087 wiz_defined-function locations,
+            902 strings with 10246 characters,
+and the built_in function-call counts, 8118 in all, are:
+= -- 706
+> -- 208
+< -- 28
++ -- 102
+- -- 47
+* -- 398
+:= -- 1313
+add.period$ -- 25
+call.type$ -- 12
+change.case$ -- 13
+chr.to.int$ -- 27
+cite$ -- 12
+duplicate$ -- 644
+empty$ -- 613
+format.name$ -- 58
+if$ -- 1864
+int.to.chr$ -- 0
+int.to.str$ -- 12
+missing$ -- 125
+newline$ -- 73
+num.names$ -- 12
+pop$ -- 290
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 655
+stack$ -- 0
+substring$ -- 151
+swap$ -- 498
+text.length$ -- 19
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 12
+warning$ -- 0
+while$ -- 21
+width$ -- 14
+write$ -- 158
+(There was 1 warning)

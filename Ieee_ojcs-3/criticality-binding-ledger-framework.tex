@@ -1,0 +1,246 @@
+% =========================
+% SECTION III (FINAL CLEAN VERSION)
+% =========================
+\section{Criticality-Binding Ledger Framework}
+\label{sec:binding-framework}
+
+\subsection{Overview and Design Objective}
+\label{sec:binding-overview}
+
+Metaverse and immersive-network workloads are inherently mixed-criticality: low-risk, high-frequency interactions (e.g., continuous state updates) require low-latency confirmation, while high-impact operations (e.g., identity registration, asset transfer) require stronger validation and governance oversight. Uniform-consensus ledgers apply homogeneous cryptographic and validation rules to all transactions, forcing an unfavorable latency--security compromise in heterogeneous environments.
+
+To address this, we define a \emph{criticality-binding ledger} in which each transaction class deterministically binds to (i) a cryptographic policy, (ii) a validation policy, and (iii) a governance/escalation policy. The binding is protocol-enforced rather than best-effort routing.
+
+Fig.~\ref{fig:architecture} depicts the protocol architecture and the three validation lanes converging into a single checkpoint-anchored canonical state.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{Criticality-Binding-Ledger-Architecture.png}
+\caption{Protocol architecture of the criticality-binding ledger: policy-based classification binds each transaction class to a lane (DAG fast path, committee validation, or arbitration), while Custodian checkpoints anchor all finalized outcomes into one canonical state root.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Validation Family Abstraction.}
+The system abstracts three representative validation families:
+(i) fast probabilistic confirmation (DAG-style optimistic validation),
+(ii) committee-based deterministic finality (quorum-based BFT-style validation),
+and (iii) governance arbitration (high-assurance escalation).
+
+The fast-confirmation threshold $k_D$ denotes the minimum number of independent confirmations required for DAG-based finality and is a protocol parameter instantiated in evaluation (Section~\ref{sec:evaluation}).
+
+The objective is architectural specialization rather than reimplementation of specific consensus protocols.
+
+\paragraph{Implementation Scope.}
+The protocol defines enforcement rules for binding and isolation. In Section~\ref{sec:evaluation}, these validation families are instantiated using discrete-event service abstractions that capture dominant latency and quorum behavior rather than full protocol-level message flows.
+\subsection{Classification Authority (Threat-Resistant)}
+\label{sec:classification-authority}
+
+\subsection{Transaction Envelope and Signature Binding}
+\label{sec:tx-envelope}
+
+A transaction $tx$ is defined as a signed envelope that binds the transaction payload to a specific criticality class $c$ and policy identifier:
+\begin{equation}
+tx = \langle \textsf{payload}, c, \textsf{policy\_id}, \sigma \rangle,
+\label{eq:envelope}
+\end{equation}
+where $\textsf{payload}$ contains the operation and parameters.
+
+\paragraph{Classification Rule.}
+To prevent downgrade attacks and class-label ignorance, the class $c$ is computed deterministically from a public protocol-defined rulebook (policy matrix). The client computes $c$ based on the operation and context, and binds this label into the signature:
+\begin{equation}
+\sigma = \textsf{Sign}_{sk}\big(H(\textsf{payload} \parallel c \parallel \textsf{policy\_id})\big).
+\label{eq:class-bound-sig}
+\end{equation}
+Validators recompute the class identifier $c$ via the deterministic classification rule:
+\begin{equation}
+c \leftarrow \textsf{Classify}(\textsf{op}, \textsf{ctx})
+\label{eq:classify}
+\end{equation}
+using the same public rules; if the recomputed class does not match the signed label $c$, the signature verification fails and the transaction is rejected. This ensures the class is immutable and cryptographically embedded in the authorization.
+
+\paragraph{Ingress and Classification Enforcement.}
+Each transaction enters through an authorized ingress node (typically an Ordinance Architect). The ingress node performs the first-tier policy enforcement, verifying that the client-supplied class $c$ is consistent with the deterministic protocol rulebook. Ingress nodes are permissioned, auditable entities; however, they are not absolute trust anchors for classification. Any misclassification by a malicious ingress will be detected and rejected by subsequent committee-based validation lanes, which independently recompute the class identifier $c$ via Eq.~\eqref{eq:classify}.
+
+Fig.~\ref{fig:processing-sequence} shows the end-to-end processing sequence, including optional escalation and arbitration, culminating in checkpoint anchoring.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{End-to-End-Processing-Sequence.png}
+\caption{Transaction processing sequence under protocol-enforced binding: ingress classification, lane routing, quorum certificate formation, optional escalation to Judiciary arbitration, and final checkpoint anchoring by Custodians.}
+\label{fig:processing-sequence}
+\end{figure}
+
+\subsubsection{Committee Attestation on Escalation}
+
+If escalation is triggered (Section~\ref{sec:escalation}), the validation committee produces a class attestation certificate:
+
+\begin{equation}
+\textsf{Cert}(tx) = \langle txid, c, \textsf{policy\_id} \rangle_{\Sigma_{V(tx)}},
+\label{eq:class-cert}
+\end{equation}
+
+where $\Sigma_{V(tx)}$ denotes signatures meeting quorum. This prevents adversarial relabeling across tiers.
+\subsection{Criticality-Binding Function and Policy Triple}
+\label{sec:binding-function}
+
+Let $\mathcal{C}=\{\textsf{Continuous},\textsf{Sometimes},\textsf{Once},\textsf{Disputed}\}$. Define:
+
+\begin{equation}
+\mathcal{B}:\mathcal{C}\rightarrow \mathcal{P},
+\qquad
+\mathcal{B}(c)=(C_{\text{crypto}},C_{\text{consensus}},C_{\text{governance}}),
+\label{eq:binding}
+\end{equation}
+
+where $\mathcal{P}$ is the space of enforceable policy triples.
+
+For each class $c$:
+
+\begin{itemize}
+  \item $C_{\text{crypto}}$: required signature scheme (optionally multi-signature).
+  \item $C_{\text{consensus}}$: validation committee and quorum rule.
+  \item $C_{\text{governance}}$: escalation and arbitration requirements.
+\end{itemize}
+
+Deviation from $\mathcal{B}(c)$ invalidates the transaction.
+
+Fig.~\ref{fig:binding-mapping} illustrates the deterministic binding between transaction class and the corresponding cryptographic, validation, and governance policies enforced by the protocol.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{binding_mapping_refined.png}
+\caption{Deterministic criticality-binding mapping $\mathcal{B}(c)$ from transaction class to cryptographic, consensus, and governance policy triple.}
+\label{fig:binding-mapping}
+\end{figure}
+\subsection{Binding Policy Matrix}
+\label{sec:binding-matrix}
+
+\begin{table*}[t]
+\centering
+\caption{Criticality-Binding Policy Matrix $\mathcal{B}(c)$ (protocol-enforced).}
+\label{tab:binding-matrix}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.2cm} p{3.4cm} p{3.7cm} p{2.6cm} p{3.9cm}}
+\hline
+\textbf{Class $c$} &
+\textbf{$C_{\text{crypto}}$} &
+\textbf{$C_{\text{consensus}}$} &
+\textbf{Quorum $q_c$} &
+\textbf{$C_{\text{governance}}$} \\
+\hline
+
+\textsf{Continuous} &
+Class-bound classical signature over $H(tx\parallel c\parallel \textsf{policy\_id})$ &
+Fast-path DAG validation; checkpoint anchor required &
+DAG threshold $k_D$ + checkpoint inclusion &
+No arbitration by default; escalate only if $\mathcal{E}(tx)=1$ \\
+
+\textsf{Sometimes} &
+Class-bound classical signature + committee attestation &
+Ordinance Architect committee validation $V(tx)=O$ &
+$q_{\textsf{Sometimes}} \ge 2f_O+1$ &
+Escalate to Judiciary arbitration if $\mathcal{E}(tx)=1$ \\
+
+\textsf{Once} &
+Strengthened signature policy (recommended PQ option) + committee attestation &
+Judiciary committee validation $V(tx)=J$ &
+$q_{\textsf{Once}} \ge 2f_J+1$ &
+Mandatory audit anchor; escalate if conflict evidence \\
+
+\textsf{Disputed} &
+Strongest signature policy (recommended PQ + multi-signature quorum) &
+Arbitration committee $A(tx) \subseteq J$ &
+$q_{\textsf{Disputed}} \ge 2f_A+1$ &
+Mandatory arbitration; Custodian checkpoint anchoring required \\
+\hline
+\end{tabular}%
+}
+\vspace{2mm}
+\begin{flushleft}
+\footnotesize \textbf{Notes:} $f_O, f_J, f_A$ denote tolerated Byzantine nodes within the Ordinance, Judiciary, and Arbitration committees respectively. $k_D$ is a protocol parameter (Section~IV-A) instantiated in evaluation (Section~\ref{sec:evaluation}).
+\end{flushleft}
+\end{table*}
+
+\subsection{Cryptographic Enforcement (Class Immutability)}
+\label{sec:crypto-enforcement}
+
+\begin{equation}
+\sigma = \textsf{Sign}_{sk}\big(H(\textsf{payload} \parallel c \parallel \textsf{policy\_id})\big).
+\label{eq:crypto-binding}
+\end{equation}
+
+Validators recompute $c$ using Eq.~\eqref{eq:classify} and reject any transaction where the recomputed value does not match the signed field $c$ in Eq.~\eqref{eq:envelope}. This ensures the class is immutable and resistant to unauthorized reclassification.
+
+\subsection{Consensus-Path Enforcement and Finality}
+\label{sec:path-finality}
+
+Finalization requires:
+
+\begin{enumerate}
+  \item Path compliance,
+  \item $|\Sigma_{V(tx)}|\ge q_c$,
+  \item Arbitration quorum if $\mathcal{E}(tx)=1$,
+  \item Custodian checkpoint inclusion.
+\end{enumerate}
+
+\subsection{Escalation Trigger and Monotonic Enforcement}
+\label{sec:escalation}
+
+We define a binary escalation function:
+\begin{equation}
+\mathcal{E}(tx)\in\{0,1\}.
+\end{equation}
+
+\noindent\textbf{Escalation semantics.}
+\begin{itemize}
+    \item If $c=\textsf{Disputed}$, then $\mathcal{E}(tx)=1$ and arbitration is mandatory.
+    \item If $c\neq \textsf{Disputed}$, escalation may be triggered due to anomaly evidence or policy violation.
+\end{itemize}
+
+\noindent In evaluation (Section~VIII), non-disputed transactions escalate probabilistically with parameter $p$ to model rare dispute scenarios and stress-test arbitration overhead.
+
+\noindent\textbf{Monotonicity.} Escalation is monotonic:
+\begin{equation}
+c_i \rightarrow c_j \text{ only if }
+\textsf{SecurityLevel}(c_j) > \textsf{SecurityLevel}(c_i).
+\end{equation}
+\subsection{Composition: From Multi-Lane Decisions to One Canonical State}
+\label{sec:composition}
+
+The proposed architecture handles concurrent multi-lane processing while maintaining a single canonical ledger state $S$. Decisions from different validation lanes are composed through periodic checkpointing by Custodian nodes.
+
+\paragraph{Checkpoint Structure.}
+A checkpoint commitment $\textsf{CP}_t$ at epoch $t$ binds all finalized decisions across all lanes into a single global state root:
+\begin{equation}
+\textsf{CP}_t = H(\textsf{state\_root}_t \parallel D_t \parallel L_t \parallel A_t),
+\label{eq:checkpoint}
+\end{equation}
+where $\textsf{state\_root}_t$ is the Merkle root of the global state, $D_t$ is the DAG log digest, $L_t$ is the committee validation log digest, and $A_t$ is the arbitration log digest. This construction ensures that multi-lane decisions are periodically anchored into a canonical and auditable history.
+
+\paragraph{Lane Composition and Finality.}
+To prevent conflicting lane outcomes (e.g., double-spending across different lanes), all transactions are serialized against the latest state root at the time of finalization. Once a Custodian committee forms a checkpoint certificate (satisfying $2f+1$ quorum over $n \ge 3f+1$ nodes), the transactions included in the digests are considered irrevocably finalized and globally safety-protected. Conflicting decisions across lanes are detected during state transition if they violate atomicity or double-spending invariants, in which case the subsequent transaction is rejected.
+
+\subsection{Protocol 1: Security-Enforced Processing}
+\label{sec:protocol1}
+
+\begin{algorithm}[t]
+\caption{Security-Enforced Processing Under $\mathcal{B}(c)$}
+\label{alg:process-tx}
+\KwIn{$tx=(\textsf{tx\_body},\textsf{op},\textsf{ctx},\sigma)$}
+\KwOut{Accept/Reject; proof $\Pi(tx)$}
+$c \leftarrow \textsf{Classify}(\textsf{op},\textsf{ctx})$\;
+\If{$c$ invalid}{\Return Reject}
+Verify signature via Eq.~\eqref{eq:crypto-binding} and class identifier via Eq.~\eqref{eq:classify}\;
+Select committee $V(tx)$ and quorum $q_c$\;
+Route to mandated validation family\;
+Collect $\Sigma_{V(tx)}$\;
+\If{$|\Sigma_{V(tx)}|<q_c$}{\Return Pending}
+\If{$c=\textsf{Disputed}$ \textbf{or} $\mathcal{E}(tx)=1$}{
+  Invoke arbitration committee $A(tx)$\;
+  Collect $\Sigma_{A(tx)}$\;
+  \If{$|\Sigma_{A(tx)}|<q_{\textsf{Disputed}}$}{\Return Unresolved}
+}
+Wait for checkpoint commitment $\textsf{CP}_t$ defined in Eq.~\eqref{eq:checkpoint}\;
+\Return Accept\;
+\end{algorithm}

@@ -1,0 +1,4 @@
+scale,method,n_nodes,lambda_tps,escalation_prob,byzantine_frac,throughput_tps_mean,latency_p50_ms_mean,latency_p95_ms_mean,latency_p99_ms_mean,latency_p95_continuous_ms_mean,latency_p95_sometimes_ms_mean,latency_p95_once_ms_mean,latency_p95_disputed_ms_mean,finalization_rate_mean
+1.0,binding,100,600,0.02,0.1,595.482,560.493,1023.191,16122.651,986.975,1016.075,1012.612,22745.613,0.999969
+5.0,binding,100,600,0.02,0.1,591.245,559.955,1022.427,23132.965,985.084,1013.107,1019.745,30474.381,0.999969
+10.0,binding,100,600,0.02,0.1,589.8,561.152,1022.709,20713.977,985.032,1013.313,1016.778,27931.454,0.999969

@@ -1,0 +1,3541 @@
+.
+├── .DS_Store
+├── .gitignore
+├── DIRECTORY_TREE.txt
+├── Ieee_ojcs-3
+│   ├── .DS_Store
+│   ├── Criticality-Binding-Ledger-Architecture.png
+│   ├── Discussion.tex
+│   ├── End-to-End-Processing-Sequence.png
+│   ├── Future-Work.tex
+│   ├── Governance Isolation-Committee-Overlap-Schematic.png
+│   ├── Limitations.tex
+│   ├── PQC Sensitivity-Disputed-Tail-Latency-vs-Cost-Scaling .png
+│   ├── Per-Class-Latency-Distribution.png
+│   ├── Threat-Model-Protocol-Defense-Mapping.png
+│   ├── abstract.tex
+│   ├── background and relatedwork.tex
+│   ├── baseline_comparison_latency_lambda600.png
+│   ├── bibliography.tex
+│   ├── binding_mapping_refined.png
+│   ├── build
+│   │   └── main.log
+│   ├── byzantine_sweep_misfinalization.png
+│   ├── capacity_region.png
+│   ├── checkpoint_sweep_p95_tradeoff.png
+│   ├── complexity-analysis.tex
+│   ├── complexity_comparison_final_clean.png
+│   ├── conclusion.tex
+│   ├── criticality-binding-ledger-framework.tex
+│   ├── government-layer isolation and arbitration protocol.tex
+│   ├── impersonate.pdf
+│   ├── introduction.tex
+│   ├── main.tex
+│   ├── network_topology_refined.png
+│   ├── performance-evaluation.tex
+│   ├── references.bib
+│   ├── security_capture_curve.png
+│   ├── security_hierarchy_refined2.png
+│   ├── system-model & threat-model.tex
+│   └── threats and security analysis.tex
+├── Ieee_ojcs-3.zip
+├── README.md
+├── REPRODUCE.md
+├── analysis
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-313.pyc
+│   │   └── plot_pack.cpython-313.pyc
+│   └── plot_pack.py
+├── archive_results
+│   ├── paper_figures
+│   │   ├── committee_tradeoff.pdf
+│   │   ├── committee_tradeoff.png
+│   │   ├── cost_accounting.pdf
+│   │   ├── cost_accounting.png
+│   │   ├── escalation_sensitivity.pdf
+│   │   ├── escalation_sensitivity.png
+│   │   ├── fig_committee_tradeoff.tex
+│   │   ├── fig_cost_accounting.tex
+│   │   ├── fig_escalation_sensitivity.tex
+│   │   ├── fig_interference.tex
+│   │   ├── fig_latency_distribution.tex
+│   │   ├── fig_load_distribution.tex
+│   │   ├── fig_load_scaling.tex
+│   │   ├── fig_microbench_calibration.tex
+│   │   ├── fig_network_heatmap.tex
+│   │   ├── fig_queue_coupling.tex
+│   │   ├── figure_index.txt
+│   │   ├── interference.pdf
+│   │   ├── interference.png
+│   │   ├── latency_distribution.pdf
+│   │   ├── latency_distribution.png
+│   │   ├── load_distribution.pdf
+│   │   ├── load_distribution.png
+│   │   ├── load_scaling.pdf
+│   │   ├── load_scaling.png
+│   │   ├── microbench_calibration.pdf
+│   │   ├── microbench_calibration.png
+│   │   ├── network_heatmap.pdf
+│   │   ├── network_heatmap.png
+│   │   ├── queue_coupling.pdf
+│   │   └── queue_coupling.png
+│   ├── paper_tables
+│   │   └── system_comparison.tex
+│   ├── results
+│   │   ├── adversary_sweep
+│   │   │   └── 20260304_014249
+│   │   │       ├── metadata.json
+│   │   │       └── summary.csv
+│   │   ├── attack_spec_table.csv
+│   │   ├── baseline_comparison
+│   │   │   └── 20260304_014249
+│   │   │       ├── metadata.json
+│   │   │       ├── raw_runs.csv
+│   │   │       └── summary.csv
+│   │   ├── calibration
+│   │   │   ├── figures
+│   │   │   │   ├── service_time_ratio_vs_committee_size.pdf
+│   │   │   │   └── service_time_ratio_vs_committee_size.png
+│   │   │   └── microbench_calibration.csv
+│   │   ├── committee_sweep
+│   │   │   └── 20260304_014050
+│   │   │       ├── O13_J19_A19
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── O13_J25_A19
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── O19_J25_A25
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── O25_J13_A25
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── O25_J31_A25
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── O7_J13_A13
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── metadata.json
+│   │   │       ├── plots
+│   │   │       │   ├── bytes_per_tx_vs_committee_size.pdf
+│   │   │       │   ├── bytes_per_tx_vs_committee_size.png
+│   │   │       │   ├── crypto_time_per_tx_vs_committee_size.pdf
+│   │   │       │   ├── crypto_time_per_tx_vs_committee_size.png
+│   │   │       │   ├── max_median_load_ratio_vs_committee_size.pdf
+│   │   │       │   ├── max_median_load_ratio_vs_committee_size.png
+│   │   │       │   ├── messages_per_tx_vs_committee_size.pdf
+│   │   │       │   ├── messages_per_tx_vs_committee_size.png
+│   │   │       │   ├── p95_latency_vs_committee_size.pdf
+│   │   │       │   └── p95_latency_vs_committee_size.png
+│   │   │       └── summary.csv
+│   │   ├── figures
+│   │   │   ├── baseline_comparison_lambda10.png
+│   │   │   ├── baseline_comparison_lambda600.png
+│   │   │   ├── baseline_comparison_latency.pdf
+│   │   │   ├── baseline_comparison_latency.png
+│   │   │   ├── baseline_comparison_latency_lambda10.pdf
+│   │   │   ├── baseline_comparison_latency_lambda10.png
+│   │   │   ├── baseline_comparison_latency_lambda600.pdf
+│   │   │   ├── baseline_comparison_latency_lambda600.png
+│   │   │   ├── byzantine_binding_finalization_vs_param.pdf
+│   │   │   ├── byzantine_binding_finalization_vs_param.png
+│   │   │   ├── byzantine_binding_p95_latency_vs_param.pdf
+│   │   │   ├── byzantine_binding_p95_latency_vs_param.png
+│   │   │   ├── byzantine_binding_p99_latency_vs_param.pdf
+│   │   │   ├── byzantine_binding_p99_latency_vs_param.png
+│   │   │   ├── byzantine_binding_throughput_vs_param.pdf
+│   │   │   ├── byzantine_binding_throughput_vs_param.png
+│   │   │   ├── byzantine_noiso_finalization_vs_param.pdf
+│   │   │   ├── byzantine_noiso_finalization_vs_param.png
+│   │   │   ├── byzantine_noiso_p95_latency_vs_param.pdf
+│   │   │   ├── byzantine_noiso_p95_latency_vs_param.png
+│   │   │   ├── byzantine_noiso_p99_latency_vs_param.pdf
+│   │   │   ├── byzantine_noiso_p99_latency_vs_param.png
+│   │   │   ├── byzantine_noiso_throughput_vs_param.pdf
+│   │   │   ├── byzantine_noiso_throughput_vs_param.png
+│   │   │   ├── byzantine_sweep_capture_risk.pdf
+│   │   │   ├── byzantine_sweep_capture_risk.png
+│   │   │   ├── byzantine_sweep_finalization.pdf
+│   │   │   ├── byzantine_sweep_finalization.png
+│   │   │   ├── byzantine_sweep_misfinalization.pdf
+│   │   │   ├── byzantine_sweep_misfinalization.png
+│   │   │   ├── byzantine_sweep_unresolved.pdf
+│   │   │   ├── byzantine_sweep_unresolved.png
+│   │   │   ├── checkpoint_sweep_p95_tradeoff.pdf
+│   │   │   ├── checkpoint_sweep_p95_tradeoff.png
+│   │   │   ├── checkpoint_sweep_p99_tradeoff.pdf
+│   │   │   ├── checkpoint_sweep_p99_tradeoff.png
+│   │   │   ├── disputed_tail_vs_escalation.pdf
+│   │   │   ├── disputed_tail_vs_escalation.png
+│   │   │   ├── finalization_vs_param.pdf
+│   │   │   ├── finalization_vs_param.png
+│   │   │   ├── latency_by_class.pdf
+│   │   │   ├── latency_by_class.png
+│   │   │   ├── mean_latency_vs_param.pdf
+│   │   │   ├── mean_latency_vs_param.png
+│   │   │   ├── p95_latency_vs_param.pdf
+│   │   │   ├── p95_latency_vs_param.png
+│   │   │   ├── p99_latency_vs_param.pdf
+│   │   │   ├── p99_latency_vs_param.png
+│   │   │   ├── throughput_vs_param.pdf
+│   │   │   └── throughput_vs_param.png
+│   │   ├── load_sweep
+│   │   │   └── 20260304_012140
+│   │   │       ├── baseline
+│   │   │       │   ├── lambda_100
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1000
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1200
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1500
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_200
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_2000
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_400
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_600
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   └── lambda_800
+│   │   │       │       ├── metadata.json
+│   │   │       │       ├── raw_runs.csv
+│   │   │       │       └── summary.csv
+│   │   │       ├── disputed_0.05
+│   │   │       │   ├── lambda_100
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1000
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1200
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1500
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_200
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_2000
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_400
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_600
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   └── lambda_800
+│   │   │       │       ├── metadata.json
+│   │   │       │       ├── raw_runs.csv
+│   │   │       │       └── summary.csv
+│   │   │       ├── disputed_0.1
+│   │   │       │   ├── lambda_100
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1000
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1200
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_1500
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_200
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_2000
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_400
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   ├── lambda_600
+│   │   │       │   │   ├── metadata.json
+│   │   │       │   │   ├── raw_runs.csv
+│   │   │       │   │   └── summary.csv
+│   │   │       │   └── lambda_800
+│   │   │       │       ├── metadata.json
+│   │   │       │       ├── raw_runs.csv
+│   │   │       │       └── summary.csv
+│   │   │       ├── metadata.json
+│   │   │       ├── plots
+│   │   │       │   ├── anchored_p95_vs_lambda.pdf
+│   │   │       │   ├── anchored_p95_vs_lambda.png
+│   │   │       │   ├── anchored_p99_vs_lambda.pdf
+│   │   │       │   ├── anchored_p99_vs_lambda.png
+│   │   │       │   ├── goodput_vs_lambda_baseline.pdf
+│   │   │       │   ├── goodput_vs_lambda_baseline.png
+│   │   │       │   ├── goodput_vs_lambda_disputed_0.05.pdf
+│   │   │       │   ├── goodput_vs_lambda_disputed_0.05.png
+│   │   │       │   ├── goodput_vs_lambda_disputed_0.1.pdf
+│   │   │       │   ├── goodput_vs_lambda_disputed_0.1.png
+│   │   │       │   ├── local_p95_vs_lambda.pdf
+│   │   │       │   ├── local_p95_vs_lambda.png
+│   │   │       │   ├── queue_depth_vs_time_representative.pdf
+│   │   │       │   └── queue_depth_vs_time_representative.png
+│   │   │       └── summary.csv
+│   │   ├── microbench
+│   │   │   ├── hotstuff_results.csv
+│   │   │   └── pbft_results.csv
+│   │   ├── network_sweep
+│   │   │   └── 20260304_013413
+│   │   │       ├── metadata.json
+│   │   │       ├── plots
+│   │   │       │   ├── p95_latency_heatmap_rtt_vs_loss.pdf
+│   │   │       │   ├── p95_latency_heatmap_rtt_vs_loss.png
+│   │   │       │   ├── p95_vs_bandwidth.pdf
+│   │   │       │   ├── p95_vs_bandwidth.png
+│   │   │       │   ├── p95_vs_jitter.pdf
+│   │   │       │   ├── p95_vs_jitter.png
+│   │   │       │   ├── timeout_rate_heatmap_rtt_vs_loss.pdf
+│   │   │       │   └── timeout_rate_heatmap_rtt_vs_loss.png
+│   │   │       ├── rtt10_j5_l0.001_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt10_j5_l0.005_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt10_j5_l0.01_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt10_j5_l0.0_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt120_j5_l0.001_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt120_j5_l0.005_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt120_j5_l0.01_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt120_j5_l0.0_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt30_j5_l0.001_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt30_j5_l0.005_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt30_j5_l0.01_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt30_j5_l0.0_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j0_l0.001_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j20_l0.001_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.001_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.005_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.005_bw100Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.005_bw10Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.005_bwinf
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.01_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       ├── rtt60_j5_l0.0_bw1000Mbps
+│   │   │       │   ├── metadata.json
+│   │   │       │   ├── raw_runs.csv
+│   │   │       │   └── summary.csv
+│   │   │       └── summary.csv
+│   │   ├── pqc_sensitivity
+│   │   │   ├── figures
+│   │   │   │   ├── p95_latency_by_class_vs_pqc_scale.pdf
+│   │   │   │   ├── p95_latency_by_class_vs_pqc_scale.png
+│   │   │   │   ├── p95_latency_vs_pqc_scale.pdf
+│   │   │   │   └── p95_latency_vs_pqc_scale.png
+│   │   │   ├── summary_pqc_sensitivity.csv
+│   │   │   ├── x1
+│   │   │   │   ├── config_used.yaml
+│   │   │   │   ├── figures
+│   │   │   │   └── tables
+│   │   │   │       ├── results.json
+│   │   │   │       └── tx_results.csv
+│   │   │   ├── x10
+│   │   │   │   ├── config_used.yaml
+│   │   │   │   ├── figures
+│   │   │   │   └── tables
+│   │   │   │       ├── results.json
+│   │   │   │       └── tx_results.csv
+│   │   │   └── x5
+│   │   │       ├── config_used.yaml
+│   │   │       ├── figures
+│   │   │       └── tables
+│   │   │           ├── results.json
+│   │   │           └── tx_results.csv
+│   │   └── tables
+│   │       ├── baseline_comparison.csv
+│   │       ├── baseline_comparison_lambda10.csv
+│   │       ├── baseline_comparison_lambda600.csv
+│   │       ├── baseline_comparison_lambda600_clean.csv
+│   │       ├── byzantine_capture_binding_summary.csv
+│   │       ├── byzantine_capture_binding_summary_by_class.csv
+│   │       ├── byzantine_capture_no_isolation_summary.csv
+│   │       ├── byzantine_capture_no_isolation_summary_by_class.csv
+│   │       ├── byzantine_sweep_binding_summary.csv
+│   │       ├── byzantine_sweep_binding_summary_by_class.csv
+│   │       ├── byzantine_sweep_no_isolation_summary.csv
+│   │       ├── byzantine_sweep_no_isolation_summary_by_class.csv
+│   │       ├── checkpoint_sweep_summary.csv
+│   │       ├── checkpoint_sweep_summary_by_class.csv
+│   │       ├── crypto_bench.csv
+│   │       ├── crypto_bench.json
+│   │       ├── escalation_sweep_summary.csv
+│   │       ├── escalation_sweep_summary_by_class.csv
+│   │       ├── summary.csv
+│   │       ├── summary_by_class.csv
+│   │       └── summary_ci.csv
+│   ├── results_for_chatgpt
+│   │   ├── adversary_sweep_metadata.json
+│   │   ├── adversary_sweep_summary.csv
+│   │   ├── attack_spec_table.csv
+│   │   ├── baseline_comparison.csv
+│   │   ├── baseline_comparison_lambda600_clean.csv
+│   │   ├── baseline_comparison_metadata.json
+│   │   ├── baseline_comparison_summary.csv
+│   │   ├── byzantine_capture_binding_summary.csv
+│   │   ├── byzantine_capture_no_isolation_summary.csv
+│   │   ├── byzantine_sweep_binding_summary.csv
+│   │   ├── byzantine_sweep_misfinalization.png
+│   │   ├── byzantine_sweep_no_isolation_summary.csv
+│   │   ├── checkpoint_sweep_summary.csv
+│   │   ├── checkpoint_sweep_summary_by_class.csv
+│   │   ├── committee_sweep_bytes_per_tx_vs_committee_size.pdf
+│   │   ├── committee_sweep_bytes_per_tx_vs_committee_size.png
+│   │   ├── committee_sweep_crypto_time_per_tx_vs_committee_size.pdf
+│   │   ├── committee_sweep_crypto_time_per_tx_vs_committee_size.png
+│   │   ├── committee_sweep_max_median_load_ratio_vs_committee_size.pdf
+│   │   ├── committee_sweep_max_median_load_ratio_vs_committee_size.png
+│   │   ├── committee_sweep_messages_per_tx_vs_committee_size.pdf
+│   │   ├── committee_sweep_messages_per_tx_vs_committee_size.png
+│   │   ├── committee_sweep_metadata.json
+│   │   ├── committee_sweep_p95_latency_vs_committee_size.pdf
+│   │   ├── committee_sweep_p95_latency_vs_committee_size.png
+│   │   ├── committee_sweep_summary.csv
+│   │   ├── committee_tradeoff.png
+│   │   ├── crypto_bench.csv
+│   │   ├── crypto_bench.json
+│   │   ├── disputed_tail_vs_escalation.png
+│   │   ├── escalation_sensitivity.png
+│   │   ├── escalation_sweep_summary.csv
+│   │   ├── escalation_sweep_summary_by_class.csv
+│   │   ├── figures_index.txt
+│   │   ├── hotstuff_results.csv
+│   │   ├── interference.png
+│   │   ├── latency_distribution.png
+│   │   ├── load_scaling.png
+│   │   ├── load_sweep_anchored_p95_vs_lambda.pdf
+│   │   ├── load_sweep_anchored_p95_vs_lambda.png
+│   │   ├── load_sweep_anchored_p99_vs_lambda.pdf
+│   │   ├── load_sweep_anchored_p99_vs_lambda.png
+│   │   ├── load_sweep_goodput_vs_lambda_baseline.pdf
+│   │   ├── load_sweep_goodput_vs_lambda_baseline.png
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.05.pdf
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.05.png
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.1.pdf
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.1.png
+│   │   ├── load_sweep_local_p95_vs_lambda.pdf
+│   │   ├── load_sweep_local_p95_vs_lambda.png
+│   │   ├── load_sweep_metadata.json
+│   │   ├── load_sweep_queue_depth_vs_time_representative.pdf
+│   │   ├── load_sweep_queue_depth_vs_time_representative.png
+│   │   ├── load_sweep_summary.csv
+│   │   ├── microbench_calibration.csv
+│   │   ├── microbench_calibration.png
+│   │   ├── network_heatmap.png
+│   │   ├── network_sweep_metadata.json
+│   │   ├── network_sweep_p95_latency_heatmap_rtt_vs_loss.pdf
+│   │   ├── network_sweep_p95_latency_heatmap_rtt_vs_loss.png
+│   │   ├── network_sweep_p95_vs_bandwidth.pdf
+│   │   ├── network_sweep_p95_vs_bandwidth.png
+│   │   ├── network_sweep_p95_vs_jitter.pdf
+│   │   ├── network_sweep_p95_vs_jitter.png
+│   │   ├── network_sweep_summary.csv
+│   │   ├── network_sweep_timeout_rate_heatmap_rtt_vs_loss.pdf
+│   │   ├── network_sweep_timeout_rate_heatmap_rtt_vs_loss.png
+│   │   ├── pbft_results.csv
+│   │   ├── queue_coupling.png
+│   │   ├── results_pack.txt
+│   │   ├── summary.csv
+│   │   ├── summary_by_class.csv
+│   │   ├── summary_ci.csv
+│   │   └── summary_pqc_sensitivity.csv
+│   ├── results_for_chatgpt_updated
+│   │   ├── adversary_sweep_metadata.json
+│   │   ├── adversary_sweep_summary.csv
+│   │   ├── baseline_comparison_metadata.json
+│   │   ├── baseline_comparison_summary.csv
+│   │   ├── byzantine_sweep_binding.csv
+│   │   ├── byzantine_sweep_noiso.csv
+│   │   ├── checkpoint_sweep.csv
+│   │   ├── committee_sweep_bytes_per_tx_vs_committee_size.pdf
+│   │   ├── committee_sweep_bytes_per_tx_vs_committee_size.png
+│   │   ├── committee_sweep_metadata.json
+│   │   ├── committee_sweep_summary.csv
+│   │   ├── crypto_bench.csv
+│   │   ├── escalation_sweep.csv
+│   │   ├── figures_index_updated.txt
+│   │   ├── load_sweep_anchored_p95_vs_lambda.pdf
+│   │   ├── load_sweep_anchored_p95_vs_lambda.png
+│   │   ├── load_sweep_anchored_p99_vs_lambda.pdf
+│   │   ├── load_sweep_anchored_p99_vs_lambda.png
+│   │   ├── load_sweep_goodput_vs_lambda_baseline.pdf
+│   │   ├── load_sweep_goodput_vs_lambda_baseline.png
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.05.pdf
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.05.png
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.1.pdf
+│   │   ├── load_sweep_goodput_vs_lambda_disputed_0.1.png
+│   │   ├── load_sweep_local_p95_vs_lambda.pdf
+│   │   ├── load_sweep_local_p95_vs_lambda.png
+│   │   ├── load_sweep_metadata.json
+│   │   ├── load_sweep_queue_depth_vs_time_representative.pdf
+│   │   ├── load_sweep_queue_depth_vs_time_representative.png
+│   │   ├── load_sweep_summary.csv
+│   │   ├── microbench_hotstuff.csv
+│   │   ├── microbench_pbft.csv
+│   │   ├── network_sweep_metadata.json
+│   │   ├── network_sweep_p95_latency_heatmap_rtt_vs_loss.pdf
+│   │   ├── network_sweep_p95_latency_heatmap_rtt_vs_loss.png
+│   │   ├── network_sweep_p95_vs_bandwidth.pdf
+│   │   ├── network_sweep_p95_vs_bandwidth.png
+│   │   ├── network_sweep_p95_vs_jitter.pdf
+│   │   ├── network_sweep_p95_vs_jitter.png
+│   │   ├── network_sweep_summary.csv
+│   │   ├── network_sweep_timeout_rate_heatmap_rtt_vs_loss.pdf
+│   │   ├── network_sweep_timeout_rate_heatmap_rtt_vs_loss.png
+│   │   ├── pqc_sensitivity.csv
+│   │   └── results_pack_updated.txt
+│   ├── results_pre_clean_20250304
+│   │   ├── adversary_sweep
+│   │   ├── baseline_comparison
+│   │   ├── committee_sweep
+│   │   ├── escalation_sweep
+│   │   ├── figures
+│   │   ├── load_sweep
+│   │   ├── microbench
+│   │   ├── network_sweep
+│   │   └── tables
+│   └── runs
+│       ├── binding_016fa92483da_20260228_223027_427107
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_020a53fccb7d_20260228_222836_233587
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_020a53fccb7d_20260228_223717_138672
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0237a973d0c8_20260228_221542_359481
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0237a973d0c8_20260228_222211_947872
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0237a973d0c8_20260228_222300_664171
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0237a973d0c8_20260228_222544_032948
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0237a973d0c8_20260228_223505_600519
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0237a973d0c8_20260228_224841_816185
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_02879b8a8866_20260228_222822_170673
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_02879b8a8866_20260228_223703_146883
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0293ff154b79_20260228_223008_147457
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_04c444c857a4_20260228_221545_064713
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_04c444c857a4_20260228_222214_626955
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_04c444c857a4_20260228_222303_326316
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_04c444c857a4_20260228_222546_702415
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_04c444c857a4_20260228_223508_428915
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_04c444c857a4_20260228_224844_449863
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0820486656ca_20260228_222812_391814
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0820486656ca_20260228_223653_436127
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_09aeddb7798f_20260228_222948_952618
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0ad359112efd_20260228_223004_009250
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0b1c62539efd_20260228_221544_135406
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0b1c62539efd_20260228_222213_736114
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0b1c62539efd_20260228_222302_442402
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0b1c62539efd_20260228_222545_822777
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0b1c62539efd_20260228_223507_509638
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0b1c62539efd_20260228_224843_580602
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0c8ed7e3135c_20260228_221540_873083
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0c8ed7e3135c_20260228_222210_444860
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0c8ed7e3135c_20260228_222259_169917
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0c8ed7e3135c_20260228_222542_521618
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0c8ed7e3135c_20260228_223504_096372
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_0c8ed7e3135c_20260228_224840_310041
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_11bacbe0012f_20260228_222824_969669
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_11bacbe0012f_20260228_223705_969749
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1402d085d2d7_20260228_221606_364990
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1402d085d2d7_20260228_222236_260771
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1402d085d2d7_20260228_222325_380852
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1402d085d2d7_20260228_222608_297883
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1402d085d2d7_20260228_223530_468331
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1402d085d2d7_20260228_224906_048757
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_14d3bae17b82_20260228_222947_604651
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_16b066e5b31c_20260303_190118_026484
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_16b066e5b31c_20260303_191827_223621
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1780bab3eb54_20260228_222758_429626
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1780bab3eb54_20260228_223639_510940
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_19b7dff8ab23_20260228_223002_638670
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1a8acf9e274d_20260228_222833_466258
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1a8acf9e274d_20260228_223714_357993
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_1d37dd23077f_20260228_223017_775394
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2051d92e6ac9_20260228_222813_789195
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2051d92e6ac9_20260228_223654_835184
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_21cb2fd71e19_20260228_221550_492346
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_21cb2fd71e19_20260228_222220_052160
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_21cb2fd71e19_20260228_222308_827537
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_21cb2fd71e19_20260228_222552_177940
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_21cb2fd71e19_20260228_223513_942971
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_21cb2fd71e19_20260228_224849_794113
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_25f2f96f6df6_20260228_223010_882522
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2b248852c19c_20260228_222810_969231
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2b248852c19c_20260228_223651_992737
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2fb1796b053f_20260228_221540_454178
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2fb1796b053f_20260228_222210_000163
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2fb1796b053f_20260228_222258_745833
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2fb1796b053f_20260228_222542_071755
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2fb1796b053f_20260228_223503_648337
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_2fb1796b053f_20260228_224839_892786
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3333d33298c2_20260228_222820_794389
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3333d33298c2_20260228_223701_788237
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_349d023b784a_20260228_222806_791398
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_349d023b784a_20260228_223647_807249
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3dae32ddfe8c_20260301_021618_495669
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3e42efab5f27_20260228_222759_846196
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3e42efab5f27_20260228_223640_888616
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3ee21df7dc2b_20260228_222801_256189
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_3ee21df7dc2b_20260228_223642_274878
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_415be3b7b6f1_20260228_222955_761881
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_42eb039f8cce_20260228_221543_258771
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_42eb039f8cce_20260228_222212_844934
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_42eb039f8cce_20260228_222301_559567
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_42eb039f8cce_20260228_222544_935583
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_42eb039f8cce_20260228_223506_574142
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_42eb039f8cce_20260228_224842_703204
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_43f7917c1837_20260228_222829_250023
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_43f7917c1837_20260228_223710_143383
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_44126b832e5c_20260228_222823_563920
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_44126b832e5c_20260228_223704_579603
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4625f41cf8b4_20260228_221541_526545
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4625f41cf8b4_20260228_222211_107342
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4625f41cf8b4_20260228_222259_829555
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4625f41cf8b4_20260228_222543_190073
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4625f41cf8b4_20260228_223504_768165
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4625f41cf8b4_20260228_224840_989886
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_481a2b3acd20_20260228_222808_194392
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_481a2b3acd20_20260228_223649_183423
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4bbbba24cb39_20260228_223001_231334
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4c056ff7df2e_20260228_222751_147484
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_4c056ff7df2e_20260228_223632_248502
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54595553e0bb_20260228_221541_111065
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54595553e0bb_20260228_222210_686880
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54595553e0bb_20260228_222259_408503
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54595553e0bb_20260228_222542_767442
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54595553e0bb_20260228_223504_345020
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54595553e0bb_20260228_224840_550490
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54f8f2eb71c5_20260228_222756_810937
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_54f8f2eb71c5_20260228_223638_113155
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_55d9c8b69f8d_20260228_221551_892194
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_55d9c8b69f8d_20260228_222221_442141
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_55d9c8b69f8d_20260228_222310_258244
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_55d9c8b69f8d_20260228_222553_564460
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_55d9c8b69f8d_20260228_223515_349395
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_55d9c8b69f8d_20260228_224851_185732
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_561e9d3f255b_20260228_221554_601514
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_561e9d3f255b_20260228_222224_183561
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_561e9d3f255b_20260228_222313_071506
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_561e9d3f255b_20260228_222556_318388
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_561e9d3f255b_20260228_223518_201402
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_561e9d3f255b_20260228_224853_906816
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_58507db1ce37_20260228_222805_445002
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_58507db1ce37_20260228_223646_437742
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_59fed96612e6_20260228_223006_748977
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_5f893aa20026_20260228_221556_455235
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_5f893aa20026_20260228_222226_083655
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_5f893aa20026_20260228_222314_998700
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_5f893aa20026_20260228_222558_221599
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_5f893aa20026_20260228_223520_134130
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_5f893aa20026_20260228_224855_774750
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6374473b8ff5_20260228_221546_803231
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6374473b8ff5_20260228_222216_398801
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6374473b8ff5_20260228_222305_150098
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6374473b8ff5_20260228_222548_477236
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6374473b8ff5_20260228_223510_213482
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6374473b8ff5_20260228_224846_207357
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_63eaf43a2991_20260228_222804_051653
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_63eaf43a2991_20260228_223645_049019
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_650468aec3db_20260228_223032_870561
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_65a80589af74_20260228_222815_140706
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_65a80589af74_20260228_223656_214016
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6c8a304024fb_20260228_221540_664386
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6c8a304024fb_20260228_222210_229218
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6c8a304024fb_20260228_222258_959899
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6c8a304024fb_20260228_222542_307788
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6c8a304024fb_20260228_223503_882904
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_6c8a304024fb_20260228_224840_101766
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_71d6d2586f64_20260228_222819_336772
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_71d6d2586f64_20260228_223700_387438
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_72c1168503be_20260301_023038_430773
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_72c1168503be_20260301_235714_184726
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_72c1168503be_20260302_001619_373853
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_72c1168503be_20260303_190341_165150
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7645d9c58274_20260228_222840_470643
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7645d9c58274_20260228_223721_373821
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_77a2815d48ac_20260228_223019_157889
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_79af180c8510_20260228_223020_563412
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7ab0de9ee9ca_20260228_223024_628532
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7d819497642f_20260228_221549_089676
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7d819497642f_20260228_222218_633789
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7d819497642f_20260228_222307_437818
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7d819497642f_20260228_222550_785029
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7d819497642f_20260228_223512_570677
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_7d819497642f_20260228_224848_419750
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_821b6bb6b9e5_20260228_222954_370006
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_82666b511443_20260228_221545_912975
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_82666b511443_20260228_222215_485601
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_82666b511443_20260228_222304_226415
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_82666b511443_20260228_222547_560585
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_82666b511443_20260228_223509_301258
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_82666b511443_20260228_224845_292601
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_83929e02fad0_20260228_222752_505336
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_83929e02fad0_20260228_223633_689886
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_86ac011aaa94_20260228_222827_888776
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_86ac011aaa94_20260228_223708_789271
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_883d361f5463_20260228_221541_942885
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_883d361f5463_20260228_222211_528776
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_883d361f5463_20260228_222300_245741
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_883d361f5463_20260228_222543_609431
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_883d361f5463_20260228_223505_188615
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_883d361f5463_20260228_224841_406115
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_88cc90ec5a64_20260228_222834_875187
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_88cc90ec5a64_20260228_223715_781019
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_88d0ee826870_20260228_223009_510771
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8bd57df1397b_20260228_222957_138173
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8d8ec95c8013_20260228_221611_216140
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8d8ec95c8013_20260228_222241_325785
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8d8ec95c8013_20260228_222613_248761
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8d8ec95c8013_20260228_223535_364787
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8d8ec95c8013_20260228_224911_013818
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8f56d3e7b90a_20260228_221603_972949
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8f56d3e7b90a_20260228_222233_825815
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8f56d3e7b90a_20260228_222322_865371
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8f56d3e7b90a_20260228_222605_866130
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8f56d3e7b90a_20260228_223528_060274
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_8f56d3e7b90a_20260228_224903_572646
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_90db1e987fac_20260228_222746_905981
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_90db1e987fac_20260228_223628_104621
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_922c6568db0c_20260228_223016_401061
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_946028ea0861_20260228_223023_252502
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_9d8810af8035_20260228_222817_930108
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_9d8810af8035_20260228_223658_987720
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_9dc3e91f4e65_20260228_222841_888821
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_9dc3e91f4e65_20260228_223722_783804
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_9e8974526bdd_20260228_222318_662237
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_9e8974526bdd_20260228_222325_884934
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a131eb5f7c24_20260228_223015_020672
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a1cca0ca4ba3_20260228_223028_755064
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a26f878917b6_20260228_222826_414667
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a26f878917b6_20260228_223707_377170
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a8d9327ac2fa_20260228_221540_241585
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a8d9327ac2fa_20260228_222209_785308
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a8d9327ac2fa_20260228_222258_532990
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a8d9327ac2fa_20260228_222541_852354
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a8d9327ac2fa_20260228_223503_434488
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_a8d9327ac2fa_20260228_224839_678311
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_acb9ad221fb6_20260228_222755_317588
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_acb9ad221fb6_20260228_223636_673108
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_af06b5117cb4_20260228_222953_020892
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b116cd18faa8_20260228_223030_111756
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b58061a8273d_20260228_222753_900045
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b58061a8273d_20260228_223635_216386
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b5c5d232d6ab_20260228_221613_648389
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b5c5d232d6ab_20260228_222243_824585
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b5c5d232d6ab_20260228_222615_722293
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b5c5d232d6ab_20260228_223537_798415
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b5c5d232d6ab_20260228_224913_523552
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b6a43df64188_20260228_222959_831235
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b78e5015155b_20260228_222830_660574
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_b78e5015155b_20260228_223711_529355
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_bac94c548065_20260228_223034_316896
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_bc1acbacf035_20260228_222958_501576
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_bd328c1a4f32_20260228_222837_633675
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_bd328c1a4f32_20260228_223718_559174
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c0bb89f31a18_20260228_221540_019975
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c0bb89f31a18_20260228_222209_562960
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c0bb89f31a18_20260228_222258_315869
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c0bb89f31a18_20260228_222541_629734
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c0bb89f31a18_20260228_223503_206932
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c0bb89f31a18_20260228_224839_455497
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c5aa00395aa8_20260228_221558_343768
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c5aa00395aa8_20260228_222228_013375
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c5aa00395aa8_20260228_222316_907023
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c5aa00395aa8_20260228_222600_164885
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c5aa00395aa8_20260228_223522_103555
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c5aa00395aa8_20260228_224857_736314
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c94ca45f5e75_20260228_222839_028105
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c94ca45f5e75_20260228_223719_960875
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c991ca928c45_20260228_222809_576567
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_c991ca928c45_20260228_223650_565080
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_cc036661959c_20260228_221600_174081
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_cc036661959c_20260228_222229_882329
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_cc036661959c_20260228_222318_976275
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_cc036661959c_20260228_222602_027805
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_cc036661959c_20260228_223524_020804
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_cc036661959c_20260228_224859_644547
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d0813f8bb3e0_20260228_223021_901757
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d1d1aa73bc22_20260228_222950_317751
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d1e2c177ec50_20260228_222748_260456
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d1e2c177ec50_20260228_223629_427203
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d20f5e89e397_20260228_222816_537807
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d20f5e89e397_20260228_223657_597211
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d5902fbadfc1_20260228_222749_687237
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_d5902fbadfc1_20260228_223630_817790
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dcc20e24f3b7_20260228_221608_798388
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dcc20e24f3b7_20260228_222238_756082
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dcc20e24f3b7_20260228_222328_069853
+│       ├── binding_dcc20e24f3b7_20260228_222610_751374
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dcc20e24f3b7_20260228_223532_920375
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dcc20e24f3b7_20260228_224908_509270
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_de9626f00683_20260228_222832_056121
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_de9626f00683_20260228_223712_946106
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_df4b3b3f79f4_20260228_223026_023796
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dfb25469d91a_20260228_221542_786007
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dfb25469d91a_20260228_222212_373481
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dfb25469d91a_20260228_222301_086696
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dfb25469d91a_20260228_222544_460313
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dfb25469d91a_20260228_223506_050036
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_dfb25469d91a_20260228_224842_237030
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_e6a34f6d5e01_20260228_221602_061683
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_e6a34f6d5e01_20260228_222231_832364
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_e6a34f6d5e01_20260228_222320_925194
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_e6a34f6d5e01_20260228_222603_933880
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_e6a34f6d5e01_20260228_223526_102283
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_e6a34f6d5e01_20260228_224901_623101
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ed8370a6e012_20260228_221547_698227
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ed8370a6e012_20260228_222217_283794
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ed8370a6e012_20260228_222306_071804
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ed8370a6e012_20260228_222549_419214
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ed8370a6e012_20260228_223511_170897
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ed8370a6e012_20260228_224847_081568
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ee4632a5b775_20260228_223012_272584
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ef0f1f7d9311_20260228_223013_682197
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_f55d229dc001_20260228_222802_652489
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_f55d229dc001_20260228_223643_657095
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_fafd7396de03_20260228_222951_694204
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_fd31e9c6acf9_20260228_223005_411856
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_fef7cfd8b4ad_20260228_223031_463448
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ffa13ed38d29_20260228_221553_223329
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ffa13ed38d29_20260228_222222_801061
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ffa13ed38d29_20260228_222311_684485
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ffa13ed38d29_20260228_222554_921339
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ffa13ed38d29_20260228_223516_696965
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_ffa13ed38d29_20260228_224852_511860
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_001b8588355f_20260302_020631_670650
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_09fd2bb4f708_20260302_023046_202773
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_113a3fb7630c_20260302_023056_663072
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_210ace9b3364_20260302_020627_257237
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_3284fe5aefdb_20260302_023058_124794
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_334578ae10b3_20260302_020614_118857
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_347e7ff9ff62_20260302_020608_299813
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_3eea3c7bd392_20260302_023044_694047
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_3f3b9fb082a9_20260302_023101_139693
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_46e1455dc29d_20260302_023038_737455
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_471b20df9b75_20260302_020628_708022
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_49763a8575b8_20260302_023055_155979
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_4a2800a37db7_20260302_023043_188202
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_582ac04779ba_20260302_020606_846163
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_5dabd2203c97_20260302_020617_042578
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_60d4afdd1989_20260302_023031_355528
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_6af2acd8f058_20260302_023053_658541
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_6c34cc469f9b_20260302_020615_577099
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_74a410038f5c_20260302_020625_831772
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_7b65772c05ac_20260302_020624_351742
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_83130bd1d684_20260302_023050_650750
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_8cd1c0ca6098_20260302_023059_618881
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_8d98fd1091a7_20260302_020609_767639
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_907ab7b8d2a2_20260302_023047_692918
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_9440774544a9_20260302_020621_413852
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_96ad23a9b1bd_20260302_020605_409893
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_a011ba5dd885_20260302_020558_185043
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_a1cc01fdd80c_20260302_023032_841871
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_a4d724040ee8_20260302_023034_269705
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_a5dc497d3ed6_20260302_020630_175589
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_a7b7fd050389_20260302_020612_672117
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_aa1952ad0676_20260302_020611_255971
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_b44aae367bf2_20260302_020618_516644
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_b7a6614eeae5_20260302_023102_648679
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_bdc7b3cd1ccf_20260302_023035_753338
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_be77cfe25d67_20260302_020559_648112
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_bfcdef8fe307_20260302_023041_729983
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_c01d4df701cd_20260302_023040_231216
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_c46ab8b77b63_20260302_020619_940862
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_cbd1f1133bb0_20260302_020602_545170
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_cbe9f0e73f07_20260302_020622_878676
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_cf3d777aa8fb_20260302_023026_949230
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_d780dbb569a6_20260302_023049_199151
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_e56897ee671b_20260302_023052_148725
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_f1815a996bb3_20260302_020601_092634
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_f3a30902220a_20260302_020603_956194
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_f6e04c75cccb_20260302_023029_878861
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_fa890895d8cb_20260302_023037_245669
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_fc1a7a68f1f5_20260302_023028_379415
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── binding_no_isolation_fd652b2afe3e_20260302_020556_766677
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_066ca9b20472_20260302_001359_615928
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_066ca9b20472_20260302_001525_815495
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_066ca9b20472_20260302_002428_176067
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_066ca9b20472_20260302_003052_062312
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260301_235653_435609
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_001340_246891
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_001559_366241
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_002227_265939
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_002425_255665
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_003004_239248
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_005410_060731
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_005656_105109
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── dag_only_2b0ff8076e61_20260302_011800_330532
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── pqc_sensitivity
+│       │   ├── x1
+│       │   │   ├── binding_e5cc19abd28f_20260301_024307_561751
+│       │   │   │   ├── results.json
+│       │   │   │   └── tx_results.csv
+│       │   │   └── binding_e5cc19abd28f_20260301_024508_409208
+│       │   │       ├── results.json
+│       │   │       └── tx_results.csv
+│       │   ├── x10
+│       │   │   ├── binding_3f210fa0ff9d_20260301_024311_597829
+│       │   │   │   ├── results.json
+│       │   │   │   └── tx_results.csv
+│       │   │   └── binding_3f210fa0ff9d_20260301_024512_640117
+│       │   │       ├── results.json
+│       │   │       └── tx_results.csv
+│       │   └── x5
+│       │       ├── binding_1ce4fe5c3b9a_20260301_024309_615814
+│       │       │   ├── results.json
+│       │       │   └── tx_results.csv
+│       │       └── binding_1ce4fe5c3b9a_20260301_024510_466508
+│       │           ├── results.json
+│       │           └── tx_results.csv
+│       ├── proposed_001b8588355f_20260302_020554_170995
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_03c634b9cff0_20260302_015931_464480
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_05131f2b64ff_20260302_005432_955201
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_05131f2b64ff_20260302_005722_400156
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_05131f2b64ff_20260302_010504_181831
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_05131f2b64ff_20260302_010901_845505
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_05131f2b64ff_20260302_011631_353925
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_066ca9b20472_20260302_001359_532956
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_066ca9b20472_20260302_001525_754339
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_066ca9b20472_20260302_002428_117248
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_066ca9b20472_20260302_003051_998039
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_09fd2bb4f708_20260302_023008_202450
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0ad593a4cd4b_20260302_005435_785980
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0ad593a4cd4b_20260302_005725_212954
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0ad593a4cd4b_20260302_010506_989404
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0ad593a4cd4b_20260302_010904_675777
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0ad593a4cd4b_20260302_011634_166709
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0d36377481e5_20260302_005424_425675
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0d36377481e5_20260302_005713_847021
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0d36377481e5_20260302_010455_668666
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0d36377481e5_20260302_010853_194610
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0d36377481e5_20260302_011622_899826
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_0ea4c63d7820_20260302_015934_362702
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_113a3fb7630c_20260302_023018_420823
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_143319a67fbb_20260302_005430_076971
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_143319a67fbb_20260302_005719_518587
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_143319a67fbb_20260302_010501_323418
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_143319a67fbb_20260302_010858_927243
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_143319a67fbb_20260302_011628_478064
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_186f848941dc_20260302_015927_169293
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_1962569cb636_20260302_005434_403067
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_1962569cb636_20260302_005723_831526
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_1962569cb636_20260302_010505_605565
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_1962569cb636_20260302_010903_280490
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_1962569cb636_20260302_011632_770249
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_1e87733744cf_20260302_015904_980898
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_210ace9b3364_20260302_020549_827928
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_26dfcd716bd9_20260302_005440_133179
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_26dfcd716bd9_20260302_005729_555566
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_26dfcd716bd9_20260302_010511_313231
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_26dfcd716bd9_20260302_010909_053173
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_26dfcd716bd9_20260302_011638_453638
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_29477c57a881_20260302_015918_582292
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260301_235651_209722
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_001337_791639
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_001556_947807
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_002224_846856
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_002422_872155
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_003001_794079
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_005407_551417
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_005653_617482
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2b0ff8076e61_20260302_011757_847808
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2d51fe0ce444_20260302_015900_935344
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_2e026588213a_20260302_015911_672145
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3284fe5aefdb_20260302_023019_895366
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_32ee4583e280_20260302_015857_045334
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_334578ae10b3_20260302_020536_744143
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_347e7ff9ff62_20260302_020531_035582
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_349ef694f661_20260302_005438_691358
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_349ef694f661_20260302_005728_107954
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_349ef694f661_20260302_010509_874496
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_349ef694f661_20260302_010907_597833
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_349ef694f661_20260302_011637_021198
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3db732c626ce_20260302_005450_189603
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3db732c626ce_20260302_005739_627079
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3db732c626ce_20260302_010521_378048
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3db732c626ce_20260302_010919_166312
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3db732c626ce_20260302_011648_460488
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3eea3c7bd392_20260302_023006_746734
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3f3b9fb082a9_20260302_023022_887600
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3f964bb273a5_20260302_005441_603112
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3f964bb273a5_20260302_005731_005439
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3f964bb273a5_20260302_010512_764904
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3f964bb273a5_20260302_010910_529286
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_3f964bb273a5_20260302_011639_893887
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_40ce5c281ba8_20260302_015919_998959
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_41eae2433e3a_20260302_015922_829326
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_43c01274a6f5_20260302_015935_812256
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_46e1455dc29d_20260302_023000_925305
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_471b20df9b75_20260302_020551_286557
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_49763a8575b8_20260302_023016_941217
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_4a2800a37db7_20260302_023005_285611
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_537435dca272_20260302_015855_698315
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_582ac04779ba_20260302_020529_578928
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5a62d8b61d8b_20260302_015907_667464
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5cefd1d8f647_20260302_005427_269311
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5cefd1d8f647_20260302_005716_712117
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5cefd1d8f647_20260302_010458_505561
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5cefd1d8f647_20260302_010856_076099
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5cefd1d8f647_20260302_011625_705656
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_5dabd2203c97_20260302_020539_608953
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_60d4afdd1989_20260302_022953_670774
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_65c225e5825e_20260302_005447_343939
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_65c225e5825e_20260302_005736_747894
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_65c225e5825e_20260302_010518_517127
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_65c225e5825e_20260302_010916_311319
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_65c225e5825e_20260302_011645_608321
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6af2acd8f058_20260302_023015_515998
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6c10b5649664_20260302_005423_079338
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6c10b5649664_20260302_005712_482991
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6c10b5649664_20260302_010454_309118
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6c10b5649664_20260302_010851_812350
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6c10b5649664_20260302_011621_554085
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6c34cc469f9b_20260302_020538_176658
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_6f4a8dce25ef_20260302_015914_381799
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_73c655e666d6_20260302_005431_529253
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_73c655e666d6_20260302_005720_954135
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_73c655e666d6_20260302_010502_755564
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_73c655e666d6_20260302_010900_382372
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_73c655e666d6_20260302_011629_934936
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_74a410038f5c_20260302_020548_380908
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_7b65772c05ac_20260302_020546_941193
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_83130bd1d684_20260302_023012_533834
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_867da8d5da20_20260302_015910_364466
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_8aeba13d25f6_20260302_015908_960339
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_8cd1c0ca6098_20260302_023021_395958
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_8d98fd1091a7_20260302_020532_452479
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_907ab7b8d2a2_20260302_023009_611278
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_9440774544a9_20260302_020544_090429
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_96ad23a9b1bd_20260302_020528_150536
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_9d37c9d207ab_20260302_015925_728735
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_9ec4277d8257_20260302_015924_284748
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_a011ba5dd885_20260302_020521_058394
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_a1cc01fdd80c_20260302_022955_100051
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_a4d724040ee8_20260302_022956_540363
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_a5035e224ddb_20260302_015915_772021
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_a5dc497d3ed6_20260302_020552_747458
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_a7b7fd050389_20260302_020535_308950
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_aa1952ad0676_20260302_020533_876644
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_abc30c1457de_20260302_015858_353160
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b0cae7d56cd0_20260302_005445_883854
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b0cae7d56cd0_20260302_005735_299618
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b0cae7d56cd0_20260302_010517_051147
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b0cae7d56cd0_20260302_010914_868211
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b0cae7d56cd0_20260302_011644_166363
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b44aae367bf2_20260302_020541_040962
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b499df6fb1c4_20260302_015930_015762
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_b7a6614eeae5_20260302_023024_331699
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_bdc7b3cd1ccf_20260302_022958_013662
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_be77cfe25d67_20260302_020522_480280
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_bf25bf120e2a_20260302_015921_427477
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_bfcdef8fe307_20260302_023003_796860
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c01d4df701cd_20260302_023002_341843
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c12bf7b88b49_20260302_015917_165934
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c1ad85ddf604_20260302_005444_436599
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c1ad85ddf604_20260302_005733_845293
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c1ad85ddf604_20260302_010515_610929
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c1ad85ddf604_20260302_010913_419096
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c1ad85ddf604_20260302_011642_708314
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c46ab8b77b63_20260302_020542_612155
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_c86be6ab7475_20260302_015859_640388
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ca48580da81b_20260302_015932_907661
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ca50257037ab_20260302_005437_228346
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ca50257037ab_20260302_005726_646646
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ca50257037ab_20260302_010508_419448
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ca50257037ab_20260302_010906_141161
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ca50257037ab_20260302_011635_587796
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_cbd1f1133bb0_20260302_020525_300199
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_cbe9f0e73f07_20260302_020545_536227
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_cf3d777aa8fb_20260302_022949_342881
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_cf97dbfa9867_20260302_015906_366264
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_d20558166b20_20260302_015902_342742
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_d780dbb569a6_20260302_023011_058144
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_da243ac72bd9_20260302_015928_603042
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_e3de8615c1ed_20260302_005448_751856
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_e3de8615c1ed_20260302_005738_166955
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_e3de8615c1ed_20260302_010519_915824
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_e3de8615c1ed_20260302_010917_725932
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_e3de8615c1ed_20260302_011647_030108
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_e56897ee671b_20260302_023014_047184
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ece645e15444_20260302_005428_667387
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ece645e15444_20260302_005718_093181
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ece645e15444_20260302_010459_890070
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ece645e15444_20260302_010857_500948
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ece645e15444_20260302_011627_075998
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ef2f76cc74c2_20260302_005442_997481
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ef2f76cc74c2_20260302_005732_393477
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ef2f76cc74c2_20260302_010514_157155
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ef2f76cc74c2_20260302_010911_954051
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ef2f76cc74c2_20260302_011641_277305
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_ef7cd78948ca_20260302_015913_060804
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_f1815a996bb3_20260302_020523_917287
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_f3a30902220a_20260302_020526_716472
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_f6e04c75cccb_20260302_022952_216729
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fa890895d8cb_20260302_022959_466973
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fb325cc82791_20260302_015903_656861
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fc1a7a68f1f5_20260302_022950_759636
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fcdd05335628_20260302_005425_835980
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fcdd05335628_20260302_005715_286538
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fcdd05335628_20260302_010457_082359
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fcdd05335628_20260302_010854_620418
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fcdd05335628_20260302_011624_300222
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── proposed_fd652b2afe3e_20260302_020519_678487
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_016fa92483da_20260228_223908_166999
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_016fa92483da_20260228_224550_051008
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_020a53fccb7d_20260228_222933_231981
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_020a53fccb7d_20260228_223813_699153
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0237a973d0c8_20260228_222647_065169
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0237a973d0c8_20260228_223543_685681
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_02879b8a8866_20260228_222919_310644
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_02879b8a8866_20260228_223759_685771
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0293ff154b79_20260228_223848_831210
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0293ff154b79_20260228_224530_081284
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_04c444c857a4_20260228_222649_799565
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_04c444c857a4_20260228_223546_392310
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_066ca9b20472_20260302_001359_565807
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_066ca9b20472_20260302_001525_785977
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_066ca9b20472_20260302_002428_147401
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_066ca9b20472_20260302_003052_031893
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0820486656ca_20260228_222909_679189
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0820486656ca_20260228_223749_870702
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_09aeddb7798f_20260228_223829_710026
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_09aeddb7798f_20260228_224510_259425
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0ad359112efd_20260228_223844_747148
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0ad359112efd_20260228_224525_784526
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0b1c62539efd_20260228_222648_879310
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0b1c62539efd_20260228_223545_498770
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0c8ed7e3135c_20260228_222645_522814
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_0c8ed7e3135c_20260228_223542_111362
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_11bacbe0012f_20260228_222922_110982
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_11bacbe0012f_20260228_223802_491829
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1402d085d2d7_20260228_222711_267624
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1402d085d2d7_20260228_223607_989426
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_14d3bae17b82_20260228_223828_392728
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_14d3bae17b82_20260228_224508_910935
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1780bab3eb54_20260228_222855_119507
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1780bab3eb54_20260228_223736_063402
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_19b7dff8ab23_20260228_223843_382829
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_19b7dff8ab23_20260228_224524_324798
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1a8acf9e274d_20260228_222930_482627
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1a8acf9e274d_20260228_223810_908114
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1d37dd23077f_20260228_223858_508237
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_1d37dd23077f_20260228_224540_054606
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2051d92e6ac9_20260228_222911_099159
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2051d92e6ac9_20260228_223751_274559
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_21cb2fd71e19_20260228_222655_284553
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_21cb2fd71e19_20260228_223551_912495
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_25f2f96f6df6_20260228_223851_588601
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_25f2f96f6df6_20260228_224532_941570
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260301_235652_549630
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_001339_118651
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_001558_256503
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_002226_158985
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_002424_176886
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_003003_135050
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_005408_923371
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_005654_974250
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b0ff8076e61_20260302_011759_201571
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b248852c19c_20260228_222908_256419
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2b248852c19c_20260228_223748_467345
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2fb1796b053f_20260228_222645_097528
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_2fb1796b053f_20260228_223541_686426
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_3333d33298c2_20260228_222917_973819
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_3333d33298c2_20260228_223758_330966
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_349d023b784a_20260228_222903_915929
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_349d023b784a_20260228_223744_318932
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_3e42efab5f27_20260228_222856_445978
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_3e42efab5f27_20260228_223737_402430
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_3ee21df7dc2b_20260228_222858_072694
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_3ee21df7dc2b_20260228_223738_788812
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_415be3b7b6f1_20260228_223836_541124
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_415be3b7b6f1_20260228_224517_283713
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_42eb039f8cce_20260228_222647_962459
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_42eb039f8cce_20260228_223544_598173
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_43f7917c1837_20260228_222926_255811
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_43f7917c1837_20260228_223806_696202
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_44126b832e5c_20260228_222920_723897
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_44126b832e5c_20260228_223801_095799
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_4625f41cf8b4_20260228_222646_217566
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_4625f41cf8b4_20260228_223542_796557
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_481a2b3acd20_20260228_222905_400074
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_481a2b3acd20_20260228_223745_699159
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_4bbbba24cb39_20260228_223841_993781
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_4bbbba24cb39_20260228_224522_922421
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_4c056ff7df2e_20260228_222848_258104
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_4c056ff7df2e_20260228_223729_165639
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_54595553e0bb_20260228_222645_792383
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_54595553e0bb_20260228_223542_360763
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_54f8f2eb71c5_20260228_222853_737596
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_54f8f2eb71c5_20260228_223734_655487
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_55d9c8b69f8d_20260228_222656_652939
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_55d9c8b69f8d_20260228_223553_326129
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_561e9d3f255b_20260228_222659_372218
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_561e9d3f255b_20260228_223556_043724
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_58507db1ce37_20260228_222902_485550
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_58507db1ce37_20260228_223742_949540
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_59fed96612e6_20260228_223847_471345
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_59fed96612e6_20260228_224528_680758
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_5f893aa20026_20260228_222701_247152
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_5f893aa20026_20260228_223557_921967
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_6374473b8ff5_20260228_222651_579061
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_6374473b8ff5_20260228_223548_160880
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_63eaf43a2991_20260228_222901_093534
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_63eaf43a2991_20260228_223741_564007
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_650468aec3db_20260228_223913_673197
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_650468aec3db_20260228_224555_722301
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_65a80589af74_20260228_222912_448143
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_65a80589af74_20260228_223752_630154
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_6c8a304024fb_20260228_222645_312738
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_6c8a304024fb_20260228_223541_899988
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_71d6d2586f64_20260228_222916_588753
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_71d6d2586f64_20260228_223756_899417
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_7645d9c58274_20260228_222937_296212
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_7645d9c58274_20260228_223817_810473
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_77a2815d48ac_20260228_223859_905148
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_77a2815d48ac_20260228_224541_460585
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_79af180c8510_20260228_223901_288040
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_79af180c8510_20260228_224542_872374
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_7ab0de9ee9ca_20260228_223905_365369
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_7ab0de9ee9ca_20260228_224547_159529
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_7d819497642f_20260228_222653_919060
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_7d819497642f_20260228_223550_533241
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_821b6bb6b9e5_20260228_223835_165697
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_821b6bb6b9e5_20260228_224515_829367
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_82666b511443_20260228_222650_654557
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_82666b511443_20260228_223547_246593
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_83929e02fad0_20260228_222849_584527
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_83929e02fad0_20260228_223730_504036
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_86ac011aaa94_20260228_222924_904472
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_86ac011aaa94_20260228_223805_306380
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_883d361f5463_20260228_222646_636408
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_883d361f5463_20260228_223543_228667
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_88cc90ec5a64_20260228_222931_836453
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_88cc90ec5a64_20260228_223812_275954
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_88d0ee826870_20260228_223850_204153
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_88d0ee826870_20260228_224531_543739
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_8bd57df1397b_20260228_223837_908015
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_8bd57df1397b_20260228_224518_715277
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_8d8ec95c8013_20260228_222716_298027
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_8d8ec95c8013_20260228_223613_077377
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_8f56d3e7b90a_20260228_222708_760805
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_8f56d3e7b90a_20260228_223605_465134
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_90db1e987fac_20260228_222844_188231
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_90db1e987fac_20260228_223725_062128
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_922c6568db0c_20260228_223857_056898
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_922c6568db0c_20260228_224538_665402
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_946028ea0861_20260228_223903_998354
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_946028ea0861_20260228_224545_766914
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_9d8810af8035_20260228_222915_201620
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_9d8810af8035_20260228_223755_481527
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_9dc3e91f4e65_20260228_222938_677186
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_9dc3e91f4e65_20260228_223819_206389
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a131eb5f7c24_20260228_223855_679754
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a131eb5f7c24_20260228_224537_176162
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a1cca0ca4ba3_20260228_223909_506456
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a1cca0ca4ba3_20260228_224551_447114
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a26f878917b6_20260228_222923_500393
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a26f878917b6_20260228_223803_902711
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a8d9327ac2fa_20260228_222644_880557
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_a8d9327ac2fa_20260228_223541_468159
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_acb9ad221fb6_20260228_222852_344281
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_acb9ad221fb6_20260228_223733_272718
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_af06b5117cb4_20260228_223833_797251
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_af06b5117cb4_20260228_224514_438762
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b116cd18faa8_20260228_223910_878904
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b116cd18faa8_20260228_224552_854367
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b58061a8273d_20260228_222850_960689
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b58061a8273d_20260228_223731_879898
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b5c5d232d6ab_20260228_222718_846986
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b5c5d232d6ab_20260228_223615_584437
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b6a43df64188_20260228_223840_609853
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b6a43df64188_20260228_224521_531690
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b78e5015155b_20260228_222927_648105
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_b78e5015155b_20260228_223808_127627
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_bac94c548065_20260228_223915_130368
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_bac94c548065_20260228_224557_131443
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_bc1acbacf035_20260228_223839_282147
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_bc1acbacf035_20260228_224520_187414
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_bd328c1a4f32_20260228_222934_595426
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_bd328c1a4f32_20260228_223815_082901
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c0bb89f31a18_20260228_222644_640018
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c0bb89f31a18_20260228_223541_248421
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c5aa00395aa8_20260228_222703_155824
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c5aa00395aa8_20260228_223559_825721
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c94ca45f5e75_20260228_222935_949910
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c94ca45f5e75_20260228_223816_447084
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c991ca928c45_20260228_222906_789856
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_c991ca928c45_20260228_223747_086070
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_cc036661959c_20260228_222704_990274
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_cc036661959c_20260228_223601_679086
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d0813f8bb3e0_20260228_223902_622464
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d0813f8bb3e0_20260228_224544_363072
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d1d1aa73bc22_20260228_223831_077194
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d1d1aa73bc22_20260228_224511_674879
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d1e2c177ec50_20260228_222845_512321
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d1e2c177ec50_20260228_223726_385778
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d20f5e89e397_20260228_222913_818456
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d20f5e89e397_20260228_223754_010949
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d5902fbadfc1_20260228_222846_875415
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_d5902fbadfc1_20260228_223727_780647
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_dcc20e24f3b7_20260228_222713_774175
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_dcc20e24f3b7_20260228_223610_545013
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_de9626f00683_20260228_222929_020316
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_de9626f00683_20260228_223809_503121
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_df4b3b3f79f4_20260228_223906_754143
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_df4b3b3f79f4_20260228_224548_603913
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_dfb25469d91a_20260228_222647_538662
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_dfb25469d91a_20260228_223544_182375
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_e6a34f6d5e01_20260228_222706_919243
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_e6a34f6d5e01_20260228_223603_588733
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ed8370a6e012_20260228_222652_530127
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ed8370a6e012_20260228_223549_133522
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ee4632a5b775_20260228_223852_964186
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ee4632a5b775_20260228_224534_372334
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ef0f1f7d9311_20260228_223854_338702
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ef0f1f7d9311_20260228_224535_811469
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_f55d229dc001_20260228_222859_637645
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_f55d229dc001_20260228_223740_173377
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_fafd7396de03_20260228_223832_450233
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_fafd7396de03_20260228_224513_087728
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_fd31e9c6acf9_20260228_223846_147903
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_fd31e9c6acf9_20260228_224527_324971
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_fef7cfd8b4ad_20260228_223912_257377
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_fef7cfd8b4ad_20260228_224554_268792
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       ├── uniform_bft_ffa13ed38d29_20260228_222658_006702
+│       │   ├── results.json
+│       │   └── tx_results.csv
+│       └── uniform_bft_ffa13ed38d29_20260228_223554_662429
+│           ├── results.json
+│           └── tx_results.csv
+├── configs
+│   ├── base.yaml
+│   ├── baseline_calibration_lowload.yaml
+│   ├── baseline_comparison.yaml
+│   ├── sweep_byzantine.yaml
+│   ├── sweep_byzantine_frac.yaml
+│   ├── sweep_byzantine_frac_capture.yaml
+│   ├── sweep_checkpoint_period.yaml
+│   ├── sweep_escalation.yaml
+│   ├── sweep_escalation_final.yaml
+│   ├── sweep_escalation_prob.yaml
+│   └── sweep_lambda.yaml
+├── generated_figures.txt
+├── generated_tables.txt
+├── paper_figures
+│   ├── cost_accounting.pdf
+│   ├── cost_accounting.png
+│   ├── fig_committee_tradeoff.tex
+│   ├── fig_cost_accounting.tex
+│   ├── fig_escalation_sensitivity.tex
+│   ├── fig_interference.tex
+│   ├── fig_latency_distribution.tex
+│   ├── fig_load_distribution.tex
+│   ├── fig_load_scaling.tex
+│   ├── fig_microbench_calibration.tex
+│   ├── fig_network_heatmap.tex
+│   ├── fig_queue_coupling.tex
+│   ├── figure_index.txt
+│   ├── latency_distribution.pdf
+│   ├── latency_distribution.png
+│   ├── load_distribution.pdf
+│   ├── load_distribution.png
+│   ├── queue_coupling.pdf
+│   └── queue_coupling.png
+├── paper_tables
+│   └── system_comparison.tex
+├── requirements.txt
+├── results
+│   ├── adversary_sweep
+│   │   └── 20260304_022025
+│   │       ├── metadata.json
+│   │       └── summary.csv
+│   ├── baseline_comparison
+│   │   └── 20260304_022025
+│   │       ├── metadata.json
+│   │       ├── raw_runs.csv
+│   │       └── summary.csv
+│   ├── committee_sweep
+│   │   └── 20260304_022025
+│   │       ├── O13_J19_A19
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── O13_J25_A19
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── O19_J25_A25
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── O25_J13_A25
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── O25_J31_A25
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── O7_J13_A13
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── metadata.json
+│   │       ├── plots
+│   │       │   ├── bytes_per_tx_vs_committee_size.pdf
+│   │       │   ├── bytes_per_tx_vs_committee_size.png
+│   │       │   ├── crypto_time_per_tx_vs_committee_size.pdf
+│   │       │   ├── crypto_time_per_tx_vs_committee_size.png
+│   │       │   ├── max_median_load_ratio_vs_committee_size.pdf
+│   │       │   ├── max_median_load_ratio_vs_committee_size.png
+│   │       │   ├── messages_per_tx_vs_committee_size.pdf
+│   │       │   ├── messages_per_tx_vs_committee_size.png
+│   │       │   ├── p95_latency_vs_committee_size.pdf
+│   │       │   └── p95_latency_vs_committee_size.png
+│   │       └── summary.csv
+│   ├── escalation_sweep
+│   ├── figures
+│   │   ├── baseline_comparison_latency.pdf
+│   │   ├── baseline_comparison_latency.png
+│   │   ├── disputed_tail_vs_escalation.pdf
+│   │   ├── disputed_tail_vs_escalation.png
+│   │   ├── latency_by_class.pdf
+│   │   ├── latency_by_class.png
+│   │   ├── mean_latency_vs_param.pdf
+│   │   ├── mean_latency_vs_param.png
+│   │   ├── p95_latency_vs_param.pdf
+│   │   ├── p95_latency_vs_param.png
+│   │   ├── p99_latency_vs_param.pdf
+│   │   ├── p99_latency_vs_param.png
+│   │   ├── throughput_vs_param.pdf
+│   │   └── throughput_vs_param.png
+│   ├── load_sweep
+│   │   └── 20260304_022025
+│   │       ├── baseline
+│   │       │   ├── lambda_100
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1000
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1200
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1500
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_200
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_2000
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_400
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_600
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   └── lambda_800
+│   │       │       ├── metadata.json
+│   │       │       ├── raw_runs.csv
+│   │       │       └── summary.csv
+│   │       ├── disputed_0.05
+│   │       │   ├── lambda_100
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1000
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1200
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1500
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_200
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_2000
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_400
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_600
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   └── lambda_800
+│   │       │       ├── metadata.json
+│   │       │       ├── raw_runs.csv
+│   │       │       └── summary.csv
+│   │       ├── disputed_0.1
+│   │       │   ├── lambda_100
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1000
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1200
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_1500
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_200
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_2000
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_400
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   ├── lambda_600
+│   │       │   │   ├── metadata.json
+│   │       │   │   ├── raw_runs.csv
+│   │       │   │   └── summary.csv
+│   │       │   └── lambda_800
+│   │       │       ├── metadata.json
+│   │       │       ├── raw_runs.csv
+│   │       │       └── summary.csv
+│   │       ├── metadata.json
+│   │       ├── plots
+│   │       │   ├── anchored_p95_vs_lambda.pdf
+│   │       │   ├── anchored_p95_vs_lambda.png
+│   │       │   ├── anchored_p99_vs_lambda.pdf
+│   │       │   ├── anchored_p99_vs_lambda.png
+│   │       │   ├── goodput_vs_lambda_baseline.pdf
+│   │       │   ├── goodput_vs_lambda_baseline.png
+│   │       │   ├── goodput_vs_lambda_disputed_0.05.pdf
+│   │       │   ├── goodput_vs_lambda_disputed_0.05.png
+│   │       │   ├── goodput_vs_lambda_disputed_0.1.pdf
+│   │       │   ├── goodput_vs_lambda_disputed_0.1.png
+│   │       │   ├── local_p95_vs_lambda.pdf
+│   │       │   ├── local_p95_vs_lambda.png
+│   │       │   ├── queue_depth_vs_time_representative.pdf
+│   │       │   └── queue_depth_vs_time_representative.png
+│   │       └── summary.csv
+│   ├── microbench
+│   ├── network_sweep
+│   │   └── 20260304_022025
+│   │       ├── metadata.json
+│   │       ├── plots
+│   │       │   ├── p95_latency_heatmap_rtt_vs_loss.pdf
+│   │       │   ├── p95_latency_heatmap_rtt_vs_loss.png
+│   │       │   ├── p95_vs_bandwidth.pdf
+│   │       │   ├── p95_vs_bandwidth.png
+│   │       │   ├── p95_vs_jitter.pdf
+│   │       │   ├── p95_vs_jitter.png
+│   │       │   ├── timeout_rate_heatmap_rtt_vs_loss.pdf
+│   │       │   └── timeout_rate_heatmap_rtt_vs_loss.png
+│   │       ├── rtt10_j5_l0.001_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt10_j5_l0.005_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt10_j5_l0.01_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt10_j5_l0.0_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt120_j5_l0.001_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt120_j5_l0.005_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt120_j5_l0.01_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt120_j5_l0.0_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt30_j5_l0.001_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt30_j5_l0.005_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt30_j5_l0.01_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt30_j5_l0.0_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j0_l0.001_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j20_l0.001_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.001_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.005_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.005_bw100Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.005_bw10Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.005_bwinf
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.01_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       ├── rtt60_j5_l0.0_bw1000Mbps
+│   │       │   ├── metadata.json
+│   │       │   ├── raw_runs.csv
+│   │       │   └── summary.csv
+│   │       └── summary.csv
+│   └── tables
+│       ├── baseline_comparison.csv
+│       ├── crypto_bench.json
+│       ├── summary.csv
+│       ├── summary_by_class.csv
+│       └── summary_ci.csv
+├── results_for_chatgpt
+│   ├── adversary_sweep_metadata.json
+│   ├── adversary_sweep_summary.csv
+│   ├── baseline_comparison_metadata.json
+│   ├── baseline_comparison_summary.csv
+│   ├── committee_sweep_bytes_per_tx_vs_committee_size.pdf
+│   ├── committee_sweep_bytes_per_tx_vs_committee_size.png
+│   ├── committee_sweep_crypto_time_per_tx_vs_committee_size.pdf
+│   ├── committee_sweep_crypto_time_per_tx_vs_committee_size.png
+│   ├── committee_sweep_max_median_load_ratio_vs_committee_size.pdf
+│   ├── committee_sweep_max_median_load_ratio_vs_committee_size.png
+│   ├── committee_sweep_messages_per_tx_vs_committee_size.pdf
+│   ├── committee_sweep_messages_per_tx_vs_committee_size.png
+│   ├── committee_sweep_metadata.json
+│   ├── committee_sweep_p95_latency_vs_committee_size.pdf
+│   ├── committee_sweep_p95_latency_vs_committee_size.png
+│   ├── committee_sweep_summary.csv
+│   ├── figures_index.txt
+│   ├── load_sweep_anchored_p95_vs_lambda.pdf
+│   ├── load_sweep_anchored_p95_vs_lambda.png
+│   ├── load_sweep_anchored_p99_vs_lambda.pdf
+│   ├── load_sweep_anchored_p99_vs_lambda.png
+│   ├── load_sweep_goodput_vs_lambda_baseline.pdf
+│   ├── load_sweep_goodput_vs_lambda_baseline.png
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.05.pdf
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.05.png
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.1.pdf
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.1.png
+│   ├── load_sweep_local_p95_vs_lambda.pdf
+│   ├── load_sweep_local_p95_vs_lambda.png
+│   ├── load_sweep_metadata.json
+│   ├── load_sweep_queue_depth_vs_time_representative.pdf
+│   ├── load_sweep_queue_depth_vs_time_representative.png
+│   ├── load_sweep_summary.csv
+│   ├── network_sweep_metadata.json
+│   ├── network_sweep_p95_latency_heatmap_rtt_vs_loss.pdf
+│   ├── network_sweep_p95_latency_heatmap_rtt_vs_loss.png
+│   ├── network_sweep_p95_vs_bandwidth.pdf
+│   ├── network_sweep_p95_vs_bandwidth.png
+│   ├── network_sweep_p95_vs_jitter.pdf
+│   ├── network_sweep_p95_vs_jitter.png
+│   ├── network_sweep_summary.csv
+│   ├── network_sweep_timeout_rate_heatmap_rtt_vs_loss.pdf
+│   ├── network_sweep_timeout_rate_heatmap_rtt_vs_loss.png
+│   └── results_pack.txt
+├── results_for_paper
+│   ├── baseline_comparison.csv
+│   ├── baseline_comparison_latency.png
+│   ├── figures_index_final.txt
+│   ├── load_sweep_anchored_p95_vs_lambda.pdf
+│   ├── load_sweep_anchored_p95_vs_lambda.png
+│   ├── load_sweep_anchored_p99_vs_lambda.pdf
+│   ├── load_sweep_anchored_p99_vs_lambda.png
+│   ├── load_sweep_goodput_vs_lambda_baseline.pdf
+│   ├── load_sweep_goodput_vs_lambda_baseline.png
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.05.pdf
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.05.png
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.1.pdf
+│   ├── load_sweep_goodput_vs_lambda_disputed_0.1.png
+│   ├── load_sweep_local_p95_vs_lambda.pdf
+│   ├── load_sweep_local_p95_vs_lambda.png
+│   ├── load_sweep_metadata.json
+│   ├── load_sweep_queue_depth_vs_time_representative.pdf
+│   ├── load_sweep_queue_depth_vs_time_representative.png
+│   ├── load_sweep_summary.csv
+│   ├── metadata.json
+│   └── results_pack_final.txt
+├── runs
+│   ├── binding_08a88a5fc0fe_20260304_023233_890735
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_1277f2e604e1_20260304_023201_603789
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_14fc10a02880_20260304_023226_658251
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_1e190ece3e19_20260304_023248_462053
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_1ee7a25bb59d_20260304_023149_263498
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_226b9fe9fe32_20260304_023257_543114
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_234852e9e47d_20260304_023259_414641
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_2b8d07947aa9_20260304_023152_694811
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_3d2f47ed8c40_20260304_023228_464730
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_41fcbad2a8e5_20260304_023230_298293
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_4731dbe27903_20260304_023217_684304
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_544f5d05e115_20260304_023208_731898
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_587d4ecfa317_20260304_023239_360017
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_644e977ad046_20260304_023253_949588
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_648b48c15590_20260304_023158_006003
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_6f56ceb2be86_20260304_023214_106619
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_6ff1a757bd50_20260304_023223_125586
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_711f6e4a6c03_20260304_023241_169563
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_72cf4a5e565c_20260304_023235_705369
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_7d019c38cff9_20260304_023244_853432
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_80b7951a00e8_20260304_023243_014877
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_88453078c33f_20260304_023221_299623
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_894ca4d00d58_20260304_023215_889899
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_8d48767934bc_20260304_023203_406089
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_9cbfbf7f1048_20260304_023210_534542
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_9fd034f202d8_20260304_023252_110688
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_a24db743fd58_20260304_023250_280594
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_a4172e2bd5ff_20260304_023154_488153
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_a8be47a3334f_20260304_023159_791216
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_adad6b043d80_20260304_023232_129117
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_b38630869c0b_20260304_023150_916275
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_b5c04fcf7154_20260304_023219_474516
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_b784e8a48b88_20260304_023255_716992
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_c291cd09a941_20260304_023156_207027
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_d7fc9e00a08f_20260304_023212_336191
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_de7fd009203d_20260304_023206_904031
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_df2a71e8f21f_20260304_023237_542749
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_e3103c7c0d51_20260304_023246_684539
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_f2bfddcf38c4_20260304_023205_134883
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── binding_fd2a27bd52e9_20260304_023224_862354
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── dag_only_2b0ff8076e61_20260304_022017_512806
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   ├── proposed_2b0ff8076e61_20260304_022014_640634
+│   │   ├── results.json
+│   │   └── tx_results.csv
+│   └── uniform_bft_2b0ff8076e61_20260304_022016_288341
+│       ├── results.json
+│       └── tx_results.csv
+├── scripts
+│   ├── Makefile
+│   ├── build_paper.sh
+│   ├── latest_run.sh
+│   └── plot_paper_figures.py
+└── src
+    ├── __pycache__
+    │   ├── baselines.cpython-313.pyc
+    │   ├── instrumentation.cpython-313.pyc
+    │   ├── methods.cpython-313.pyc
+    │   ├── metrics.cpython-313.pyc
+    │   ├── model.cpython-313.pyc
+    │   ├── plots.cpython-313.pyc
+    │   ├── utils.cpython-313.pyc
+    │   └── workloads.cpython-313.pyc
+    ├── analysis
+    │   ├── __init__.py
+    │   ├── __pycache__
+    │   │   ├── __init__.cpython-313.pyc
+    │   │   └── stats.cpython-313.pyc
+    │   ├── calibrate_service_times.py
+    │   ├── generate_attack_specs.py
+    │   └── stats.py
+    ├── apply_crypto_costs.py
+    ├── baselines.py
+    ├── crypto_bench.py
+    ├── experiments
+    │   ├── __init__.py
+    │   └── runner.py
+    ├── instrumentation.py
+    ├── methods.py
+    ├── metrics.py
+    ├── microbench
+    │   ├── __init__.py
+    │   ├── hotstuff.py
+    │   └── pbft.py
+    ├── model.py
+    ├── plots.py
+    ├── run_byzantine_capture_sweep.py
+    ├── run_byzantine_sweep.py
+    ├── run_evaluation_sweeps.py
+    ├── run_pqc_sensitivity.py
+    ├── simulate.py
+    ├── tools
+    │   └── print_baseline_report.py
+    ├── utils.py
+    └── workloads.py

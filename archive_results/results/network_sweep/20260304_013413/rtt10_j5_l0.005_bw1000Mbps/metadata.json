@@ -1,0 +1,28 @@
+{
+  "experiment_name": "network_sweep",
+  "timestamp": "2026-03-04T01:35:06.876767",
+  "git_commit": "N/A",
+  "config_hash": "7fa4c43722ba",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "n_seeds": 10,
+  "bootstrap_B": 10000,
+  "duration_s": 120,
+  "warmup_s": 10,
+  "loss_model": "drop_no_retransmit",
+  "loss_semantics": "packet discarded, no retry",
+  "bandwidth_model": "serialization_delay = bytes / bandwidth",
+  "serialization_delay_enabled": true,
+  "n_nodes": 100,
+  "lambda_tps": 600
+}

@@ -1,0 +1,66 @@
+FIGURES INDEX
+==================================================
+  committee_sweep_bytes_per_tx_vs_committee_size.pdf
+    → Committee Sweep Bytes Per Tx Vs Committee Size
+  committee_sweep_bytes_per_tx_vs_committee_size.png
+    → Committee Sweep Bytes Per Tx Vs Committee Size
+  committee_sweep_crypto_time_per_tx_vs_committee_size.pdf
+    → Committee Sweep Crypto Time Per Tx Vs Committee Size
+  committee_sweep_crypto_time_per_tx_vs_committee_size.png
+    → Committee Sweep Crypto Time Per Tx Vs Committee Size
+  committee_sweep_max_median_load_ratio_vs_committee_size.pdf
+    → Committee Sweep Max Median Load Ratio Vs Committee Size
+  committee_sweep_max_median_load_ratio_vs_committee_size.png
+    → Committee Sweep Max Median Load Ratio Vs Committee Size
+  committee_sweep_messages_per_tx_vs_committee_size.pdf
+    → Committee Sweep Messages Per Tx Vs Committee Size
+  committee_sweep_messages_per_tx_vs_committee_size.png
+    → Committee Sweep Messages Per Tx Vs Committee Size
+  committee_sweep_p95_latency_vs_committee_size.pdf
+    → Committee Sweep P95 Latency Vs Committee Size
+  committee_sweep_p95_latency_vs_committee_size.png
+    → Committee Sweep P95 Latency Vs Committee Size
+  load_sweep_anchored_p95_vs_lambda.pdf
+    → Load Sweep Anchored P95 Vs Lambda
+  load_sweep_anchored_p95_vs_lambda.png
+    → Load Sweep Anchored P95 Vs Lambda
+  load_sweep_anchored_p99_vs_lambda.pdf
+    → Load Sweep Anchored P99 Vs Lambda
+  load_sweep_anchored_p99_vs_lambda.png
+    → Load Sweep Anchored P99 Vs Lambda
+  load_sweep_goodput_vs_lambda_baseline.pdf
+    → Load Sweep Goodput Vs Lambda Baseline
+  load_sweep_goodput_vs_lambda_baseline.png
+    → Load Sweep Goodput Vs Lambda Baseline
+  load_sweep_goodput_vs_lambda_disputed_0.05.pdf
+    → Load Sweep Goodput Vs Lambda Disputed 0.05
+  load_sweep_goodput_vs_lambda_disputed_0.05.png
+    → Load Sweep Goodput Vs Lambda Disputed 0.05
+  load_sweep_goodput_vs_lambda_disputed_0.1.pdf
+    → Load Sweep Goodput Vs Lambda Disputed 0.1
+  load_sweep_goodput_vs_lambda_disputed_0.1.png
+    → Load Sweep Goodput Vs Lambda Disputed 0.1
+  load_sweep_local_p95_vs_lambda.pdf
+    → Load Sweep Local P95 Vs Lambda
+  load_sweep_local_p95_vs_lambda.png
+    → Load Sweep Local P95 Vs Lambda
+  load_sweep_queue_depth_vs_time_representative.pdf
+    → Load Sweep Queue Depth Vs Time Representative
+  load_sweep_queue_depth_vs_time_representative.png
+    → Load Sweep Queue Depth Vs Time Representative
+  network_sweep_p95_latency_heatmap_rtt_vs_loss.pdf
+    → Network Sweep P95 Latency Heatmap Rtt Vs Loss
+  network_sweep_p95_latency_heatmap_rtt_vs_loss.png
+    → Network Sweep P95 Latency Heatmap Rtt Vs Loss
+  network_sweep_p95_vs_bandwidth.pdf
+    → Network Sweep P95 Vs Bandwidth
+  network_sweep_p95_vs_bandwidth.png
+    → Network Sweep P95 Vs Bandwidth
+  network_sweep_p95_vs_jitter.pdf
+    → Network Sweep P95 Vs Jitter
+  network_sweep_p95_vs_jitter.png
+    → Network Sweep P95 Vs Jitter
+  network_sweep_timeout_rate_heatmap_rtt_vs_loss.pdf
+    → Network Sweep Timeout Rate Heatmap Rtt Vs Loss
+  network_sweep_timeout_rate_heatmap_rtt_vs_loss.png
+    → Network Sweep Timeout Rate Heatmap Rtt Vs Loss

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Default evaluation parameters.}
+\label{tab:exp-params}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Nodes $n$ & 100 \\
+Checkpoint period & 1.0\,s \\
+Committee sizes (O, J, A) & 21, 21, 31 \\
+Quorum threshold & $2f+1$ \\
+Lane workers (DAG, O, J, A) & 40, 12, 6, 4 \\
+Offered load $\lambda$ & 600 TPS \\
+Seeds (sweeps) & 10 (20 for adversary) \\
+RTT mean / jitter & 30--60\,ms / 5\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}

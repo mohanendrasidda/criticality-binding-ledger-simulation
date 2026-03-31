@@ -1,0 +1,8 @@
+component,ms
+crypto_sign_Continuous,0.134397
+crypto_sign_Disputed,0.163229
+crypto_verify_Continuous,0.426638
+crypto_verify_Disputed,0.042636
+lane_dag_confirm,20
+lane_committee_round,50
+lane_arbitration_round,200

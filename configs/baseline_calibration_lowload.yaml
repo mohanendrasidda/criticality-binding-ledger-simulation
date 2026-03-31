@@ -1,0 +1,72 @@
+# Baseline Calibration — Low Load (λ=10)
+# Quick sanity check that baselines produce credible latency at low load.
+# Expected: UniformBFT p95 ≈ few × RTT (< 1s), DAG-only p95 a few seconds.
+
+run:
+  seed: 12345
+  duration_s: 120
+  warmup_s: 10
+  out_dir: runs
+
+system:
+  n_nodes: 100
+  checkpoint_period_s: 1.0
+  committee_sizes:
+    O: 21
+    J: 21
+    A: 31
+  lane_workers:
+    DAG: 40
+    O: 12
+    J: 6
+    A: 4
+
+workload:
+  lambda_tps: 10
+  class_probs:
+    Continuous: 0.7
+    Sometimes: 0.2
+    Once: 0.08
+    Disputed: 0.02
+  escalation_prob: 0.02
+
+adversary:
+  byzantine_frac: 0.1
+
+timeouts_s:
+  committee: 2.0
+  arbitration: 5.0
+
+network:
+  rtt_mean_ms: 30
+  rtt_jitter_ms: 5
+
+costs_ms:
+  crypto_sign:
+    Continuous: 0.134397
+    Sometimes: 0.134397
+    Once: 0.163229
+    Disputed: 0.163229
+  crypto_verify:
+    Continuous: 0.426638
+    Sometimes: 0.426638
+    Once: 0.042636
+    Disputed: 0.042636
+  lane_base:
+    dag_confirm: 20
+    committee_round: 50
+    pow_round: 300
+    arbitration_round: 200
+
+dag:
+  k_confirm: 6
+
+meta:
+  crypto_cost_source: measured
+  crypto_bench_file: results/tables/crypto_bench.json
+
+baseline_comparison:
+  methods:
+    - proposed
+    - uniform_bft
+    - dag_only

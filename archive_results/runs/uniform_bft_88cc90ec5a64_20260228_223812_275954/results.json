@@ -1,0 +1,73 @@
+{
+  "run_id": "uniform_bft_88cc90ec5a64_20260228_223812_275954",
+  "method": "uniform_bft",
+  "timestamp": "2026-02-28T22:38:13.677704",
+  "config_hash": "88cc90ec5a64",
+  "git_hash": "N/A",
+  "summary": {
+    "overall": {
+      "mean": 565.178573066143,
+      "median": 564.8822464676684,
+      "p95": 1012.9805611890245,
+      "p99": 1055.0932057405398,
+      "throughput_tps": 508.1272727272727,
+      "finalization_rate": 0.8536302269464553,
+      "unresolved_rate": 0.1463697730535447,
+      "escalation_rate": 0.0,
+      "total_tx": 65478,
+      "finalized_tx": 55894,
+      "unresolved_tx": 9584
+    },
+    "by_class": {
+      "Continuous": {
+        "mean": 565.5855377965105,
+        "median": 564.5992921023577,
+        "p95": 1013.2056846806456,
+        "p99": 1054.9521977555848,
+        "count": 45630,
+        "finalized": 38896,
+        "throughput_tps": 353.6,
+        "finalization_rate": 0.8524216524216525,
+        "unresolved_rate": 0.1475783475783476,
+        "escalation_rate": 0.0
+      },
+      "Sometimes": {
+        "mean": 563.603086758646,
+        "median": 564.7732485476986,
+        "p95": 1011.0867134180711,
+        "p99": 1054.7941170835325,
+        "count": 13107,
+        "finalized": 11252,
+        "throughput_tps": 102.2909090909091,
+        "finalization_rate": 0.8584725719081406,
+        "unresolved_rate": 0.1415274280918593,
+        "escalation_rate": 0.0
+      },
+      "Once": {
+        "mean": 565.3413482204681,
+        "median": 567.7115698712925,
+        "p95": 1016.6445656098972,
+        "p99": 1058.4010731012156,
+        "count": 5438,
+        "finalized": 4637,
+        "throughput_tps": 42.154545454545456,
+        "finalization_rate": 0.8527031997057741,
+        "unresolved_rate": 0.14729680029422582,
+        "escalation_rate": 0.0
+      },
+      "Disputed": {
+        "mean": 566.2094868524146,
+        "median": 563.0353886796087,
+        "p95": 1008.9758963583818,
+        "p99": 1050.381140774348,
+        "count": 1303,
+        "finalized": 1109,
+        "throughput_tps": 10.081818181818182,
+        "finalization_rate": 0.8511128165771297,
+        "unresolved_rate": 0.1488871834228703,
+        "escalation_rate": 0.0
+      }
+    },
+    "capture_risk": 0.0
+  }
+}

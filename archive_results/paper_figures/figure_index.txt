@@ -1,0 +1,10 @@
+Fig1 load_scaling
+Fig2 latency_distribution
+Fig3 escalation_sensitivity
+Fig4 committee_tradeoff
+Fig5 network_heatmap
+Fig6 interference
+Fig7 queue_coupling
+Fig8 cost_accounting
+Fig9 microbench_calibration
+Fig10 load_distribution

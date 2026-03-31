@@ -1,0 +1,79 @@
+{
+  "run_id": "proposed_066ca9b20472_20260302_001359_532956",
+  "method": "proposed",
+  "timestamp": "2026-03-02T00:13:59.553919",
+  "config_hash": "066ca9b20472",
+  "git_hash": "N/A",
+  "notes": {
+    "escalation_definition": "triggered escalation excludes intrinsically Disputed workload"
+  },
+  "summary": {
+    "overall": {
+      "mean": 553.8520316464081,
+      "median": 563.3769097255339,
+      "p95": 1007.8314617596616,
+      "p99": 1045.4750535020733,
+      "throughput_tps": 9.89090909090909,
+      "accepted_tps": 9.89090909090909,
+      "finalization_rate": 1.0,
+      "unresolved_rate": 0.0,
+      "triggered_escalation_rate": 0.0,
+      "base_disputed_rate": 0.02,
+      "total_tx": 1088,
+      "finalized_tx": 1088,
+      "unresolved_tx": 0,
+      "in_flight_end": 0
+    },
+    "by_class": {
+      "Continuous": {
+        "mean": 541.228715277885,
+        "median": 550.681951775169,
+        "p95": 991.5813064978742,
+        "p99": 1024.2889347412843,
+        "count": 772,
+        "finalized": 772,
+        "throughput_tps": 7.0181818181818185,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Sometimes": {
+        "mean": 560.642494076804,
+        "median": 586.0789871933463,
+        "p95": 1031.2489615173874,
+        "p99": 1049.125830896799,
+        "count": 209,
+        "finalized": 209,
+        "throughput_tps": 1.9,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Once": {
+        "mean": 572.4241308200825,
+        "median": 577.3794547190861,
+        "p95": 1016.8368816390068,
+        "p99": 1050.8477900878602,
+        "count": 72,
+        "finalized": 72,
+        "throughput_tps": 0.6545454545454545,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Disputed": {
+        "mean": 753.532101590478,
+        "median": 803.0044825793823,
+        "p95": 1076.3597821758772,
+        "p99": 1130.6233433586663,
+        "count": 35,
+        "finalized": 35,
+        "throughput_tps": 0.3181818181818182,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.6
+      }
+    },
+    "capture_risk": 0.0
+  }
+}

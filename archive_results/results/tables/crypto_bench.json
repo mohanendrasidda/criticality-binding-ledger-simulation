@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "timestamp": "2026-03-01T08:30:13.079899+00:00",
+    "hardware": {
+      "platform": "macOS-26.2-arm64-arm-64bit",
+      "processor": "arm",
+      "machine": "arm64",
+      "python_version": "3.11.14 (main, Oct 21 2025, 18:27:30) [Clang 20.1.8 ]",
+      "python_executable": "/opt/anaconda3/envs/pqcbench/bin/python",
+      "cpu_count": 10
+    },
+    "iters": 1000,
+    "warmup": 100,
+    "msg_bytes": 256,
+    "seed": 12345,
+    "enable_pqc": true
+  },
+  "ed25519": {
+    "algorithm": "Ed25519",
+    "library": "PyNaCl",
+    "keygen": {
+      "n": 1000,
+      "mean_ms": 0.12647830599999998,
+      "median_ms": 0.124792,
+      "stdev_ms": 0.0054593860631531235,
+      "p95_ms": 0.139,
+      "p99_ms": 0.153958,
+      "min_ms": 0.123042,
+      "max_ms": 0.172959,
+      "mean_ns": 126478.306
+    },
+    "sign": {
+      "n": 1000,
+      "mean_ms": 0.134397072,
+      "median_ms": 0.132375,
+      "stdev_ms": 0.006273696492379473,
+      "p95_ms": 0.147667,
+      "p99_ms": 0.164833,
+      "min_ms": 0.130417,
+      "max_ms": 0.185542,
+      "mean_ns": 134397.072
+    },
+    "verify": {
+      "n": 1000,
+      "mean_ms": 0.426638155,
+      "median_ms": 0.42118750000000005,
+      "stdev_ms": 0.011532473601545565,
+      "p95_ms": 0.454083,
+      "p99_ms": 0.471417,
+      "min_ms": 0.419625,
+      "max_ms": 0.494542,
+      "mean_ns": 426638.155
+    },
+    "signature_bytes": 64,
+    "message_bytes": 256
+  },
+  "dilithium2": {
+    "algorithm": "Dilithium2",
+    "library": "pqcrypto (ML-DSA-44 / FIPS 204)",
+    "keygen": {
+      "n": 1000,
+      "mean_ms": 0.039791468,
+      "median_ms": 0.03975,
+      "stdev_ms": 0.0018985534108973685,
+      "p95_ms": 0.043042,
+      "p99_ms": 0.047291,
+      "min_ms": 0.035167,
+      "max_ms": 0.049959,
+      "mean_ns": 39791.468
+    },
+    "sign": {
+      "n": 1000,
+      "mean_ms": 0.16322912,
+      "median_ms": 0.1287915,
+      "stdev_ms": 0.1064038468786452,
+      "p95_ms": 0.379916,
+      "p99_ms": 0.555875,
+      "min_ms": 0.062792,
+      "max_ms": 0.719375,
+      "mean_ns": 163229.12
+    },
+    "verify": {
+      "n": 1000,
+      "mean_ms": 0.042636448,
+      "median_ms": 0.042959,
+      "stdev_ms": 0.0018039135337740923,
+      "p95_ms": 0.045125,
+      "p99_ms": 0.049833,
+      "min_ms": 0.038625,
+      "max_ms": 0.052083,
+      "mean_ns": 42636.448
+    },
+    "signature_bytes": 2420,
+    "message_bytes": 256
+  },
+  "kyber512": null
+}

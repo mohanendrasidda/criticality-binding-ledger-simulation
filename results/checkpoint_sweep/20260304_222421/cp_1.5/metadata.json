@@ -1,0 +1,19 @@
+{
+  "experiment_name": "checkpoint_sweep",
+  "timestamp": "2026-03-04T22:28:07.984905",
+  "git_commit": "N/A",
+  "config_hash": "f86f3bbbe2c3",
+  "seeds": [
+    1
+  ],
+  "n_seeds": 1,
+  "bootstrap_B": 10000,
+  "duration_s": 120,
+  "warmup_s": 10,
+  "loss_model": "drop_no_retransmit",
+  "loss_semantics": "packet discarded, no retry",
+  "bandwidth_model": "serialization_delay = bytes / bandwidth",
+  "serialization_delay_enabled": true,
+  "n_nodes": 100,
+  "lambda_tps": 600
+}

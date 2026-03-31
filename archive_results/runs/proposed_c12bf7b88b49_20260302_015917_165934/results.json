@@ -1,0 +1,100 @@
+{
+  "run_id": "proposed_c12bf7b88b49_20260302_015917_165934",
+  "method": "proposed",
+  "timestamp": "2026-03-02T01:59:18.563716",
+  "config_hash": "c12bf7b88b49",
+  "git_hash": "N/A",
+  "notes": {
+    "escalation_definition": "triggered escalation excludes intrinsically Disputed workload",
+    "latency_definitions": "anchored (latency_ms_total) = checkpoint-aligned finality; local (latency_ms_local) = lane processing + quorum only"
+  },
+  "summary": {
+    "overall": {
+      "mean": 304.22471397117533,
+      "median": 301.53909132291545,
+      "p95": 530.7888604810536,
+      "p99": 700.140255830639,
+      "mean_local": 62.66390039631813,
+      "median_local": 38.572696437626064,
+      "p95_local": 77.4821082715977,
+      "p99_local": 654.1236805449287,
+      "throughput_tps": 591.8181818181819,
+      "accepted_tps": 591.8272727272728,
+      "finalization_rate": 0.9999846392528533,
+      "unresolved_rate": 1.5360747146741216e-05,
+      "triggered_escalation_rate": 0.01731364759610873,
+      "base_disputed_rate": 0.02,
+      "total_tx": 65101,
+      "finalized_tx": 65100,
+      "unresolved_tx": 1,
+      "in_flight_end": 0
+    },
+    "by_class": {
+      "Continuous": {
+        "mean": 283.6392950004677,
+        "median": 282.1771420585719,
+        "p95": 510.2457772907741,
+        "p99": 531.2679814167393,
+        "mean_local": 35.56281008400234,
+        "median_local": 35.556802725825065,
+        "p95_local": 43.68535247380709,
+        "p99_local": 47.128439303022965,
+        "count": 44674,
+        "finalized": 44674,
+        "throughput_tps": 406.1272727272727,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Sometimes": {
+        "mean": 317.3042274208514,
+        "median": 317.1067939453991,
+        "p95": 541.3967750952686,
+        "p99": 561.5637735028587,
+        "mean_local": 66.79812901699921,
+        "median_local": 66.17864924179884,
+        "p95_local": 77.66508265983241,
+        "p99_local": 90.44647065985245,
+        "count": 12976,
+        "finalized": 12976,
+        "throughput_tps": 117.96363636363637,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Once": {
+        "mean": 320.0184157437945,
+        "median": 322.695328875148,
+        "p95": 542.427905048756,
+        "p99": 562.9017200834994,
+        "mean_local": 66.78277380243523,
+        "median_local": 65.67319329464283,
+        "p95_local": 80.09019854356235,
+        "p99_local": 100.6331582311303,
+        "count": 5181,
+        "finalized": 5180,
+        "throughput_tps": 47.09090909090909,
+        "finalization_rate": 0.9998069870681335,
+        "unresolved_rate": 0.00019301293186643504,
+        "triggered_escalation_rate": 0.0
+      },
+      "Disputed": {
+        "mean": 598.5427163466081,
+        "median": 592.2472626111705,
+        "p95": 870.4668473669668,
+        "p99": 926.3086744196218,
+        "mean_local": 562.9866289367374,
+        "median_local": 535.2944962831216,
+        "p95_local": 831.7644379552091,
+        "p99_local": 905.6618892174039,
+        "count": 2270,
+        "finalized": 2270,
+        "throughput_tps": 20.636363636363637,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.48766519823788546
+      }
+    },
+    "capture_risk": 0.0
+  }
+}

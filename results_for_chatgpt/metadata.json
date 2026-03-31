@@ -1,0 +1,21 @@
+{
+  "generated": "2026-03-05T00:59:14.321626",
+  "git_commit": "N/A",
+  "config_base": "configs/base.yaml",
+  "experiments": [
+    "load_sweep",
+    "network_sweep",
+    "committee_sweep",
+    "dispute_escalation_sweep",
+    "checkpoint_sweep",
+    "class_mix_sweep",
+    "dispute_spike_sweep",
+    "committee_overlap_sweep",
+    "adversary_sweep",
+    "baseline_comparison"
+  ],
+  "n_seeds_default": 10,
+  "adversary_seeds": 20,
+  "bootstrap_B": 10000,
+  "description": "Verification pack: CSVs and plots from aggregation pipeline; tables and figures share same source."
+}

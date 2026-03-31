@@ -1,0 +1,73 @@
+\documentclass[journal]{IEEEtran}
+
+% =========================
+% Essential Packages
+% =========================
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xurl}
+\emergencystretch=2em
+\usepackage{graphicx}
+\usepackage{subfig}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{dblfloatfix}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{changepage}
+\usepackage{booktabs}
+
+% =========================
+% Algorithm2e (single instance only)
+% =========================
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+% Custom Algorithm Functions (unchanged)
+\SetKwProg{Func}{Function}{}{}
+\SetKwFunction{PartitionRoles}{PartitionRoles}
+\SetKwFunction{ShapleySplit}{ShapleySplit}
+\SetKwFunction{RankOrdinanceCandidates}{RankOrdinanceCandidates}
+\SetKwFunction{SelectOrdinanceArchitects}{SelectOrdinanceArchitects}
+\SetKwFunction{ComputeShapleyValues}{ComputeShapleyValues}
+\SetKwFunction{SelectCustodians}{SelectCustodians}
+\SetKwFunction{SelectJudiciaries}{SelectJudiciaries}
+\SetKwFunction{DistributePublicPrivate}{DistributePublicPrivate}
+
+% =========================
+% Document Begins
+% =========================
+\begin{document}
+
+\title{A Protocol-Enforced Criticality-Binding Ledger with Governance-Layer Isolation for Mixed-Criticality Distributed Systems}
+
+\maketitle
+
+% =========================
+% Paper Sections (order unchanged)
+% =========================
+\input{abstract}
+\input{introduction}
+\input{background and relatedwork}
+\input{system-model & threat-model}
+\input{criticality-binding-ledger-framework}
+\input{government-layer isolation and arbitration protocol}
+\input{threats and security analysis}
+\input{complexity-analysis}
+\input{performance-evaluation}
+\input{Discussion}
+\input{Limitations}
+\input{Future-Work}
+\input{conclusion}
+
+% =========================
+% Bibliography
+% =========================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

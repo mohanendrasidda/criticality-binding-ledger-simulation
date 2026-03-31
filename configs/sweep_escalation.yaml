@@ -1,0 +1,71 @@
+run:
+  seed: 12345
+  duration_s: 120
+  warmup_s: 10
+  out_dir: runs
+system:
+  n_nodes: 100
+  checkpoint_period_s: 1.0
+  committee_sizes:
+    O: 21
+    J: 21
+    A: 31
+  lane_workers:
+    DAG: 40
+    O: 12
+    J: 6
+    A: 4
+workload:
+  lambda_tps: 600
+  class_probs:
+    Continuous: 0.7
+    Sometimes: 0.2
+    Once: 0.08
+    Disputed: 0.02
+  escalation_prob: 0.02
+adversary:
+  byzantine_frac: 0.1
+timeouts_s:
+  committee: 2.0
+  arbitration: 5.0
+network:
+  rtt_mean_ms: 30
+  rtt_jitter_ms: 5
+costs_ms:
+  crypto_sign:
+    Continuous: 0.134397
+    Sometimes: 0.134397
+    Once: 0.163229
+    Disputed: 0.163229
+  crypto_verify:
+    Continuous: 0.426638
+    Sometimes: 0.426638
+    Once: 0.042636
+    Disputed: 0.042636
+  lane_base:
+    dag_confirm: 20
+    committee_round: 50
+    pow_round: 300
+    arbitration_round: 200
+sweep:
+  parameter: workload.escalation_prob
+  values:
+  - 0.0
+  - 0.01
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.15
+  - 0.2
+  seeds:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+meta:
+  crypto_cost_source: measured
+  crypto_bench_file: results/tables/crypto_bench.json
+  crypto_bench_iters: 1000
+  crypto_bench_machine: macOS-26.2-arm64-arm-64bit
+  crypto_bench_timestamp: '2026-03-01T08:30:13.079899+00:00'

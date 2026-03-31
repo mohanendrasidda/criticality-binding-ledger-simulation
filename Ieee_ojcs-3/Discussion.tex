@@ -1,0 +1,65 @@
+\section{Discussion}
+
+\subsection{Mixed-Criticality Isolation}
+
+Routing transactions by criticality ensures that arbitration and high-assurance workloads do not delay bulk traffic. Continuous and Sometimes transactions receive fast-path or committee validation with low latency, while Disputed and high-severity transactions are escalated to arbitration and stronger consensus. The evaluation shows that local P95 latency for Continuous and Sometimes classes remains low (e.g., below approximately 80\,ms in the baseline regime) even when arbitration utilization is non-negligible. Thus mixed-criticality isolation prevents arbitration workloads from affecting the latency of high-priority, latency-sensitive transactions.
+
+\subsection{Governance-Layer Resilience}
+
+Committee overlap isolation reduces the risk of correlated Byzantine capture: the validation committee $V(tx)$ and the arbitration committee $A(tx)$ are chosen so that their overlap is bounded by $f_A$. An adversary controlling a subset of validators cannot therefore dominate the arbitration committee, so capture-induced misfinalization is prevented. The adversary sweep experiments confirm that misfinalization rate remains zero for Byzantine fraction up to 0.33 under this isolation. This structural separation is a protocol-level invariant that provides measurable safety benefits without degrading liveness under the evaluated conditions.
+
+\subsection{Deployment Implications}
+
+The architecture is suitable for deployment in domains where mixed-criticality workloads and governance-aware assurance are required. Potential use cases include industrial control systems (where real-time telemetry and safety-critical commands coexist), financial settlement networks (where high-frequency trading and dispute resolution must be isolated), and cyber-physical infrastructures (where low-latency control and audit trails share the same ledger). The binding of transaction class to validation path and governance escalation allows operators to enforce differentiated assurance and latency guarantees within a single system.
+
+\subsection{Separation of Proven and Empirically Observed Properties}
+
+The proposed criticality-binding ledger establishes a clear distinction between properties that are formally guaranteed under the system model and those evaluated empirically through simulation.
+
+Under the assumptions of partial synchrony and bounded Byzantine participation, the following properties are established analytically: (i) downgrade resistance via class-immutable cryptographic binding, (ii) governance-layer isolation ensuring bounded validator--arbitrator overlap, (iii) quorum-based safety within each validation committee, and (iv) arbitration non-dominance under bounded overlap constraints. These properties follow directly from quorum thresholds and signature binding invariants and do not depend on workload distribution or simulation configuration.
+
+In contrast, latency distribution, throughput scaling, and post-quantum overhead isolation are empirically observed under the evaluated configuration ($n = 100$, mixed-criticality workload, $\lambda = 600$ TPS). These performance characteristics are not claimed as universal guarantees but as observed behavior under the stated parameter regime. This separation prevents conflation between model-level safety properties and implementation-contingent performance outcomes.
+
+\subsection{Compositional Correctness and Dependency Hierarchy}
+
+The architecture integrates multiple validation families--DAG fast path, committee-based validation, and arbitration--under a unified state transition and checkpoint anchoring mechanism. Global safety therefore depends on a hierarchical composition of guarantees:
+
+\begin{itemize}
+    \item Fast-path safety relies on committee or threshold confirmation rules.
+    \item Committee safety relies on Byzantine quorum assumptions within bounded committees.
+    \item Arbitration safety relies on governance isolation and quorum enforcement.
+    \item Global finality ultimately depends on checkpoint consensus integrity.
+\end{itemize}
+
+Thus, global state consistency reduces to the correctness of checkpoint consensus combined with per-lane quorum safety. The architecture does not introduce independent finalization channels; instead, all validation lanes converge into a single canonical state root. If checkpoint consensus satisfies Byzantine quorum under $n \ge 3f + 1$, then cross-lane safety holds by reduction.
+
+This explicit dependency hierarchy clarifies that the protocol does not weaken classical BFT safety but structurally specializes validation pathways prior to checkpoint commitment.
+
+\subsection{Operational Envelope Characterization}
+
+The performance characteristics of the system are governed by four primary parameters:
+
+\begin{itemize}
+    \item Dispute rate $p$,
+    \item Committee sizes $m_V$ and $m_A$,
+    \item Adversarial fraction $\alpha$,
+    \item Workload distribution vector $\pi = (\pi_c)$ over transaction classes.
+\end{itemize}
+
+Under mixed-criticality regimes where $\pi_{\textsf{Continuous}}$ and $\pi_{\textsf{Sometimes}}$ dominate and $p \ll 1$, arbitration-induced overhead remains statistically isolated to a small fraction of transactions. Communication complexity for Continuous transactions remains $O(n)$, while committee validation scales with $O(m_V^2)$ under broadcast assumptions. Arbitration cost scales with $O(m_A^2)$, but expected system-wide overhead grows approximately linearly in $p$.
+
+If $p$ approaches unity or committees scale linearly with $n$, the system converges toward uniform consensus behavior, eliminating specialization benefits. The architecture therefore provides structural advantage when committee sizes remain sublinear in $n$ and high-assurance arbitration remains infrequent.
+
+\subsection{Scalability and Generalizability Boundaries}
+
+Evaluation results are obtained under $n = 100$ nodes and specific committee configurations consistent with bounded Byzantine tolerance. Generalization holds under the following structural assumptions:
+
+\begin{itemize}
+    \item Committee sizes remain bounded relative to network size.
+    \item Arbitration frequency remains low relative to bulk transaction flow.
+    \item Checkpoint intervals amortize anchoring overhead.
+\end{itemize}
+
+If committees approach full-network participation ($m \approx n$), the architecture asymptotically resembles uniform BFT consensus. Similarly, if arbitration frequency increases substantially, tail latency and communication overhead increase proportionally.
+
+The framework is therefore most suitable for heterogeneous workloads in which high-assurance transactions represent a minority of total traffic.

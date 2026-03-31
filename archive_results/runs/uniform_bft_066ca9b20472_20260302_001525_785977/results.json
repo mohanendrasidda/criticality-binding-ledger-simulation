@@ -1,0 +1,79 @@
+{
+  "run_id": "uniform_bft_066ca9b20472_20260302_001525_785977",
+  "method": "uniform_bft",
+  "timestamp": "2026-03-02T00:15:25.806054",
+  "config_hash": "066ca9b20472",
+  "git_hash": "N/A",
+  "notes": {
+    "escalation_definition": "triggered escalation excludes intrinsically Disputed workload"
+  },
+  "summary": {
+    "overall": {
+      "mean": 95.22779567127797,
+      "median": 99.12955898705889,
+      "p95": 116.83055105393976,
+      "p99": 124.49662490706936,
+      "throughput_tps": 5.863636363636363,
+      "accepted_tps": 5.863636363636363,
+      "finalization_rate": 1.0,
+      "unresolved_rate": 0.0,
+      "triggered_escalation_rate": 0.0,
+      "base_disputed_rate": 0.02,
+      "total_tx": 645,
+      "finalized_tx": 645,
+      "unresolved_tx": 0,
+      "in_flight_end": 0
+    },
+    "by_class": {
+      "Continuous": {
+        "mean": 94.1373815807882,
+        "median": 97.92099493582285,
+        "p95": 117.58900345944667,
+        "p99": 125.04871381549243,
+        "count": 450,
+        "finalized": 450,
+        "throughput_tps": 4.090909090909091,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Sometimes": {
+        "mean": 98.44386286478841,
+        "median": 100.98421511454347,
+        "p95": 115.21239316060095,
+        "p99": 121.90204128136442,
+        "count": 132,
+        "finalized": 132,
+        "throughput_tps": 1.2,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Once": {
+        "mean": 96.57128777836571,
+        "median": 101.65589965150446,
+        "p95": 114.43218500812407,
+        "p99": 118.1946511561469,
+        "count": 52,
+        "finalized": 52,
+        "throughput_tps": 0.4727272727272727,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      },
+      "Disputed": {
+        "mean": 94.89178490841029,
+        "median": 99.63740297335733,
+        "p95": 114.44070387304883,
+        "p99": 114.68901756292489,
+        "count": 11,
+        "finalized": 11,
+        "throughput_tps": 0.1,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "triggered_escalation_rate": 0.0
+      }
+    },
+    "capture_risk": 0.0
+  }
+}

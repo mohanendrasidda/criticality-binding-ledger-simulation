@@ -1,0 +1,212 @@
+\section{System Model and Threat Model}
+
+\subsection{Network and System Model}
+
+We consider a permissioned--hybrid distributed ledger network composed of $n$ nodes interconnected over a partially synchronous network.
+
+\textbf{Assumption 1 (Partial Synchrony).}
+There exists a global stabilization time after which message delays are bounded by $\Delta$. Prior to stabilization, message delays may be arbitrary but finite.
+
+The system tolerates up to $f$ Byzantine nodes in the global network, where
+\begin{equation}
+n \geq 3f + 1.
+\end{equation}
+
+Unless otherwise specified, committees of size $m$ tolerate up to
+\begin{equation}
+f_S = \left\lfloor \frac{m - 1}{3} \right\rfloor
+\end{equation}
+Byzantine members.
+
+\subsubsection*{Node Roles}
+
+The system organizes nodes into three governance tiers:
+
+\begin{itemize}
+\item Judiciary nodes ($J$): high-severity validation and arbitration,
+\item Custodian nodes ($C$): audit, checkpoint anchoring, and compliance logging,
+\item Ordinance Architect nodes ($O$): medium-severity validation and escalation management.
+\end{itemize}
+
+Transactional nodes participate in fast-path DAG-style confirmation.
+
+Fig.~\ref{fig:governance-topology} illustrates the governance-tier structure and class-dependent routing across validation and arbitration domains.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{network_topology_refined.png}
+\caption{Governance-tier structure showing Judiciary ($J$), Ordinance Architect ($O$), and Custodian ($C$) tiers, and their class-dependent interaction across validation and arbitration domains.}
+\label{fig:governance-topology}
+\end{figure}
+
+For a transaction $tx$, define:
+\begin{itemize}
+\item $V(tx)$: validation committee,
+\item $A(tx)$: arbitration committee,
+\item $U(tx)$: audit/checkpoint committee.
+\end{itemize}
+
+Arbitration Committee Definition. The arbitration committee $A(tx)$ is sampled from the Judiciary tier $J$ under isolation constraints. Formally, $A(tx) \subseteq J$, and its members are selected such that overlap with the validation committee $V(tx)$ is bounded as defined in Section~\ref{sec:governance}.
+
+Committee membership is determined by the transaction class and protocol rules.
+\subsection{Transaction Model}
+
+Let
+\begin{equation}
+C = \{c_1, c_2, c_3, c_4\}
+\end{equation}
+denote the transaction class set:
+
+\begin{itemize}
+\item $c_1$: Continuous,
+\item $c_2$: Sometimes,
+\item $c_3$: Once,
+\item $c_4$: Disputed.
+\end{itemize}
+
+Each transaction $tx$ consists of a signed envelope:
+\begin{equation}
+tx\_env = (\textsf{payload}, c, \textsf{policy\_id}, \textsf{nonce}, \textsf{timestamp}),
+\end{equation}
+where $\textsf{payload}$ contains the operation $\textsf{op}$ and parameters, $c \in C$ is the assigned class, and $\textsf{policy\_id}$ identifies the corresponding enforcement policy.
+The transaction is authorized by the sender's signature:
+\begin{equation}
+\sigma_{sender} = \textsf{Sign}_{sk}\big(H(tx\_env)\big).
+\end{equation}
+
+The class identifier $c$ and policy identifier $\textsf{policy\_id}$ are embedded in the signed envelope $tx\_env$ to ensure class immutability:
+\begin{equation}
+\sigma = \textsf{Sign}_{sk}\big(H(\textsf{payload} \parallel c \parallel \textsf{policy\_id} \parallel \dots)\big).
+\end{equation}
+A transaction is accepted only if the signed class $c$ matches the recomputed class $c' = \textsf{Classify}(\textsf{op}, \textsf{ctx})$ based on the deterministic protocol rulebook. This binding ensures that validators can verify the authenticity of the class assignment as described in Section~\ref{sec:binding-framework}.
+
+\subsection{Criticality-Binding Function}
+
+We define a deterministic policy mapping:
+\begin{equation}
+B : C \rightarrow P
+\end{equation}
+such that
+\begin{equation}
+B(c) = \big(C_{\text{crypto}}, C_{\text{consensus}}, C_{\text{governance}}\big),
+\end{equation}
+where for each class $c$:
+
+\begin{itemize}
+\item $C_{\text{crypto}}$ specifies the required cryptographic primitive,
+\item $C_{\text{consensus}}$ specifies the validation committee and quorum rule,
+\item $C_{\text{governance}}$ specifies escalation and arbitration policy.
+\end{itemize}
+
+The mapping $B(c)$ is protocol-defined and enforced by all validators. Any deviation invalidates the transaction.
+
+\subsection{Governance-Layer Isolation}
+
+To prevent authority concentration, the protocol enforces structural separation between validation and arbitration committees.
+
+\textbf{Definition 2 (Governance Isolation Property).}
+For any transaction $tx$,
+\begin{equation}
+|V(tx) \cap A(tx)| \leq f_A,
+\end{equation}
+where $f_A = \left\lfloor \frac{|A(tx)| - 1}{3} \right\rfloor$.
+
+This ensures that the arbitration committee cannot be dominated by the original validation committee.
+
+\subsection{Quorum Rules}
+
+For a committee $S$ of size $m_S$, define
+\begin{equation}
+f_S = \left\lfloor \frac{m_S - 1}{3} \right\rfloor.
+\end{equation}
+
+Finalization requires a Byzantine quorum:
+\begin{equation}
+q_S \geq 2f_S + 1.
+\end{equation}
+
+For arbitration committees $A(tx)$ of size $m_A$, finalization requires:
+\begin{equation}
+q_{\text{arb}} \geq 2f_A + 1.
+\end{equation}
+
+\subsection{Finality Model}
+
+A transaction $tx$ is considered final if:
+
+\begin{itemize}
+\item The required validation quorum is satisfied,
+\item Escalation requirements (if any) are satisfied,
+\item The transaction is included in a Custodian checkpoint commitment.
+\end{itemize}
+
+Finality is deterministic and class-dependent.
+
+\subsection{Threat Model}
+
+We assume an adaptive Byzantine adversary controlling up to $f$ nodes (Byzantine fraction $\alpha = f/n$). The adversary has the following capabilities:
+
+\begin{itemize}
+\item \textbf{Message manipulation:} delay, reorder, or selectively drop messages within network bounds;
+\item \textbf{Committee capture attempts:} collude with other Byzantine nodes to influence validation or arbitration outcomes;
+\item \textbf{Transaction and protocol attacks:} attempt transaction misclassification, downgrade attacks, or injection of malformed transactions.
+\end{itemize}
+
+Within any committee $S$ of size $m_S$, the adversary controls at most $f_S = \lfloor (m_S - 1)/3 \rfloor$ members under the standard Byzantine quorum assumption. We assume that cryptographic primitives (signatures, hashes) are secure (e.g., EUF-CMA for signatures); safety and liveness arguments are conditional on these assumptions.
+
+Fig.~\ref{fig:threat-model-mapping} summarizes the adversary capabilities and the protocol mechanisms that block each attack class.
+
+We assume:
+
+\begin{itemize}
+\item Cryptographic primitives satisfy EUF-CMA security for digital signatures,
+\item No committee exceeds its tolerated Byzantine bound,
+\item No permanent network partition beyond partial synchrony stabilization assumptions.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Threat-Model-Protocol-Defense-Mapping.png}
+\caption{Threat model mapping: adversary actions (misclassification, downgrade, committee capture, message manipulation) and the corresponding protocol-enforced defenses (class-immutable signatures, deterministic policy mapping, bounded validator–arbitrator overlap, quorum thresholds, and checkpoint anchoring).}
+\label{fig:threat-model-mapping}
+\end{figure}
+
+\subsection{Attack Definitions}
+
+\textbf{Definition 3 (Downgrade Attack).}
+A downgrade attack occurs when an adversary attempts to reclassify a transaction from class $c_i$ to $c_j$ such that
+\begin{equation}
+\text{SecurityLevel}(c_j) < \text{SecurityLevel}(c_i),
+\end{equation}
+with the goal of forcing validation under a weaker security policy.
+
+\textbf{Theorem 1 (No Downgrade Property).}
+If the class identifier is embedded in the signed transaction payload, any post-submission modification of the class invalidates the signature.
+
+\textit{Proof Sketch.}
+Altering $c$ modifies the hashed message content. Under EUF-CMA security of the signature scheme, producing a valid signature for the modified message without the private signing key is computationally infeasible. Therefore, downgrade attempts that alter class identifiers are rejected during signature verification. $\square$
+
+\medskip
+
+\textbf{Definition 4 (Governance Capture Attack).}
+A governance capture attack occurs when an adversary attempts to simultaneously control both the validation committee $V(tx)$ and the arbitration committee $A(tx)$ in order to unilaterally finalize a disputed transaction.
+
+\textbf{Theorem 2 (Governance Isolation Safety).}
+If governance isolation holds and the arbitration quorum satisfies
+\begin{equation}
+q_{\text{arb}} \geq 2f_A + 1,
+\end{equation}
+then a malicious validation committee cannot unilaterally produce a valid arbitration certificate.
+
+\textit{Proof Sketch.}
+By governance isolation, the overlap satisfies $|V(tx) \cap A(tx)| \leq f_A$. Since at most $f_A$ arbitrators are Byzantine, any overlapping adversarial coalition controls at most $f_A$ votes within $A(tx)$. Achieving quorum requires at least $2f_A + 1$ votes, which cannot be satisfied without honest arbitrators. Hence unilateral malicious arbitration is impossible under the stated bound. $\square$
+\subsection{Security Goals}
+
+The protocol aims to satisfy:
+
+\begin{itemize}
+\item \textbf{Safety:} No two conflicting transactions can both be finalized.
+\item \textbf{Liveness:} Honest transactions eventually finalize after stabilization.
+\item \textbf{Downgrade Resistance:} Transaction class cannot be reduced post-signature.
+\item \textbf{Governance Isolation:} Validation and arbitration authority remain structurally separated.
+\end{itemize}

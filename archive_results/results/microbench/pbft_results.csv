@@ -1,0 +1,2 @@
+protocol,committee_size,byzantine_frac,rtt_ms,pqc,decision_latency_median_ms,decision_latency_ci_low,decision_latency_ci_high,messages_per_tx,bytes_per_tx
+pbft,19,0.1,30.0,True,46.75670332136359,44.18042904760368,50.01006242441677,702.0,1793304.0

@@ -1,0 +1,20 @@
+{
+  "experiment_name": "committee_sweep",
+  "timestamp": "2026-03-04T15:02:32.032864",
+  "git_commit": "N/A",
+  "config_hash": "a0703a0070aa",
+  "seeds": [
+    1,
+    2
+  ],
+  "n_seeds": 2,
+  "bootstrap_B": 10000,
+  "duration_s": 120,
+  "warmup_s": 10,
+  "loss_model": "drop_no_retransmit",
+  "loss_semantics": "packet discarded, no retry",
+  "bandwidth_model": "serialization_delay = bytes / bandwidth",
+  "serialization_delay_enabled": true,
+  "n_nodes": 100,
+  "lambda_tps": 600
+}

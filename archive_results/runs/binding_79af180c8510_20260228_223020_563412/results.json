@@ -1,0 +1,73 @@
+{
+  "run_id": "binding_79af180c8510_20260228_223020_563412",
+  "method": "binding",
+  "timestamp": "2026-02-28T22:30:21.878699",
+  "config_hash": "79af180c8510",
+  "git_hash": "N/A",
+  "summary": {
+    "overall": {
+      "mean": 2009.0865021829454,
+      "median": 556.6484379993071,
+      "p95": 1018.4180689774628,
+      "p99": 64950.75740395505,
+      "throughput_tps": 536.7181818181818,
+      "finalization_rate": 0.9999830623306233,
+      "unresolved_rate": 1.6937669376693767e-05,
+      "escalation_rate": 0.020934959349593496,
+      "total_tx": 59040,
+      "finalized_tx": 59039,
+      "unresolved_tx": 1
+    },
+    "by_class": {
+      "Continuous": {
+        "mean": 533.5163651120124,
+        "median": 534.3143949406156,
+        "p95": 983.7862616877273,
+        "p99": 1025.282027931009,
+        "count": 41216,
+        "finalized": 41216,
+        "throughput_tps": 374.6909090909091,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "Sometimes": {
+        "mean": 563.3318199990426,
+        "median": 563.753141063037,
+        "p95": 1015.8908180567307,
+        "p99": 1053.914465192241,
+        "count": 11548,
+        "finalized": 11548,
+        "throughput_tps": 104.98181818181818,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "Once": {
+        "mean": 572.1718398323366,
+        "median": 572.0428554524659,
+        "p95": 1012.884437627553,
+        "p99": 1054.9872668290654,
+        "count": 4795,
+        "finalized": 4794,
+        "throughput_tps": 43.58181818181818,
+        "finalization_rate": 0.9997914494264859,
+        "unresolved_rate": 0.00020855057351407716,
+        "escalation_rate": 0.0
+      },
+      "Disputed": {
+        "mean": 58998.446887519945,
+        "median": 59173.87019851066,
+        "p95": 84688.59348772548,
+        "p99": 87454.24729662747,
+        "count": 1481,
+        "finalized": 1481,
+        "throughput_tps": 13.463636363636363,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.8345712356515868
+      }
+    },
+    "capture_risk": 0.0
+  }
+}

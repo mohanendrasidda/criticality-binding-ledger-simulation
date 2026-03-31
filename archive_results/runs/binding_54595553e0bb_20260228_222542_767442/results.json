@@ -1,0 +1,73 @@
+{
+  "run_id": "binding_54595553e0bb_20260228_222542_767442",
+  "method": "binding",
+  "timestamp": "2026-02-28T22:25:43.180621",
+  "config_hash": "54595553e0bb",
+  "git_hash": "N/A",
+  "summary": {
+    "overall": {
+      "mean": 548.2802699709117,
+      "median": 548.4059456908454,
+      "p95": 1000.4377850339877,
+      "p99": 1055.2933127965296,
+      "throughput_tps": 198.3909090909091,
+      "finalization_rate": 1.0,
+      "unresolved_rate": 0.0,
+      "escalation_rate": 0.020024744535581725,
+      "total_tx": 21823,
+      "finalized_tx": 21823,
+      "unresolved_tx": 0
+    },
+    "by_class": {
+      "Continuous": {
+        "mean": 531.0755111555055,
+        "median": 528.4944439814296,
+        "p95": 985.97723168685,
+        "p99": 1025.4394367694795,
+        "count": 15017,
+        "finalized": 15017,
+        "throughput_tps": 136.51818181818183,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "Sometimes": {
+        "mean": 565.9351864388632,
+        "median": 568.8435445760209,
+        "p95": 1012.7464521089628,
+        "p99": 1056.057317606638,
+        "count": 4240,
+        "finalized": 4240,
+        "throughput_tps": 38.54545454545455,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "Once": {
+        "mean": 568.4977336972454,
+        "median": 576.0731918300444,
+        "p95": 1016.572347326452,
+        "p99": 1055.5442630966718,
+        "count": 1680,
+        "finalized": 1680,
+        "throughput_tps": 15.272727272727273,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.0
+      },
+      "Disputed": {
+        "mean": 717.0632025291553,
+        "median": 690.4525608230045,
+        "p95": 1178.5981496959525,
+        "p99": 1212.7410223677784,
+        "count": 886,
+        "finalized": 886,
+        "throughput_tps": 8.054545454545455,
+        "finalization_rate": 1.0,
+        "unresolved_rate": 0.0,
+        "escalation_rate": 0.4932279909706546
+      }
+    },
+    "capture_risk": 0.0
+  }
+}

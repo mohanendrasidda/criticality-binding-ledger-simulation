@@ -1,0 +1,17 @@
+\section{Limitations}
+
+\subsection{Model Assumptions}
+
+The analysis assumes partial synchrony, bounded Byzantine participation within each committee, and unbiased committee selection derived from a secure randomness source. Violation of these assumptions may invalidate safety or liveness guarantees. The framework inherits standard BFT limitations under these conditions.
+
+\subsection{Evaluation Scope}
+
+Performance evaluation is conducted using discrete-event simulation with empirically measured cryptographic service times. Consensus families are abstracted at the service-time and quorum-behavior level rather than implementing specific protocols such as PBFT, HotStuff, or Avalanche. Network bandwidth saturation, cross-shard communication, and adversarial message flooding were not explicitly modeled.
+
+\subsection{Cryptographic Coverage Scope}
+
+Empirical benchmarking was limited to Ed25519 and ML-DSA-44 (Dilithium2). The evaluation does not include lattice-based key encapsulation mechanisms, signature aggregation schemes, or alternative PQC variants. Bandwidth-level impacts of large signature sizes were not exhaustively modeled beyond service-time incorporation.
+
+\subsection{Governance Incentive Modeling}
+
+The governance-layer isolation model ensures structural separation of authority but does not incorporate economic incentive or slashing mechanisms. The protocol enforces authority constraints but does not model strategic behavior beyond Byzantine participation bounds.

@@ -1,0 +1,176 @@
+% =========================
+% SECTION IV (LaTeX-ready)
+% =========================
+\section{Governance-Layer Isolation and Arbitration Protocol}
+\label{sec:governance}
+
+\subsection{Motivation and Design Goal}
+\label{sec:gov-motivation}
+Multi-lane validation (Section~\ref{sec:binding-framework}) introduces a key security risk: if the same committee (or a colluding majority) can both validate and arbitrate, then disputed outcomes may be self-approved, enabling governance capture and rollback abuse. To prevent this, we introduce \emph{governance-layer isolation}, a protocol-enforced separation of (i) validation authority, (ii) audit/checkpoint authority, and (iii) arbitration authority. This separation is designed to ensure that dispute resolution is not dominated by the initial validators and that finalized outcomes are independently anchored.
+
+\subsection{Roles, Authority Domains, and Non-Overlapping Powers}
+\label{sec:roles-authority}
+
+Let the governance tiers be:
+\begin{itemize}
+    \item \textbf{Judiciary nodes} $J$: high-severity validation and arbitration.
+    \item \textbf{Custodian nodes} $C$: audit, checkpoint anchoring, and compliance logging.
+    \item \textbf{Ordinance Architect nodes} $O$: medium-severity validation and escalation management.
+\end{itemize}
+
+For any transaction $tx$, define authority sets:
+\begin{equation}
+V(tx) \ \text{(validation committee)}, \quad
+A(tx) \ \text{(arbitration committee)}, \quad
+U(tx) \ \text{(audit/checkpoint committee)}.
+\label{eq:authority-sets}
+\end{equation}
+
+\subsubsection{Authority Matrix (Protocol Permissions)}
+Table~\ref{tab:authority-matrix} specifies the intended separation of duties. This matrix is normative: implementations must enforce that only permitted roles can produce the corresponding certificates.
+
+\begin{table}[t]
+\centering
+\caption{Authority matrix (separation of powers).}
+\label{tab:authority-matrix}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{2.4cm} p{1.6cm} p{1.6cm} p{1.6cm}}
+\hline
+\textbf{Action / Certificate} & \textbf{Judiciary $J$} & \textbf{Custodian $C$} & \textbf{Ordinance $O$} \\
+\hline
+Medium validation cert. $\Sigma_{O}$ & -- & -- & \checkmark \\
+High validation cert. $\Sigma_{J}$ & \checkmark & -- & -- \\
+Arbitration decision cert. $\Sigma_{A}$ & \checkmark & -- & -- \\
+Checkpoint anchor $\textsf{CP}_t$ & -- & \checkmark & -- \\
+Escalation trigger attestation & \checkmark & \checkmark & \checkmark \\
+Audit log commitment & -- & \checkmark & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Governance-Layer Isolation Property}
+\label{sec:isolation-property}
+
+\subsubsection{Definition: Isolation Constraint}
+To prevent self-approval of disputes, the protocol enforces bounded overlap between the initial validator set and the arbitration set.
+
+\textbf{Definition 9 (Governance-Layer Isolation).}
+For any transaction $tx$ that is escalated to arbitration,
+\begin{equation}
+|V(tx)\cap A(tx)| \le f_A,
+\label{eq:isolation}
+\end{equation}
+where $f_A$ is the maximum tolerated Byzantine nodes within the arbitration committee. In other words, the arbitration committee cannot be dominated by the original validators.
+
+As illustrated in Fig.~\ref{fig:governance-isolation}, the protocol enforces bounded overlap between validators and arbitrators to prevent self-approval.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Governance Isolation-Committee-Overlap-Schematic.png}
+\caption{Governance-layer isolation schematic: validator committee $V(tx)$ and arbitration committee $A(tx)$ are selected with bounded overlap $|V(tx)\cap A(tx)| \le f_A$, preventing validator-dominated arbitration quorums.}
+\label{fig:governance-isolation}
+\end{figure}
+
+\subsubsection{Committee Construction Rule}
+To satisfy Eq.~\eqref{eq:isolation}, the protocol enforces:
+\begin{equation}
+A(tx) \subseteq J, \qquad V(tx)=
+\begin{cases}
+O & \text{if } c=\textsf{Sometimes}\\
+J & \text{if } c\in\{\textsf{Once},\textsf{Disputed}\}\\
+\text{DAG nodes} & \text{if } c=\textsf{Continuous}
+\end{cases}
+\label{eq:committee-map}
+\end{equation}
+and when $V(tx)=J$ (for high-severity classes), the arbitration committee $A(tx)$ SHALL be selected as a \emph{distinct} judiciary subcommittee via the verifiable committee-selection function defined in Section~\ref{sec:committee-selection}, excluding the initial validator subset. This construction deterministically enforces the bounded-overlap constraint of Eq.~\eqref{eq:isolation}.
+\subsection{Quorum Rules for Arbitration and Finality}
+\label{sec:arbitration-quorum}
+
+Let $|A(tx)|=m_A$ and $f_A=\lfloor(m_A-1)/3\rfloor$. Arbitration decisions require a Byzantine quorum:
+\begin{equation}
+q_{arb} \ge 2f_A+1.
+\label{eq:qarb}
+\end{equation}
+Similarly, for a validation committee of size $m_V$, with $f_V=\lfloor(m_V-1)/3\rfloor$, finalization requires:
+\begin{equation}
+q_c \ge 2f_V+1,
+\label{eq:qv}
+\end{equation}
+where $q_c$ is the class-specific quorum defined by the binding policy matrix (Table~\ref{tab:binding-matrix}).
+
+\subsection{Arbitration Protocol (Disputed and Escalated Transactions)}
+\label{sec:arbitration-protocol}
+
+\subsubsection{Inputs and Outputs}
+When a transaction is escalated (either $c=\textsf{Disputed}$ or $\mathcal{E}(tx)=1$), the arbitration protocol is invoked. Arbitration consumes an evidence package and produces a signed decision certificate:
+\begin{equation}
+\Pi_{arb}(tx)=\langle txid, \textsf{decision}, \textsf{evidence\_hash}, t \rangle_{\Sigma_{A(tx)}}
+\label{eq:arb-proof}
+\end{equation}
+where $\textsf{decision}\in\{\textsf{ACCEPT},\textsf{REJECT},\textsf{ROLLBACK/REMEDIATE}\}$ and $t$ is a logical time/epoch.
+
+\subsubsection{Evidence Package}
+The evidence package $\mathcal{W}(tx)$ SHOULD include:
+\begin{itemize}
+    \item The class-bound transaction digest $H(\textsf{tx\_body}\parallel c\parallel \textsf{policy\_id})$.
+    \item Validation log excerpts: committee signatures $\Sigma_{V(tx)}$ and relevant committee votes.
+    \item Conflict references (e.g., competing ownership claims, double-spend witnesses).
+    \item Any anomaly flags that triggered $\mathcal{E}(tx)$.
+\end{itemize}
+Arbitrators decide only over the evidence hash $\textsf{evidence\_hash}=H(\mathcal{W}(tx))$ to prevent equivocation.
+
+\subsubsection{Protocol 2: Arbitration}
+\label{sec:protocol2}
+
+\begin{algorithm}[t]
+\caption{Arbitration for Escalated Transactions}
+\label{alg:arbitration}
+\KwIn{Escalated transaction $tx$, evidence package $\mathcal{W}(tx)$}
+\KwOut{Arbitration certificate $\Pi_{arb}(tx)$ or Unresolved}
+Compute $\textsf{evidence\_hash}\leftarrow H(\mathcal{W}(tx))$\;
+Select arbitration committee $A(tx)$ (Section~\ref{sec:committee-selection})\;
+Distribute $\mathcal{W}(tx)$ to members of $A(tx)$\;
+Each arbitrator verifies evidence consistency and policy compliance\;
+Each arbitrator votes $\textsf{vote}_i \in \{\textsf{ACCEPT},\textsf{REJECT},\textsf{REMEDIATE}\}$\;
+Collect votes until $q_{arb}$ matching votes are obtained\;
+\If{$q_{arb}$ not reached before timeout}{
+    \Return Unresolved
+}
+Set $\textsf{decision}$ to the quorum outcome\;
+Output $\Pi_{arb}(tx)=\langle txid,\textsf{decision},\textsf{evidence\_hash},t\rangle_{\Sigma_{A(tx)}}$\;
+\end{algorithm}
+
+\subsection{Committee Selection (Verifiable and Isolation-Preserving)}
+\label{sec:committee-selection}
+To make isolation enforceable rather than aspirational, committee selection must be protocol-defined. We assume an epoch-based random seed $\rho_e$ (e.g., derived from prior checkpoints) and a deterministic selection function:
+\begin{equation}
+A(tx) = \textsf{SelectCommittee}(\rho_e, txid, J, m_A),
+\label{eq:selectcommittee}
+\end{equation}
+which returns $m_A$ judiciary nodes. To satisfy governance isolation when $V(tx)\subseteq J$, the selection must exclude the initial validator subset:
+\begin{equation}
+A(tx)=\textsf{SelectCommittee}(\rho_e, txid, J\setminus V(tx), m_A).
+\label{eq:excludeV}
+\end{equation}
+If $|J\setminus V(tx)|<m_A$, the protocol SHALL fall back to a larger judiciary pool or reduce $m_A$ while maintaining Eq.~\eqref{eq:qarb}.
+
+\subsection{Anchoring and Auditability of Arbitration Outcomes}
+\label{sec:anchoring}
+Custodian nodes commit arbitration outcomes into checkpoints to ensure auditability and consistent canonical state across validation lanes. Each checkpoint $\textsf{CP}_t$ is defined as in Eq.~\eqref{eq:checkpoint}, where $\textsf{arb\_log}_t$ (or $A_t$) contains hashes of arbitration certificates $\Pi_{arb}(tx)$ finalized in the checkpoint interval.
+
+\subsection{Lightweight Formal Guarantees (Proof Sketches)}
+\label{sec:gov-guarantees}
+
+\textbf{Theorem 3 (No Self-Approval Under Isolation).}
+Assume at most $f_A$ Byzantine nodes in $A(tx)$ and that governance-layer isolation holds (Eq.~\eqref{eq:isolation}). If arbitration requires $q_{arb}\ge 2f_A+1$, then the original validator set $V(tx)$ cannot unilaterally produce a valid arbitration certificate.
+
+\emph{Proof sketch:} Since $|V(tx)\cap A(tx)|\le f_A$, at most $f_A$ arbitrators can be simultaneously (i) in the original validator set and (ii) Byzantine. A quorum requires $2f_A+1$ signatures, which cannot be formed by the overlap set alone. Therefore, unilateral self-approval by the initial validators is impossible under the quorum rule. $\square$
+
+\textbf{Theorem 4 (Arbitration Termination Under Partial Synchrony).}
+Under Assumption~1 (partial synchrony) and assuming at least $q_{arb}$ honest arbitrators in $A(tx)$, the arbitration protocol (Algorithm~\ref{alg:arbitration}) terminates and produces a decision certificate within bounded time after stabilization.
+
+\emph{Proof sketch:} After stabilization, messages are delivered within $\Delta$, allowing all honest arbitrators to receive $\mathcal{W}(tx)$ and exchange votes. Since honest arbitrators follow the protocol and $q_{arb}$ honest votes exist, the quorum is reached within a bounded number of message delays, yielding a decision certificate. $\square$
+
+\subsection{Summary}
+\label{sec:gov-summary}
+This section defines governance-layer isolation as a protocol property (Eq.~\eqref{eq:isolation}) and specifies an arbitration protocol with explicit committee selection and quorum rules. Together with the criticality-binding enforcement of Section~\ref{sec:binding-framework}, governance isolation ensures that escalation and dispute resolution are not dominated by the initial validation committee while preserving auditability via checkpoint anchoring.

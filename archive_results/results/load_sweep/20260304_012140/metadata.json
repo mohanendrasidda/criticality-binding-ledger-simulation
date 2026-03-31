@@ -1,0 +1,45 @@
+{
+  "experiment_name": "load_sweep",
+  "timestamp": "2026-03-04T01:33:54.015132",
+  "git_commit": "N/A",
+  "config_hash": "734ca3ea1f12",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "n_seeds": 10,
+  "bootstrap_B": 10000,
+  "duration_s": 120,
+  "warmup_s": 10,
+  "loss_model": "drop_no_retransmit",
+  "loss_semantics": "packet discarded, no retry",
+  "bandwidth_model": "serialization_delay = bytes / bandwidth",
+  "serialization_delay_enabled": true,
+  "n_nodes": 100,
+  "lambda_tps": 600,
+  "lambda_values": [
+    100,
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1500,
+    2000
+  ],
+  "lambda_knee_estimate": 800,
+  "class_mixes": [
+    "baseline",
+    "disputed_0.05",
+    "disputed_0.1"
+  ]
+}

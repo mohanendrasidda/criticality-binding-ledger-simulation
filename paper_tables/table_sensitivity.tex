@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity summary: effect of dispute escalation $p$, checkpoint period, and network stress.}
+\label{tab:sensitivity}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Sweep} & \textbf{Throughput} & \textbf{P99 (ms)} & \textbf{Misfinalization} \\
+\midrule
+Dispute $p$: 0.0 $\to$ 0.5 & $\Delta$ 1.1 TPS & $\Delta$ 255 & -- \\
+Checkpoint: 0.25 s $\to$ 2.0 s & $\Delta$ -10.5 TPS & $\Delta$ 1488 & -- \\
+Overlap: min non-overlap 1 $\to$ 10 & -- & -- & 0.0000 $\to$ 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}

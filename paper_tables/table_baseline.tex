@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Baseline performance comparison ($\lambda \approx 600$ TPS). 95\% bootstrap CI in brackets.}
+\label{tab:baseline_lambda600}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Method} & \textbf{Throughput (TPS)} & \textbf{P95 (ms)} & \textbf{P95 Local (ms)} & \textbf{P99 (ms)} & \textbf{Finalization} \\
+\midrule
+Proposed Binding & 591.682 [590.177, 592.809] & 1005.36 [1004.35, 1006.63] & 76.7 & 1073.9 & 1.0000 \\
+Uniform BFT & 581.118 [579.082, 582.955] & 331.07 [276.03, 408.62] & 331.1 & 364.8 & 1.0000 \\
+DAG-only & 599.686 [598.041, 602.145] & 194.46 [194.31, 194.67] & 194.5 & 215.6 & 1.0000 \\
+Narwhal-like & 590.668 [588.773, 592.473] & 316.00 [315.67, 316.36] & 316.0 & 340.0 & 1.0000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

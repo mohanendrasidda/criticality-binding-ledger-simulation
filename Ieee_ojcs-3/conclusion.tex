@@ -1,0 +1,17 @@
+\section{Conclusion}
+
+This work presented a protocol-enforced criticality-binding ledger architecture for mixed-criticality distributed systems. The main protocol contribution is a deterministic binding of transaction class to cryptographic policy, validation pathway, and governance escalation rules through a class-immutable binding function. Unlike uniform-consensus architectures, the proposed model structurally differentiates validation strength according to transaction severity while preserving a unified canonical ledger state.
+
+Governance-layer isolation was formalized as a protocol-level invariant: bounded overlap between validation and arbitration committees prevents a malicious validation committee from unilaterally producing a valid arbitration certificate. Under standard partial synchrony and Byzantine quorum assumptions, we established downgrade resistance, validator--arbitrator non-dominance, and quorum-based safety guarantees. The mixed-criticality architecture maps four transaction classes to specialized consensus pipelines (DAG fast path, committee validation, arbitration) under a single canonical ledger.
+
+Experimental validation was conducted using a discrete-event SimPy simulation with multi-seed evaluation. Load scaling shows a system capacity knee around 800 TPS with throughput stable below that point. Byzantine robustness experiments show zero misfinalization up to adversary fraction 0.33 under governance isolation. Committee size and network sensitivity experiments demonstrate a tradeoff between security margin and resource cost, and tolerance to typical WAN conditions. Baseline comparison with uniform BFT and DAG-only systems shows that the proposed binding combines deterministic safety and workload isolation with competitive throughput.
+
+Experimental evaluation demonstrates that the proposed architecture
+maintains stable throughput near the system capacity knee while
+preserving safety guarantees under adversarial conditions.
+Mixed-criticality experiments confirm that high-priority transactions
+retain stable latency even during dispute bursts, while committee
+scaling experiments illustrate the tradeoff between security
+strength and communication overhead.
+
+The proposed framework provides a binding and isolation layer that can instantiate heterogeneous validation families within a single ledger. The results demonstrate that protocol-enforced criticality binding enables scalable mixed-criticality distributed ledgers while preserving Byzantine fault tolerance. Future work includes strengthening compositional safety proofs across validation lanes, integrating bandwidth-aware post-quantum modeling, extending governance mechanisms with incentive-compatible enforcement, and implementing a prototype deployment to evaluate real-world network dynamics.

@@ -1,0 +1,2 @@
+seed,throughput_tps,finalization_rate,p50_latency_ms,p95_latency_ms,p99_latency_ms,p95_local_ms,unresolved_rate,misfinalization_rate,total_tx,finalized_tx
+1,600.1272727272727,1.0,152.48589859393923,194.326286822497,215.34803904663144,194.326286822497,0.0,0.0,66014,66014

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{System comparison at $\lambda = 600$ TPS.}
+\label{tab:system_comparison}
+\small
+\begin{tabular}{lccccc}
+\toprule
+System & TPS & P95 (ms) & Msgs/tx & KB/tx & Crypto (ms) \\
+\midrule
+Criticality-Binding Ledger & 591.9 & 1003.9 & 13.3 & 9.5 & 3.193 \\
+Uniform BFT & 584.8 & 266.9 & 51.0 & 14.3 & 0.559 \\
+Pure DAG & 599.4 & 194.4 & 2.0 & 0.8 & 0.561 \\
+\bottomrule
+\end{tabular}
+\end{table}

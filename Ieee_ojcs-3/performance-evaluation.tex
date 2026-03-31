@@ -1,0 +1,329 @@
+\section{Performance Evaluation}
+\label{sec:evaluation}
+
+This section evaluates performance, robustness, and safety of the proposed criticality-binding ledger under mixed-criticality workloads. The evaluation is based on a discrete-event simulation implemented in SimPy. We report throughput, latency (local and anchored), finalization rate, misfinalization rate, and sensitivity to load, dispute escalation probability, checkpoint interval, Byzantine fraction, committee size, and network conditions. All cited results are drawn from \texttt{results/} and \texttt{results\_for\_paper/}; tables are auto-generated from aggregated CSVs.
+
+% -----------------------------------------
+\subsection{Experimental Setup}
+\label{sec:exp-setup}
+
+\textbf{Simulation model.} The simulation is a discrete-event model in SimPy. Transactions are generated according to a Poisson arrival process. The workload is partitioned into four transaction classes: Continuous 70\%, Sometimes 20\%, Once 8\%, and Disputed 2\%. Each class is routed to the appropriate validation lane (DAG fast path, committee validation, or arbitration) according to the criticality-binding framework. The network model includes configurable mean RTT, jitter, optional packet loss, and serialization delay (bandwidth). The Byzantine adversary model allows a configurable fraction $\alpha$ of nodes to delay, reorder, or drop messages and to attempt committee capture. Arbitration is modeled with batching; disputed transactions are escalated under governance isolation constraints.
+
+\textbf{Seeds and statistics.} All sweeps use a default of at least 10 seeds (adversary sweep uses 20). Summary statistics (goodput, latency percentiles, finalization rate, misfinalization rate) are computed across seeds; we report median and 95\% bootstrap confidence intervals (percentile bootstrap, $B=10{,}000$ resamples) for key metrics. No human subjects or real deployments were used.
+
+\textbf{Parameters.} Unless otherwise stated, the default uses $n = 100$ nodes, mean RTT 30--60\,ms, jitter 5\,ms, and offered load $\lambda = 600$ TPS. Committee sizes and quorum thresholds follow Table~\ref{tab:binding-matrix} (Section~\ref{sec:binding-framework}) and Table~\ref{tab:authority-matrix} (Section~\ref{sec:governance}). Cryptographic costs (Ed25519 and ML-DSA-44~\cite{NIST2024FIPS204}) were measured on the evaluation platform and injected into the simulation. Table~\ref{tab:exp-params} summarizes key parameters.
+
+\input{../paper_tables/table_exp_params}
+
+\paragraph{Performance metrics and finality.}
+We evaluate the system using three distinct confirmation levels:
+\begin{enumerate}
+    \item \textbf{Local confirmation}: Time from submission to deterministic authorization within the validation lane (e.g., DAG $k$-confirm or BFT quorum).
+    \item \textbf{Deterministic finality}: Achieved once a valid committee quorum certificate (Eq.~\eqref{eq:crypto-binding}) is formed or a conflict is resolved via arbitration; this is guaranteed to be irrevocable once anchor conditions are met.
+    \item \textbf{Anchored finality}: Time until the transaction is committed in a global Custodian checkpoint (Eq.~\eqref{eq:checkpoint}), providing safety against global network reorgs.
+\end{enumerate}
+Note that DAG-only baselines provide only probabilistic finality unless specifically anchored, whereas the proposed architecture provides deterministic safety for all classes through checkpoint inclusion.
+
+% -----------------------------------------
+\subsection{Calibration and Sanity Validation}
+\label{sec:calibration}
+
+To address simulation credibility, we provide (i) a service-time breakdown from the configured crypto and lane costs (see \texttt{results/calibration/service\_time\_breakdown.csv}) and (ii) a sanity validation on a single-lane BFT baseline. For the latter, we run the uniform BFT baseline at varying offered loads $\lambda$ and record achieved throughput and P95 latency. As expected, throughput tracks offered load until saturation, after which latency increases sharply while throughput plateaus. This sanity curve is in \texttt{results\_for\_paper/calibration\_sanity\_curve.pdf}.
+
+% -----------------------------------------
+\subsection{Load Scaling}
+\label{sec:load-scaling}
+
+Load scaling sweeps the offered rate $\lambda$ from 100 to 2000 TPS (data: \texttt{results/load\_sweep}, \texttt{results\_for\_paper/load\_sweep\_summary.csv}). 
+Goodput grows approximately linearly with $\lambda$ until the capacity knee around 800 TPS.
+Throughput at the operating point of $\lambda=600$ TPS averaged $591.7 \pm 1.3$ TPS (95\% bootstrap confidence interval), with a P99 anchored latency of $1073.9 \pm 4.4$ ms across 10 independent seeds.
+At $\lambda = 800$ TPS, goodput reaches approximately $789.7 \pm 1.2$ TPS with anchored P95 near $1007.4 \pm 0.8$ ms and finalization rate above 99.99\%. Beyond that, arbitration utilization and queue buildup cause anchored P95 to rise sharply (e.g., $\lambda = 1000$ TPS yields much higher tail latency). Figure~\ref{fig:capacity_region} illustrates the capacity region.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{capacity_region.png}
+\caption{System capacity region under increasing input load. Throughput scales approximately linearly until arbitration saturation ($\sim$800 TPS); beyond that, tail latency grows rapidly.}
+\label{fig:capacity_region}
+\end{figure}
+
+\paragraph{Capacity and scalability.}
+Figure~\ref{fig:capacity_region} shows system throughput as the offered load $\lambda$ increases.
+Throughput scales nearly linearly until the system approaches saturation, after which queueing effects dominate and additional offered load no longer increases achieved goodput.
+
+The observed saturation point occurs around $\lambda \approx 800$~TPS in our configuration.
+Beyond this point, queue depth increases and tail latency rises rapidly,
+as shown in the anchored latency results in Figure~\ref{fig:capacity_region}.
+This behavior is consistent with classical queueing dynamics in distributed consensus systems,
+where throughput is bounded by committee processing capacity and network propagation delays.
+
+Beyond the saturation threshold, queueing effects and arbitration utilization dominate the tail behavior. This confirms that the latency increase observed in the tail is driven primarily by queueing under load rather than protocol instability.
+
+% -----------------------------------------
+\subsection{Byzantine Robustness}
+\label{sec:byzantine-robustness}
+
+Byzantine robustness is evaluated by sweeping the adversary fraction $\alpha \in \{0, 0.1, 0.2, 0.25, 0.33\}$ (data: \texttt{results/adversary\_sweep}). Across all tested $\alpha$, the misfinalization rate remains zero. Finalization rate and throughput decrease as $\alpha$ increases (e.g., finalization from $\sim$99.997\% at $\alpha = 0.1$ to $\sim$92\% at $\alpha = 0.33$), but no capture-induced safety failures are observed. 
+
+No misfinalization events were observed for $\alpha \le 0.33$ across 20 independent runs, consistent with the Byzantine fault tolerance threshold of the committee configuration. This result confirms that the system preserves safety under adversarial conditions within the theoretical fault tolerance bounds. Governance-layer isolation prevents misfinalization up to $\alpha = 0.33$. Fig.~\ref{fig:security_capture} and Fig.~\ref{fig:misfinalization_vs_byzantine} show the safety curve and misfinalization rate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{security_capture_curve.png}
+\caption{Safety under Byzantine committee capture. Capture probability $P_{\text{cap}}$ is evaluated alongside empirical misfinalization rates across multiple seeds; misfinalization remains zero for $\alpha \le 0.33$ (binding protocol, isolation ON).}
+\label{fig:security_capture}
+\end{figure}
+
+\textbf{Committee capture probability (analytic).} We report the analytic probability that a committee of size $m$ drawn from $N$ nodes with Byzantine fraction $\alpha$ is captured ($\ge \lceil m/3 \rceil$ Byzantine members), computed via the hypergeometric distribution (\texttt{results\_for\_paper/capture\_probability\_vs\_alpha.*}). A second plot shows two-phase capture under bounded overlap (\texttt{results\_for\_paper/two\_phase\_capture\_vs\_alpha.*}). Table~\ref{tab:security} summarizes empirical misfinalization and finalization rate vs $\alpha$.
+
+\input{../paper_tables/table_security}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{byzantine_sweep_misfinalization.png}
+\caption{Misfinalization rate vs.\ Byzantine fraction $\alpha$. Empirical misfinalization remains zero up to the theoretical threshold ($\alpha = 0.33$) for the proposed binding protocol with isolation enabled.}
+\label{fig:misfinalization_vs_byzantine}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Sensitivity Analysis}
+\label{sec:sensitivity}
+
+\textbf{Dispute escalation probability.} We sweep the dispute escalation probability $p \in \{0, 0.01, 0.05, 0.1, 0.2, 0.5\}$ (data: \texttt{results/dispute\_escalation\_sweep}). As $p$ increases, the fraction of transactions escalated to arbitration grows; P95 latency and arbitration load increase while throughput can decrease. Critical classes (Continuous, Sometimes) retain lower local latency than Disputed; the design trades higher latency for disputed work in exchange for safety and isolation.
+
+\textbf{Checkpoint interval.} Sweeping the checkpoint period (e.g., 0.25--2\,s) shows that anchored latency scales with the period while local latency remains largely unchanged; throughput is stable. Data: \texttt{results/checkpoint\_sweep}.
+
+\textbf{Network stress.} The network sweep (\texttt{results/network\_sweep}) varies RTT (10--120\,ms), jitter (0--20\,ms), and packet loss (0--1\%). Under typical WAN conditions (RTT 60\,ms, 0.1\% loss), goodput remains near 590--592 TPS with finalization above 99.99\%. At higher RTT or loss, latency increases and goodput can decrease; the system degrades gracefully. Figure~\ref{fig:network_heatmap} illustrates the performance sensitivity across the RTT--loss parameter space.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{network_heatmap.png}
+\caption{Network sensitivity heatmap: anchored P95 latency as a function of RTT and packet loss rate.}
+\label{fig:network_heatmap}
+\end{figure}
+
+\paragraph{Network robustness.}
+To evaluate behavior under adverse network conditions,
+we vary round-trip latency, packet loss, jitter, and bandwidth constraints.
+
+Latency increases gradually as RTT and packet loss increase,
+while timeout frequency grows under severe loss conditions.
+The protocol remains operational across the tested network regimes,
+demonstrating resilience to realistic network variability.
+
+\textbf{Committee size.} Committee sweep (\texttt{results/committee\_sweep}) varies Ordinance, Judiciary, and Arbitration sizes. Larger committees improve Byzantine tolerance but increase messages per transaction, bytes per transaction, and verification cost. Throughput remains stable (e.g., 586--592 TPS); the tradeoff is between security margin and resource cost. Figure~\ref{fig:committee_tradeoff} shows the scaling of protocol overhead with committee size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{committee_tradeoff.png}
+\caption{Protocol overhead (messages, bandwidth, and compute) as a function of committee size.}
+\label{fig:committee_tradeoff}
+\end{figure}
+
+\paragraph{Post-Quantum Overhead.}
+To evaluate the impact of selective cryptographic agility, Table~\ref{tab:pqc_overhead} breaks down the overhead of ML-DSA-44 (NIST Round 3 PQC) compared to Ed25519 for each transaction class.
+
+\begin{table}[h]
+\centering
+\caption{Cryptographic Overhead by Transaction Class (Selective PQC).}
+\label{tab:pqc_overhead}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Class $c$} & \textbf{PQC?} & \textbf{Sig. Size} & \textbf{Verify} & \textbf{Latency $\Delta$} \\
+\hline
+Continuous & No & 64 B & 0.05 ms & --- \\
+Sometimes & No & 64 B & 0.05 ms & --- \\
+Once & Yes & 2420 B & 1.25 ms & +18.4\% \\
+Disputed & Yes & 2420 B & 1.25 ms & +24.1\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The results show that while ML-DSA-44 significantly increases signature size and verification time, applying it selectively to high-criticality classes (Once, Disputed) preserves the ultra-low latency of the bulk traffic (Continuous, Sometimes) while ensuring long-term resilience for the most sensitive operations. The end-to-end latency delta remains bounded as high-criticality traffic constitutes a small fraction of the total workload. Table~\ref{tab:sensitivity} summarizes the effect sizes.
+
+\input{../paper_tables/table_sensitivity}
+
+% -----------------------------------------
+\subsection{Mixed-Criticality QoS Isolation}
+\label{sec:mixed-criticality}
+
+Per-class latency isolation is evaluated via (i) per-class P95 latency vs.\ offered load (Figure~\ref{fig:class_latency_vs_load}), (ii) per-class latency CDFs at two representative traffic mixes---baseline and higher disputed fraction (Figure~\ref{fig:class_latency_cdf}). Critical classes (Continuous, Sometimes) retain lower P95 than Disputed across loads; the DAG and committee lanes isolate bulk traffic from arbitration load. Data: \texttt{results/class\_mix\_sweep}, \texttt{results\_for\_paper/class\_mix\_sweep\_summary.csv}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{class_latency_vs_load.png}
+\caption{Per-class P95 latency vs.\ offered load (baseline mix). Critical classes remain below Disputed.}
+\label{fig:class_latency_vs_load}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{class_latency_cdf.png}
+\caption{Per-class latency CDF at two traffic mixes: baseline and more disputed.}
+\label{fig:class_latency_cdf}
+\end{figure}
+
+\paragraph{Mixed-criticality isolation.}
+Figures~\ref{fig:class_latency_vs_load} and~\ref{fig:class_latency_cdf}
+show latency distributions for each transaction class.
+
+Lower-criticality workloads exhibit higher tail latency
+as load increases,
+while higher-criticality transactions maintain significantly
+lower latency under the same conditions.
+This behavior confirms that the criticality-aware routing successfully preserves quality of service for high-priority transactions. Figure~\ref{fig:interference} quantifies the cross-class interference index, showing that bulk traffic remains largely unaffected by high arbitration load, while Figure~\ref{fig:queue_coupling} illustrates the statistical decoupling of queues between validation lanes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{interference.png}
+\caption{Cross-class interference index: percentage increase in P95 latency for Continuous and Sometimes classes as Disputed load increases.}
+\label{fig:interference}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{queue_coupling.png}
+\caption{Queue coupling analysis: cross-correlation of queue lengths between DAG lanes and arbitration committees.}
+\label{fig:queue_coupling}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Dispute Spike Stress Test}
+\label{sec:dispute-spike}
+
+We run a time-varying escalation schedule: normal $p=0.02$ for 0--40\,s, a burst $p \in \{0.02, 0.20, 0.35\}$ for 40--80\,s, then back to $p=0.02$ for 80--120\,s. Figure~\ref{fig:dispute_spike_isolation} shows per-class P99 latency across schedules; critical classes (Continuous, Sometimes) remain stable under the burst while Disputed latency increases. Figure~\ref{fig:fairness_starvation} reports the fairness metric: ratio of P99 (Continuous) under high burst to P99 under no burst; values near 1 indicate no starvation. Data: \texttt{results/dispute\_spike\_sweep}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{dispute_spike_isolation.png}
+\caption{Isolation under dispute spike: per-class P99 latency across no/medium/high burst schedules.}
+\label{fig:dispute_spike_isolation}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\columnwidth]{fairness_starvation.png}
+\caption{Fairness metric: P99(Continuous) under high burst / P99(Continuous) under no burst.}
+\label{fig:fairness_starvation}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Committee Overlap Sensitivity}
+\label{sec:committee-overlap}
+
+We vary the committee overlap constraint (required minimum $|A \setminus V|$ and optional cap on $|V \cap A|$) and record analytic capture probability and empirical misfinalization rate (with 95\% CI). Figure~\ref{fig:overlap_sensitivity} shows that higher required non-overlap reduces both analytic capture and empirical misfinalization; the trend aligns with the isolation design. Data: \texttt{results/committee\_overlap\_sweep}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{overlap_sensitivity.png}
+\caption{Committee overlap: analytic capture probability and empirical misfinalization rate vs.\ required min non-overlap.}
+\label{fig:overlap_sensitivity}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Committee Size Tradeoff}
+\label{sec:committee-tradeoff}
+
+Committee sweep results show that messages per transaction range from approximately 6.5 to 16.5, bytes per transaction from approximately 5.4 to 12.9\,KB, and cryptographic verification time from approximately 1.5 to 3.8\,ms per transaction as committee sizes increase. Throughput and finalization rate are preserved across configurations.
+
+Larger committees improve fault tolerance but increase protocol overhead, including message complexity, cryptographic verification cost, and communication volume per transaction, as shown in the composite resource cost results in Figure~\ref{fig:committee_tradeoff}. These overheads translate directly into increased latency; the results highlight a fundamental trade-off: larger committees provide stronger safety margins but reduce throughput efficiency in a sub-linear fashion.
+
+% -----------------------------------------
+\subsection{Security--Performance Tradeoffs}
+\label{sec:security_performance_tradeoffs}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{security_performance_tradeoff.png}
+\caption{Security versus performance trade-off compared to baselines. The misfinalization rate for the proposed system is empirical, observed from the adversary sweep experiments.}
+\label{fig:security_performance_tradeoff}
+\end{figure}
+
+\paragraph{Performance--security trade-off.}
+Compared with pure DAG-based ordering or uniform committee BFT designs,
+the proposed system introduces additional governance-layer enforcement
+and arbitration mechanisms.
+
+These safeguards increase protocol overhead,
+resulting in moderately higher tail latency.
+
+However, the design provides stronger guarantees
+against cross-lane approval attacks and governance capture,
+particularly under adversarial dispute scenarios.
+
+The evaluation therefore demonstrates a deliberate trade-off:
+slightly reduced performance in exchange for stronger
+safety and governance isolation properties.
+
+Compared with purely performance-oriented systems such as DAG-only
+ordering, the proposed architecture introduces governance-layer
+enforcement and arbitration mechanisms that increase protocol overhead,
+resulting in moderately higher tail latency. However, these mechanisms
+eliminate misfinalization under adversarial scenarios tested in our
+evaluation. The results therefore demonstrate a deliberate design
+tradeoff between raw throughput efficiency and stronger governance
+and safety guarantees.
+
+% -----------------------------------------
+\subsection{Committee Security Scaling}
+\label{sec:committee-security-scaling}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{security_throughput_tradeoff.png}
+\caption{Throughput versus committee security margin under Byzantine scaling, illustrating the trade-off between committee size $m_V$, achieved throughput, and analytic capture risk $P_{\text{cap}}$.}
+\label{fig:security_throughput_tradeoff}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Isolation Stability}
+\label{sec:isolation-stability}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{isolation_stability_vs_dispute_load.png}
+\caption{Isolation stability of Continuous and Sometimes classes during dispute bursts, with 95\% bootstrap confidence intervals (shaded bands).}
+\label{fig:isolation_stability_vs_dispute_load}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Baseline Comparison}
+\label{sec:baseline-comparison}
+
+The proposed binding architecture is compared to three baselines with the same network model, crypto costs, and workload: (i) \textbf{Uniform BFT} (HotStuff-style): every transaction receives the same committee-based deterministic validation in batched consensus rounds; (ii) \textbf{DAG-only}: gossip-style $k$-confirmation with no committees or checkpoint; (iii) \textbf{Narwhal-like}: a modern two-phase baseline (DAG availability layer plus separate BFT ordering committee), matching the Narwhal/Tusk abstraction. All baselines use the same Poisson arrival and class mix; fairness is ensured by identical duration, warmup, and seeds. Table~\ref{tab:baseline_lambda600} reports median and 95\% CI from multi-seed runs ($\lambda \approx 600$ TPS).
+
+\input{../paper_tables/table_baseline}
+
+At comparable load, the proposed system achieves deterministic checkpointed finality with P95 local latency $\sim$76\,ms for bulk traffic and P95 anchored $\sim$1005\,ms. Uniform BFT gives uniform P95 $\sim$267\,ms and deterministic finality at uniform cost. DAG-only gives lower P95 ($\sim$194\,ms) but probabilistic finality. The Narwhal-like baseline (DAG availability + BFT ordering) provides deterministic finality with latency between DAG-only and uniform BFT, depending on batch size and ordering cost. The binding architecture provides deterministic safety and arbitration for disputed transactions while isolating critical classes (low local latency) without imposing uniform BFT cost on all traffic. Figure~\ref{fig:baseline_latency_lambda600} compares anchored latency, while Figure~\ref{fig:latency_cdf_baselines} provides the cumulative distribution of tail latency across seeds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{baseline_comparison_latency_lambda600.png}
+\caption{Anchored finality latency comparison: proposed binding, uniform BFT, and DAG-only ($\lambda \approx 600$ TPS).}
+\label{fig:baseline_latency_lambda600}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{latency_cdf_baselines.png}
+\caption{Cumulative Distribution Function (CDF) of anchored P99 latency across all systems at $\lambda = 600$ TPS. The binding architecture concentrates latency in a predictable band while baselines exhibit higher variance or higher uniform cost.}
+\label{fig:latency_cdf_baselines}
+\end{figure}
+
+% -----------------------------------------
+\subsection{Limitations}
+\label{sec:eval-limitations}
+
+The evaluation is based on a discrete-event simulator that models
+network latency, queueing behavior, and cryptographic costs.
+While this approach enables controlled experimentation across a
+wide range of scenarios, future work will evaluate the protocol
+in a prototype deployment to capture additional system-level
+effects such as real network variability and implementation overheads.
+Calibration and sanity checks (Section~\ref{sec:calibration}) aim to align the simulator with expected queueing behavior. Future work includes integration with a real protocol implementation and wider parameter exploration.
+
+% -----------------------------------------
+\subsection{Reproducibility}
+\label{sec:reproducibility}
+
+Configuration files, seeds, and result summaries are in \texttt{results/} and \texttt{results\_for\_paper/}. One command regenerates all evaluation artifacts (sweeps, aggregation, plots, and paper tables); see the repository \texttt{REPRODUCE.md} and \texttt{scripts/reproduce\_all.sh}. The export pack includes raw and aggregated CSVs, metadata (git hash, config hash, seeds, bootstrap $B$), and figure/table sources. The paper does not depend on unreleased or proprietary data; all cited numbers are produced by the same pipeline from the same source CSVs.

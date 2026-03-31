@@ -1,0 +1,443 @@
+FIGURES INDEX (UPDATED)
+Generated: 2026-03-04T01:55:45.419553
+======================================================================
+
+  File: calibration/figures/service_time_ratio_vs_committee_size.pdf
+  Experiment: calibration
+  X-axis: —
+  Y-axis: —
+
+  File: calibration/figures/service_time_ratio_vs_committee_size.png
+  Experiment: calibration
+  X-axis: —
+  Y-axis: —
+
+  File: committee_sweep/20260304_014050/plots/bytes_per_tx_vs_committee_size.pdf
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Bytes / TX
+
+  File: committee_sweep/20260304_014050/plots/bytes_per_tx_vs_committee_size.png
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Bytes / TX
+
+  File: committee_sweep/20260304_014050/plots/crypto_time_per_tx_vs_committee_size.pdf
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Crypto Time / TX (ms)
+
+  File: committee_sweep/20260304_014050/plots/crypto_time_per_tx_vs_committee_size.png
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Crypto Time / TX (ms)
+
+  File: committee_sweep/20260304_014050/plots/max_median_load_ratio_vs_committee_size.pdf
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Max/Median Load Ratio
+
+  File: committee_sweep/20260304_014050/plots/max_median_load_ratio_vs_committee_size.png
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Max/Median Load Ratio
+
+  File: committee_sweep/20260304_014050/plots/messages_per_tx_vs_committee_size.pdf
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Messages / TX
+
+  File: committee_sweep/20260304_014050/plots/messages_per_tx_vs_committee_size.png
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: Messages / TX
+
+  File: committee_sweep/20260304_014050/plots/p95_latency_vs_committee_size.pdf
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: P95 Latency (ms)
+
+  File: committee_sweep/20260304_014050/plots/p95_latency_vs_committee_size.png
+  Experiment: committee_sweep
+  X-axis: Committee Config (O,J,A)
+  Y-axis: P95 Latency (ms)
+
+  File: figures/baseline_comparison_lambda10.png
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_lambda600.png
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_latency.pdf
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_latency.png
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_latency_lambda10.pdf
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_latency_lambda10.png
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_latency_lambda600.pdf
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/baseline_comparison_latency_lambda600.png
+  Experiment: figures
+  X-axis: System
+  Y-axis: Latency (ms)
+
+  File: figures/byzantine_binding_finalization_vs_param.pdf
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Finalization Rate
+
+  File: figures/byzantine_binding_finalization_vs_param.png
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Finalization Rate
+
+  File: figures/byzantine_binding_p95_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_binding_p95_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_binding_p99_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_binding_p99_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_binding_throughput_vs_param.pdf
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Throughput (TPS)
+
+  File: figures/byzantine_binding_throughput_vs_param.png
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Throughput (TPS)
+
+  File: figures/byzantine_noiso_finalization_vs_param.pdf
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Finalization Rate
+
+  File: figures/byzantine_noiso_finalization_vs_param.png
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Finalization Rate
+
+  File: figures/byzantine_noiso_p95_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_noiso_p95_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_noiso_p99_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_noiso_p99_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/byzantine_noiso_throughput_vs_param.pdf
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Throughput (TPS)
+
+  File: figures/byzantine_noiso_throughput_vs_param.png
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Throughput (TPS)
+
+  File: figures/byzantine_sweep_capture_risk.pdf
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_capture_risk.png
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_finalization.pdf
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_finalization.png
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_misfinalization.pdf
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_misfinalization.png
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_unresolved.pdf
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/byzantine_sweep_unresolved.png
+  Experiment: figures
+  X-axis: Byzantine Fraction (α)
+  Y-axis: Rate
+
+  File: figures/checkpoint_sweep_p95_tradeoff.pdf
+  Experiment: figures
+  X-axis: Checkpoint Period (s)
+  Y-axis: Latency (ms)
+
+  File: figures/checkpoint_sweep_p95_tradeoff.png
+  Experiment: figures
+  X-axis: Checkpoint Period (s)
+  Y-axis: Latency (ms)
+
+  File: figures/checkpoint_sweep_p99_tradeoff.pdf
+  Experiment: figures
+  X-axis: Checkpoint Period (s)
+  Y-axis: Latency (ms)
+
+  File: figures/checkpoint_sweep_p99_tradeoff.png
+  Experiment: figures
+  X-axis: Checkpoint Period (s)
+  Y-axis: Latency (ms)
+
+  File: figures/disputed_tail_vs_escalation.pdf
+  Experiment: figures
+  X-axis: Escalation Probability
+  Y-axis: Disputed P95 (ms)
+
+  File: figures/disputed_tail_vs_escalation.png
+  Experiment: figures
+  X-axis: Escalation Probability
+  Y-axis: Disputed P95 (ms)
+
+  File: figures/finalization_vs_param.pdf
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Finalization Rate
+
+  File: figures/finalization_vs_param.png
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Finalization Rate
+
+  File: figures/latency_by_class.pdf
+  Experiment: figures
+  X-axis: Transaction Class
+  Y-axis: Latency (ms)
+
+  File: figures/latency_by_class.png
+  Experiment: figures
+  X-axis: Transaction Class
+  Y-axis: Latency (ms)
+
+  File: figures/mean_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/mean_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/p95_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/p95_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/p99_latency_vs_param.pdf
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/p99_latency_vs_param.png
+  Experiment: figures
+  X-axis: —
+  Y-axis: —
+
+  File: figures/throughput_vs_param.pdf
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Throughput (TPS)
+
+  File: figures/throughput_vs_param.png
+  Experiment: figures
+  X-axis: Parameter
+  Y-axis: Throughput (TPS)
+
+  File: load_sweep/20260304_012140/plots/anchored_p95_vs_lambda.pdf
+  Experiment: load_sweep
+  X-axis: λ (TPS)
+  Y-axis: Anchored P95 Latency (ms)
+
+  File: load_sweep/20260304_012140/plots/anchored_p95_vs_lambda.png
+  Experiment: load_sweep
+  X-axis: λ (TPS)
+  Y-axis: Anchored P95 Latency (ms)
+
+  File: load_sweep/20260304_012140/plots/anchored_p99_vs_lambda.pdf
+  Experiment: load_sweep
+  X-axis: λ (TPS)
+  Y-axis: Anchored P99 Latency (ms)
+
+  File: load_sweep/20260304_012140/plots/anchored_p99_vs_lambda.png
+  Experiment: load_sweep
+  X-axis: λ (TPS)
+  Y-axis: Anchored P99 Latency (ms)
+
+  File: load_sweep/20260304_012140/plots/goodput_vs_lambda_baseline.pdf
+  Experiment: load_sweep
+  X-axis: Arrival Rate λ (TPS)
+  Y-axis: Goodput (finalized TPS)
+
+  File: load_sweep/20260304_012140/plots/goodput_vs_lambda_baseline.png
+  Experiment: load_sweep
+  X-axis: Arrival Rate λ (TPS)
+  Y-axis: Goodput (finalized TPS)
+
+  File: load_sweep/20260304_012140/plots/goodput_vs_lambda_disputed_0.05.pdf
+  Experiment: load_sweep
+  X-axis: Arrival Rate λ (TPS)
+  Y-axis: Goodput (finalized TPS)
+
+  File: load_sweep/20260304_012140/plots/goodput_vs_lambda_disputed_0.05.png
+  Experiment: load_sweep
+  X-axis: Arrival Rate λ (TPS)
+  Y-axis: Goodput (finalized TPS)
+
+  File: load_sweep/20260304_012140/plots/goodput_vs_lambda_disputed_0.1.pdf
+  Experiment: load_sweep
+  X-axis: Arrival Rate λ (TPS)
+  Y-axis: Goodput (finalized TPS)
+
+  File: load_sweep/20260304_012140/plots/goodput_vs_lambda_disputed_0.1.png
+  Experiment: load_sweep
+  X-axis: Arrival Rate λ (TPS)
+  Y-axis: Goodput (finalized TPS)
+
+  File: load_sweep/20260304_012140/plots/local_p95_vs_lambda.pdf
+  Experiment: load_sweep
+  X-axis: λ (TPS)
+  Y-axis: Local P95 Latency (ms)
+
+  File: load_sweep/20260304_012140/plots/local_p95_vs_lambda.png
+  Experiment: load_sweep
+  X-axis: λ (TPS)
+  Y-axis: Local P95 Latency (ms)
+
+  File: load_sweep/20260304_012140/plots/queue_depth_vs_time_representative.pdf
+  Experiment: load_sweep
+  X-axis: λ value
+  Y-axis: Arbitration Queue Depth
+
+  File: load_sweep/20260304_012140/plots/queue_depth_vs_time_representative.png
+  Experiment: load_sweep
+  X-axis: λ value
+  Y-axis: Arbitration Queue Depth
+
+  File: network_sweep/20260304_013413/plots/p95_latency_heatmap_rtt_vs_loss.pdf
+  Experiment: network_sweep
+  X-axis: Packet Loss Rate
+  Y-axis: RTT Mean (ms)
+
+  File: network_sweep/20260304_013413/plots/p95_latency_heatmap_rtt_vs_loss.png
+  Experiment: network_sweep
+  X-axis: Packet Loss Rate
+  Y-axis: RTT Mean (ms)
+
+  File: network_sweep/20260304_013413/plots/p95_vs_bandwidth.pdf
+  Experiment: network_sweep
+  X-axis: Bandwidth
+  Y-axis: P95 Latency (ms)
+
+  File: network_sweep/20260304_013413/plots/p95_vs_bandwidth.png
+  Experiment: network_sweep
+  X-axis: Bandwidth
+  Y-axis: P95 Latency (ms)
+
+  File: network_sweep/20260304_013413/plots/p95_vs_jitter.pdf
+  Experiment: network_sweep
+  X-axis: Jitter (ms)
+  Y-axis: P95 Latency (ms)
+
+  File: network_sweep/20260304_013413/plots/p95_vs_jitter.png
+  Experiment: network_sweep
+  X-axis: Jitter (ms)
+  Y-axis: P95 Latency (ms)
+
+  File: network_sweep/20260304_013413/plots/timeout_rate_heatmap_rtt_vs_loss.pdf
+  Experiment: network_sweep
+  X-axis: Packet Loss Rate
+  Y-axis: RTT Mean (ms)
+
+  File: network_sweep/20260304_013413/plots/timeout_rate_heatmap_rtt_vs_loss.png
+  Experiment: network_sweep
+  X-axis: Packet Loss Rate
+  Y-axis: RTT Mean (ms)
+
+  File: pqc_sensitivity/figures/p95_latency_by_class_vs_pqc_scale.pdf
+  Experiment: pqc_sensitivity
+  X-axis: Transaction Class
+  Y-axis: Latency (ms)
+
+  File: pqc_sensitivity/figures/p95_latency_by_class_vs_pqc_scale.png
+  Experiment: pqc_sensitivity
+  X-axis: Transaction Class
+  Y-axis: Latency (ms)
+
+  File: pqc_sensitivity/figures/p95_latency_vs_pqc_scale.pdf
+  Experiment: pqc_sensitivity
+  X-axis: PQC Scale Factor
+  Y-axis: P95 Latency (ms)
+
+  File: pqc_sensitivity/figures/p95_latency_vs_pqc_scale.png
+  Experiment: pqc_sensitivity
+  X-axis: PQC Scale Factor
+  Y-axis: P95 Latency (ms)

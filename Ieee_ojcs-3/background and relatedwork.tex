@@ -1,0 +1,83 @@
+\section{Related Work}
+\label{sec:related-work}
+
+\subsection{Scalable and DAG-Based Consensus}
+
+Directed acyclic graph (DAG)-based protocols such as IOTA Tangle, Avalanche, and related variants have been proposed to improve throughput and confirmation latency by allowing parallel transaction validation~\cite{Dag-consensus-performance-security}. These systems reduce bottlenecks associated with linear block production and improve scalability under high transaction volume. However, DAG protocols typically apply uniform validation logic to all transactions and do not differentiate cryptographic strength or governance structure based on transaction criticality.
+
+\subsection{Committee-Based and Hybrid Consensus Mechanisms}
+
+Practical Byzantine Fault Tolerance (PBFT) and its derivatives, as well as Proof-of-Stake (PoS) and delegated PoS systems, employ committee-based validation to achieve deterministic finality~\cite{Governance-architecture-blockchain-systems-1}. Hybrid designs combine fast probabilistic confirmation with stronger finalization layers to balance performance and safety. While such systems improve scalability and governance flexibility, they generally select validation paths based on network conditions or protocol phase rather than transaction-level criticality.
+
+\subsection{Blockchain Governance and Dispute Resolution}
+
+Governance in blockchain systems has been explored through on-chain voting, token-weighted mechanisms, and off-chain arbitration frameworks~\cite{ecosystem-level-governance-blockhain-importance-improving}. Dispute resolution is often externalized or activated through ad hoc procedures. Few systems structurally embed arbitration authority within the consensus execution path with formally bounded overlap between validation and arbitration committees.
+
+\subsection{Post-Quantum Cryptography in Blockchain}
+
+Emerging research has examined integrating post-quantum cryptographic (PQC) primitives into blockchain systems to mitigate long-term quantum risks~\cite{post-quantum-cryptography-importance, blockchain-security-against-quantum-threats}. Most proposals replace classical signatures globally with PQC schemes, incurring uniform computational and bandwidth overhead. Selective deployment of PQC based on transaction criticality has received limited formal treatment.
+
+\subsection{Distinguishing Characteristics}
+
+Existing scalable, hybrid, and governance-aware systems optimize performance or dispute resolution but do not formalize a protocol-enforced binding between transaction severity, cryptographic strength, validation committee structure, and escalation policy. In contrast, the proposed criticality-binding framework deterministically couples these dimensions via a class-immutable policy mapping and formally enforces governance-layer isolation within the consensus process. To our knowledge, no prior system enforces bounded validator–arbitrator overlap as a protocol-level invariant within a transaction-criticality binding framework.
+\begin{table*}[t]
+\centering
+\caption{Architectural Comparison with Representative Consensus Systems}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\hline
+\textbf{System Category} &
+\textbf{Mixed-Criticality Binding} &
+\textbf{Governance Isolation} &
+\textbf{Embedded Arbitration Path} &
+\textbf{Crypto Agility by Class} &
+\textbf{Multi-Lane Finality} &
+\textbf{Protocol-Enforced Binding} \\
+\hline
+
+DAG-Based (e.g., IOTA, Avalanche) & 
+No & 
+Limited & 
+No & 
+No & 
+Probabilistic only & 
+No \\
+
+Committee-Based BFT (e.g., PBFT variants) &
+No &
+Limited &
+No &
+No &
+Deterministic &
+No \\
+
+Hybrid Consensus Systems &
+Partial &
+Limited &
+Ad hoc &
+No &
+Multi-phase &
+No \\
+
+PQC-Integrated Blockchains &
+No &
+No &
+No &
+Global only &
+Single-lane &
+No \\
+
+\textbf{Criticality-Binding Ledger (This Work)} &
+\textbf{Yes} &
+\textbf{Yes (bounded overlap)} &
+\textbf{Yes (protocol-embedded)} &
+\textbf{Yes (class-dependent)} &
+\textbf{Yes (DAG + Committee + Arbitration)} &
+\textbf{Yes} \\
+
+\hline
+\end{tabular}
+}
+\end{table*}

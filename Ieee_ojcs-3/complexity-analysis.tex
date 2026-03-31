@@ -1,0 +1,156 @@
+\section{Complexity Analysis}
+\label{sec:complexity}
+
+This section analyzes the communication and computational complexity of the proposed criticality-binding ledger. We evaluate per-transaction overhead across validation families and compare it with uniform-consensus architectures.
+
+\subsection{Notation}
+
+Let:
+\begin{itemize}
+    \item $n$ denote total nodes in the system.
+    \item $m_V$ denote the size of a validation committee.
+    \item $m_A$ denote the size of an arbitration committee.
+    \item $f = \lfloor (m-1)/3 \rfloor$ denote Byzantine tolerance per committee.
+    \item $k_D$ denote DAG confirmation threshold.
+\end{itemize}
+
+We analyze complexity per transaction.
+
+% -----------------------------------------
+\subsection{DAG Fast-Path Transactions (Continuous)}
+
+Continuous transactions are processed via DAG-style confirmation. Each transaction references prior tips and propagates through gossip.
+
+\textbf{Communication Complexity:}  
+Under gossip dissemination, message propagation is $O(n)$ in the worst case. Confirmation requires $k_D$ independent acknowledgments, yielding effective communication cost:
+\begin{equation}
+O(n + k_D).
+\end{equation}
+
+\textbf{Computation Complexity:}  
+Signature verification and hash validation are constant-time per node:
+\begin{equation}
+O(1).
+\end{equation}
+
+Thus, Continuous transactions exhibit near-linear propagation cost with constant validation overhead.
+
+% -----------------------------------------
+\subsection{Committee-Based Validation (Sometimes / Once)}
+
+Committee-based validation involves $m_V$ nodes forming quorum.
+
+\textbf{Communication Complexity:}  
+A typical BFT-style round involves proposal broadcast and quorum certificate aggregation:
+\begin{equation}
+O(m_V^2)
+\end{equation}
+in naive broadcast form, or
+\begin{equation}
+O(m_V)
+\end{equation}
+under signature aggregation or leader-based coordination.
+
+\textbf{Computation Complexity:}  
+Each committee member verifies signatures and produces one signature:
+\begin{equation}
+O(1)
+\end{equation}
+per member, resulting in $O(m_V)$ aggregate verification cost.
+
+Compared to uniform consensus over $n$ nodes, restricting validation to committees reduces communication from $O(n^2)$ to $O(m_V^2)$, where $m_V \ll n$.
+
+% -----------------------------------------
+\subsection{Arbitration Path (Disputed)}
+
+Arbitration requires validation by a dedicated committee $A(tx)$ of size $m_A$.
+
+\textbf{Communication Complexity:}
+\begin{equation}
+O(m_A^2)
+\end{equation}
+under broadcast assumptions.
+
+\textbf{Computation Complexity:}
+\begin{equation}
+O(m_A)
+\end{equation}
+signature verifications.
+
+Since disputed transactions represent a small fraction of workload (e.g., $2\%$), arbitration overhead does not dominate global system cost.
+
+% -----------------------------------------
+\subsection{Escalation Overhead}
+
+Escalation introduces additional arbitration only when:
+\begin{equation}
+\mathcal{E}(tx) = 1.
+\end{equation}
+
+Let $p$ denote escalation probability. The expected communication cost per transaction becomes:
+
+\begin{equation}
+E[\text{Cost}] =
+(1-p)\cdot C_{\text{base}} +
+p \cdot (C_{\text{base}} + C_{\text{arb}}),
+\end{equation}
+
+where $C_{\text{arb}} = O(m_A^2)$.
+
+For small $p$, escalation overhead scales linearly in expectation and remains bounded.
+
+% -----------------------------------------
+\subsection{Checkpoint Anchoring}
+
+Custodian checkpoints aggregate state roots and committee logs.
+
+If checkpoints occur every $\tau$ seconds and aggregate $k$ transactions, anchoring cost per transaction is amortized:
+
+\begin{equation}
+O\left(\frac{1}{k}\right).
+\end{equation}
+
+Thus, checkpoint overhead does not increase asymptotic per-transaction cost.
+
+% -----------------------------------------
+\subsection{Comparison with Uniform Consensus}
+
+In uniform BFT consensus over all $n$ nodes, per-transaction communication complexity is:
+
+\begin{equation}
+O(n^2).
+\end{equation}
+
+In contrast, the criticality-binding architecture yields:
+
+\begin{equation}
+O(n) \quad \text{for fast-path transactions},
+\end{equation}
+\begin{equation}
+O(m_V^2) \quad \text{for committee validation},
+\end{equation}
+\begin{equation}
+O(m_A^2) \quad \text{for arbitration}.
+\end{equation}
+
+Since $m_V, m_A \ll n$, and arbitration frequency is low, expected system-wide complexity is reduced relative to uniform consensus while preserving deterministic safety for high-criticality transactions.
+
+Fig.~\ref{fig:complexity-comparison} visualizes the asymptotic communication specialization achieved by confining quadratic coordination to bounded committees.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{complexity_comparison_final_clean.png}
+\caption{Asymptotic communication complexity comparison between uniform BFT consensus and the criticality-binding architecture. Quadratic coordination is confined to bounded validation and arbitration committees, while fast-path transactions scale linearly.}
+\label{fig:complexity-comparison}
+\end{figure}
+\subsection{Scalability Implications}
+
+The architecture achieves structural scalability by:
+
+\begin{itemize}
+    \item Restricting quadratic communication to bounded committees.
+    \item Isolating arbitration to rare high-severity events.
+    \item Preserving linear gossip-based propagation for latency-sensitive traffic.
+\end{itemize}
+
+Therefore, scalability is achieved without sacrificing high-assurance validation guarantees.
